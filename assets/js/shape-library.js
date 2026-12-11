@@ -35,7 +35,11 @@
   form.addEventListener('input', () => render());
   form.addEventListener('change', () => render());
   form.addEventListener('submit', event => event.preventDefault());
-  form.addEventListener('reset', () => queueMicrotask(() => render()));
+  form.addEventListener('reset', event => {
+    event.preventDefault();
+    for (const name of ['q', 'use', 'bevel']) form.elements[name].value = '';
+    render();
+  });
   document.querySelector('[data-shape-reset]').addEventListener('click', () => { form.reset(); form.elements.q.focus(); });
   window.addEventListener('popstate', restore);
 })();
