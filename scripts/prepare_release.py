@@ -8,7 +8,7 @@ out=Path(a.output).resolve();japan=Path(a.japan).resolve()
 if out.exists():raise SystemExit('Use a new output directory to avoid overwriting an existing release.')
 if not (japan/'index.html').exists():raise SystemExit('The existing Japan planner is required.')
 out.mkdir(parents=True)
-for directory in ['about','privacy','maker-map','knife-anatomy','knife-shapes','assets/css','assets/js','assets/fonts','assets/vendor','assets/img/shapes','functions']:
+for directory in ['collection','about','privacy','maker-map','knife-anatomy','knife-shapes','assets/css','assets/js','assets/fonts','assets/vendor','assets/img/shapes','functions']:
  shutil.copytree(ROOT/directory,out/directory)
 files=['index.html','404.html','retired.html','about.html','privacy.html','makers.html','knife-photos.html','sitemap.xml','robots.txt','_headers','_redirects','wrangler.toml','data/maker-graph.json','data/japan-boundary.json','data/knife-shapes.json','data/search.json','assets/brand/mark.svg','assets/brand/wordmark-dark.svg','assets/brand/wordmark-light.svg','assets/img/hero-gyuto.svg']
 for file in files:

@@ -46,7 +46,7 @@ class Links(HTMLParser):
    if path.endswith('/'):p=p/'index.html'
    assert p.exists(),str(p)
 files=list(root.glob('*.html'))
-for directory in ['about','privacy','maker-map','knife-anatomy','knife-shapes']:files+=list((root/directory).rglob('*.html'))
+for directory in ['collection','about','privacy','maker-map','knife-anatomy','knife-shapes']:files+=list((root/directory).rglob('*.html'))
 for p in files: Links().feed(p.read_text())
 for name in ['blog','tool-finder','kit-builder','posts','reviews','guides','recommendations','shops']:
  assert not (root/name).exists(),name

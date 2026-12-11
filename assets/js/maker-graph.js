@@ -208,4 +208,8 @@
   el('map-status').textContent='';render();
   const requestedMaker = new URLSearchParams(location.search).get('maker');
   if (requestedMaker && nodes.has(requestedMaker)) selectNode(requestedMaker);
+  else {
+    const query=new URLSearchParams(location.search).get('q');
+    if(query){state.query=query.slice(0,120).toLowerCase();state.view='directory';render();}
+  }
 })();
