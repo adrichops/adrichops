@@ -4,18 +4,18 @@
 @font-face{font-family:Barlow Condensed;src:url('/assets/fonts/barlow-condensed-bold.woff2') format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:Share Tech Mono;src:url('/assets/fonts/share-tech-mono.woff2') format('woff2');font-weight:400;font-display:swap}
 :root,:root[data-theme="light"]{
- --bg:#f6f0e5;--paper:#fffaf0;--paper-2:#eee2ce;--ink:#24190f;--muted:#685440;
- --line:#c8ad88;--line-strong:#946031;--accent:#984100;--accent-dark:#713000;
+ --bg:#f4e8dc;--paper:#fff8f0;--paper-2:#eddbca;--ink:#060405;--muted:#65594f;
+ --line:#c88a53;--line-strong:#a65b1b;--accent:#984100;--accent-dark:#713000;--brand-orange:#f08724;
  --signal:#a82a1b;--nominal:#256744;--graph-edge-contrast:#36291b;
  --radius:0px;--radius-sm:0px;--shadow:none;--soft-shadow:none;
  --eva-display:'Barlow Condensed','Arial Narrow',sans-serif;--eva-mono:'Share Tech Mono',monospace;
  --eva-grid:rgba(152,65,0,.07);--eva-glow:none;color-scheme:light;
 }
 :root[data-theme="dark"]{
- --bg:#060405;--paper:#0e0908;--paper-2:#19110d;--ink:#f4e8dc;--muted:#c2ae99;
- --line:#59402a;--line-strong:#aa6a31;--accent:#f08724;--accent-dark:#ffac57;
- --signal:#ff5e45;--nominal:#5ee39b;--graph-edge-contrast:#f4e8dc;
- --eva-grid:rgba(240,135,36,.07);--eva-glow:0 0 18px rgba(240,135,36,.12);color-scheme:dark;
+ --bg:#060405;--paper:#0b0607;--paper-2:#12090a;--ink:#f4e8dc;--muted:#a1968c;
+ --line:#f0872480;--line-strong:#f08724;--accent:#f08724;--accent-dark:#ffac57;
+ --signal:#e31c18;--nominal:#5ee39b;--graph-edge-contrast:#f4e8dc;
+ --eva-grid:rgba(240,135,36,.07);--eva-glow:none;color-scheme:dark;
 }
 body{background:var(--bg);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 body *{letter-spacing:normal}

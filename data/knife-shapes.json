@@ -1,0 +1,834 @@
+{
+  "updated": "2026-12-11",
+  "sources": {
+    "ichimonji": {
+      "label": "Sakai Ichimonji — knife terminology",
+      "url": "https://global.ichimonji.co.jp/pages/knife-terminology-explain"
+    },
+    "masahiro": {
+      "label": "Masahiro — The Story of Kitchen Knives",
+      "url": "https://masahiro-hamono.com/wp/wp-content/uploads/2024/08/the-story-of-kitchen-knives.pdf"
+    },
+    "korin": {
+      "label": "Korin — knife catalogue and shape guide",
+      "url": "https://www.korin.com/site/PDFs/KORINKNIFECATALOG_CLICKABLE.pdf"
+    },
+    "bunka": {
+      "label": "Chef Knives To Go — bunka profiles",
+      "url": "https://www.chefknivestogo.com/bannobunkas.html"
+    },
+    "kiritsuke": {
+      "label": "Yoshihiro — traditional single-bevel kiritsuke",
+      "url": "https://yoshihiro-knives.myshopify.com/collections/knife-type-single-edged-kiritsuke-multi-purpose-knife"
+    },
+    "honesuki": {
+      "label": "Korin — boning knife shapes",
+      "url": "https://www.korin.com/japanese-knives/styles/boning-knife"
+    },
+    "cck": {
+      "label": "Chef Knives To Go — CCK thin slicer example",
+      "url": "https://www.chefknivestogo.com/cckcleaver2.html"
+    },
+    "bevels": {
+      "label": "Japanese Knife Imports — bevels and handedness",
+      "url": "https://www.japaneseknifeimports.com/pages/faq"
+    },
+    "misono-ux10": {
+      "label": "Misono — UX10 sujihiki and honesuki",
+      "url": "https://www.misono-hamono.com/UX10/sujihiki.html"
+    },
+    "misono-saumon": {
+      "label": "Misono — UX10 gyuto, santoku and petty",
+      "url": "https://www.misono-hamono.com/PERFORMER/ux10.html"
+    },
+    "misono-chuuka": {
+      "label": "Misono — Chinese kitchen knives",
+      "url": "https://www.misono-hamono.com/PERFORMER/chuuka.html"
+    },
+    "shibata-koutetsu": {
+      "label": "Shibata — Koutetsu design",
+      "url": "https://shibataknives.com/koutetsu/"
+    },
+    "k-tip-tojiro": {
+      "label": "Tojiro — Classic Kiritsuke 210 mm, double bevel",
+      "url": "https://www.tojiro-japan.com/products/kiritsuke-knife-210mm/"
+    },
+    "suisin-white2": {
+      "label": "Suisin — White #2 Hongasumi catalogue",
+      "url": "https://world.suisin.co.jp/wp/product-information/white2-hongasumi/"
+    },
+    "suisin-densho": {
+      "label": "Korin — Suisin Densho by Kenji Togashi",
+      "url": "https://www.korin.com/site/PDFs/New_Knife_update_2020_resize.pdf"
+    },
+    "kanehide-honesuki": {
+      "label": "Hitohira — Kanehide honesuki",
+      "url": "https://hitohira-japan.com/collections/kanehide/category-boning-honesuki"
+    },
+    "yu-kurosaki-bunka": {
+      "label": "Frank Schulenburg — Yu Kurosaki New Gekko bunka photograph and identification",
+      "url": "https://commons.wikimedia.org/wiki/File:Y%C5%AB_Kurosaki_New_Gekko_VG-XEOS_Bunka_170mm_(2026)-104A7626.jpg"
+    },
+    "photo-gyuto": {
+      "label": "Frank Schulenburg — Hitohira Kikuchiyo Ren Silver No. 3 Gyuto 210mm Ebony Handle (2026)-104A9181",
+      "url": "https://commons.wikimedia.org/wiki/File:Hitohira_Kikuchiyo_Ren_Silver_No._3_Gyuto_210mm_Ebony_Handle_(2026)-104A9181.jpg"
+    },
+    "photo-santoku": {
+      "label": "T. Bjornstad — Takamura Hana santoku 165",
+      "url": "https://commons.wikimedia.org/wiki/File:Takamura_Hana_santoku_165.jpg"
+    },
+    "photo-bunka": {
+      "label": "Frank Schulenburg — Masakage Yuki Bunka 170mm (2026)-104A7635",
+      "url": "https://commons.wikimedia.org/wiki/File:Masakage_Yuki_Bunka_170mm_(2026)-104A7635.jpg"
+    },
+    "photo-kiritsuke-gyuto": {
+      "label": "Zahocho Knives Tokyo — zahocho-knives-tokyo-kiritsuke-2",
+      "url": "https://www.flickr.com/photos/zahochoknives/49180814798/"
+    },
+    "photo-petty": {
+      "label": "T. Bjornstad — Takamura Hana petty 130",
+      "url": "https://commons.wikimedia.org/wiki/File:Takamura_Hana_petty_130.jpg"
+    },
+    "photo-nakiri": {
+      "label": "T. Bjornstad — Takamura Hana nakiri 165",
+      "url": "https://commons.wikimedia.org/wiki/File:Takamura_Hana_nakiri_165.jpg"
+    },
+    "photo-sujihiki": {
+      "label": "Arie M den Toom — Tadafusa Hocho Sujihiki",
+      "url": "https://commons.wikimedia.org/wiki/File:Tadafusa_Hocho_Sujihiki.jpg"
+    },
+    "photo-yanagiba": {
+      "label": "Benlisquare — Yanagiba (front)",
+      "url": "https://commons.wikimedia.org/wiki/File:Yanagiba_(front).jpg"
+    },
+    "photo-takohiki": {
+      "label": "Chris 73 / Wikimedia Commons; rotated version by Ctdunstan — Kitchen Knife Sashimi",
+      "url": "https://commons.wikimedia.org/wiki/File:Kitchen_Knife_Sashimi.jpg"
+    },
+    "photo-deba": {
+      "label": "Frank Schulenburg — Hitohira Togashi 165mm Deba Shirogami 2 (2026)-104A7987",
+      "url": "https://commons.wikimedia.org/wiki/File:Hitohira_Togashi_165mm_Deba_Shirogami_2_(2026)-104A7987.jpg"
+    },
+    "photo-usuba": {
+      "label": "Frank Schulenburg — Hitohira Tanaka Mosuke 210mm Kamagata Usuba Aogami 1 (2026)-104A7986",
+      "url": "https://commons.wikimedia.org/wiki/File:Hitohira_Tanaka_Mosuke_210mm_Kamagata_Usuba_Aogami_1_(2026)-104A7986.jpg"
+    },
+    "photo-honesuki": {
+      "label": "Zahocho Knives Tokyo — zahocho-knives-tokyo-masahiro-honesuki-1",
+      "url": "https://www.flickr.com/photos/zahochoknives/49367674246/"
+    },
+    "photo-chinese-slicer": {
+      "label": "Evanherk — Chinees hakmessmall",
+      "url": "https://commons.wikimedia.org/wiki/File:Chinees_hakmessmall.jpg"
+    }
+  },
+  "shapes": [
+    {
+      "id": "gyuto",
+      "name": "Gyuto",
+      "japanese": "牛刀",
+      "category": "Everyday",
+      "bevel": "Double",
+      "length": "180–270 mm",
+      "use": "Slicing, chopping and general prep",
+      "description": "A pointed, versatile chef’s knife. The edge curves towards the tip, with a flatter working area near the heel.",
+      "note": "The curve and height vary considerably between makers. “Wa-gyuto” describes the handle style, not a separate blade shape.",
+      "feature": "Curved edge",
+      "related": [
+        "santoku",
+        "kiritsuke-gyuto"
+      ],
+      "sourceIds": [
+        "ichimonji",
+        "masahiro"
+      ],
+      "number": "01",
+      "photo": {
+        "src": "/assets/img/shapes/gyuto.jpg",
+        "title": "Hitohira Kikuchiyo Ren Silver No. 3 Gyuto 210mm Ebony Handle (2026)-104A9181",
+        "caption": "Hitohira Kikuchiyo Ren Ginsan gyuto, 210 mm; forged by Satoshi Nakagawa.",
+        "alt": "Hitohira Kikuchiyo Ren Ginsan gyuto, 210 mm; forged by Satoshi Nakagawa.",
+        "author": "Frank Schulenburg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hitohira_Kikuchiyo_Ren_Silver_No._3_Gyuto_210mm_Ebony_Handle_(2026)-104A9181.jpg",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Hitohira_Kikuchiyo_Ren_Silver_No._3_Gyuto_210mm_Ebony_Handle_%282026%29-104A9181.jpg/960px-Hitohira_Kikuchiyo_Ren_Silver_No._3_Gyuto_210mm_Ebony_Handle_%282026%29-104A9181.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "changes": "Uncropped; displayed at a smaller size.",
+        "background": "dark",
+        "width": 960,
+        "height": 686,
+        "credit": "© Frank Schulenburg"
+      },
+      "makers": [
+        {
+          "id": "satoshi-nakagawa",
+          "example": "Kikuchiyo Ren Ginsan gyuto, sold by Hitohira.",
+          "sourceIds": [
+            "photo-gyuto"
+          ]
+        },
+        {
+          "id": "misono",
+          "example": "UX10 gyuto in several lengths.",
+          "sourceIds": [
+            "misono-saumon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "santoku",
+      "name": "Santoku",
+      "japanese": "三徳",
+      "category": "Everyday",
+      "bevel": "Double",
+      "length": "165–180 mm",
+      "use": "Vegetables, fish and boneless meat",
+      "description": "A compact all-purpose blade with a tall heel and a rounded spine that drops towards the tip.",
+      "note": "Usually shorter than a gyuto. There is still some curve at the front; the edge is not necessarily completely flat.",
+      "feature": "Rounded tip",
+      "related": [
+        "gyuto",
+        "bunka"
+      ],
+      "sourceIds": [
+        "masahiro",
+        "korin"
+      ],
+      "number": "02",
+      "photo": {
+        "src": "/assets/img/shapes/santoku.jpg",
+        "title": "Takamura Hana santoku 165",
+        "caption": "Takamura Hana santoku, 165 mm.",
+        "alt": "Takamura Hana santoku, 165 mm.",
+        "author": "T. Bjornstad",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Takamura_Hana_santoku_165.jpg",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Takamura_Hana_santoku_165.jpg/960px-Takamura_Hana_santoku_165.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "changes": "Uncropped; displayed at a smaller size.",
+        "background": "light",
+        "width": 960,
+        "height": 196
+      },
+      "makers": [
+        {
+          "id": "takamura",
+          "example": "Hana santoku, 165 mm.",
+          "sourceIds": [
+            "photo-santoku"
+          ]
+        },
+        {
+          "id": "misono",
+          "example": "UX10 santoku, 180 mm.",
+          "sourceIds": [
+            "misono-saumon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bunka",
+      "name": "Bunka",
+      "japanese": "文化",
+      "category": "Everyday",
+      "bevel": "Double",
+      "length": "165–180 mm",
+      "use": "General prep and fine tip work",
+      "description": "A compact, tall blade with an angular tip. The clipped spine gives the familiar k-tip outline.",
+      "note": "Names overlap with santoku in some catalogues. Here, bunka identifies the angular-tip form shown in the drawing.",
+      "feature": "Angular tip",
+      "related": [
+        "santoku",
+        "kiritsuke-gyuto"
+      ],
+      "sourceIds": [
+        "bunka"
+      ],
+      "number": "03",
+      "photo": {
+        "src": "/assets/img/shapes/bunka.jpg",
+        "title": "Masakage Yuki Bunka 170mm (2026)-104A7635",
+        "caption": "Masakage Yuki bunka, 170 mm; made by Yoshimi Kato.",
+        "alt": "Masakage Yuki bunka, 170 mm; made by Yoshimi Kato.",
+        "author": "Frank Schulenburg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Masakage_Yuki_Bunka_170mm_(2026)-104A7635.jpg",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Masakage_Yuki_Bunka_170mm_%282026%29-104A7635.jpg/960px-Masakage_Yuki_Bunka_170mm_%282026%29-104A7635.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "changes": "Uncropped; displayed at a smaller size.",
+        "background": "dark",
+        "width": 960,
+        "height": 540,
+        "credit": "© Frank Schulenburg"
+      },
+      "makers": [
+        {
+          "id": "yoshimi-kato",
+          "example": "Masakage Yuki bunka, 170 mm.",
+          "sourceIds": [
+            "photo-bunka"
+          ]
+        },
+        {
+          "id": "yu-kurosaki",
+          "example": "New Gekko bunka, 170 mm.",
+          "sourceIds": [
+            "yu-kurosaki-bunka"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kiritsuke-gyuto",
+      "name": "K-tip gyuto",
+      "japanese": "切付牛刀",
+      "category": "Everyday",
+      "bevel": "Double",
+      "length": "210–270 mm",
+      "use": "Longer all-purpose board work",
+      "description": "A gyuto with a clipped, angular tip, often sold as a kiritsuke gyuto.",
+      "note": "The silhouette resembles a traditional kiritsuke, but the double-bevel construction makes it a different tool. Check the grind as well as the name.",
+      "feature": "Clipped tip",
+      "related": [
+        "gyuto",
+        "kiritsuke"
+      ],
+      "sourceIds": [
+        "kiritsuke",
+        "ichimonji"
+      ],
+      "number": "04",
+      "photo": {
+        "src": "/assets/img/shapes/kiritsuke-gyuto.jpg",
+        "title": "zahocho-knives-tokyo-kiritsuke-2",
+        "caption": "A hammered-finish K-tip chef’s knife photographed by Zahocho Knives Tokyo. Maker not identified in the photo caption.",
+        "alt": "A hammered-finish K-tip chef’s knife photographed by Zahocho Knives Tokyo. Maker not identified in the photo caption.",
+        "author": "Zahocho Knives Tokyo",
+        "sourceUrl": "https://www.flickr.com/photos/zahochoknives/49180814798/",
+        "downloadUrl": "https://live.staticflickr.com/65535/49180814798_1d18c72060_b.jpg",
+        "license": "CC BY-NC-ND 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+        "changes": "Unmodified photo; displayed at a smaller size.",
+        "background": "dark",
+        "width": 1024,
+        "height": 1024
+      },
+      "makers": [
+        {
+          "id": "shibata-koutetsu",
+          "example": "Koutetsu: a gently curved edge and pronounced K-tip.",
+          "sourceIds": [
+            "shibata-koutetsu"
+          ]
+        },
+        {
+          "id": "tojiro",
+          "example": "Classic Kiritsuke, 210 mm, with a double bevel.",
+          "sourceIds": [
+            "k-tip-tojiro"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "petty",
+      "name": "Petty",
+      "japanese": "ペティ",
+      "category": "Everyday",
+      "bevel": "Double",
+      "length": "90–150 mm",
+      "use": "Trimming, fruit and small tasks",
+      "description": "A small utility knife with a narrow, pointed blade. Useful when a full-size chef’s knife feels cumbersome.",
+      "note": "The low blade leaves less space for your knuckles on a board. Smaller examples are useful for work held in the hand.",
+      "feature": "Low blade",
+      "related": [
+        "gyuto",
+        "honesuki"
+      ],
+      "sourceIds": [
+        "korin",
+        "masahiro"
+      ],
+      "number": "05",
+      "photo": {
+        "src": "/assets/img/shapes/petty.jpg",
+        "title": "Takamura Hana petty 130",
+        "caption": "Takamura Hana petty, 130 mm.",
+        "alt": "Takamura Hana petty, 130 mm.",
+        "author": "T. Bjornstad",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Takamura_Hana_petty_130.jpg",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Takamura_Hana_petty_130.jpg/960px-Takamura_Hana_petty_130.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "changes": "Uncropped; displayed at a smaller size.",
+        "background": "light",
+        "width": 960,
+        "height": 158
+      },
+      "makers": [
+        {
+          "id": "takamura",
+          "example": "Hana petty, 130 mm.",
+          "sourceIds": [
+            "photo-petty"
+          ]
+        },
+        {
+          "id": "misono",
+          "example": "UX10 petty in 120, 130 and 150 mm.",
+          "sourceIds": [
+            "misono-saumon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nakiri",
+      "name": "Nakiri",
+      "japanese": "菜切",
+      "category": "Vegetables",
+      "bevel": "Double",
+      "length": "165–180 mm",
+      "use": "Vegetable chopping and slicing",
+      "description": "A tall, nearly rectangular blade with a mostly flat cutting edge. The broad face makes the profile easy to recognise.",
+      "note": "It can resemble an usuba from the side. The usual double bevel is the important difference; it is not a bone cleaver.",
+      "feature": "Flat edge",
+      "related": [
+        "usuba",
+        "chinese-slicer"
+      ],
+      "sourceIds": [
+        "korin",
+        "ichimonji"
+      ],
+      "number": "06",
+      "photo": {
+        "src": "/assets/img/shapes/nakiri.jpg",
+        "title": "Takamura Hana nakiri 165",
+        "caption": "Takamura Hana nakiri, 165 mm.",
+        "alt": "Takamura Hana nakiri, 165 mm.",
+        "author": "T. Bjornstad",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Takamura_Hana_nakiri_165.jpg",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Takamura_Hana_nakiri_165.jpg/960px-Takamura_Hana_nakiri_165.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "changes": "Uncropped; displayed at a smaller size.",
+        "background": "light",
+        "width": 960,
+        "height": 189
+      },
+      "makers": [
+        {
+          "id": "takamura",
+          "example": "Hana nakiri, 165 mm.",
+          "sourceIds": [
+            "photo-nakiri"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sujihiki",
+      "name": "Sujihiki",
+      "japanese": "筋引",
+      "category": "Slicing",
+      "bevel": "Double",
+      "length": "240–300 mm",
+      "use": "Slicing boneless meat and fish",
+      "description": "A long, low blade for drawing through food in a single stroke. Its narrow face reduces the area touching the cut.",
+      "note": "Often compared with a yanagiba, but normally ground on both sides. It is a slicer rather than a fish-butchery knife.",
+      "feature": "Long, narrow blade",
+      "related": [
+        "yanagiba",
+        "gyuto"
+      ],
+      "sourceIds": [
+        "korin",
+        "ichimonji"
+      ],
+      "number": "07",
+      "photo": {
+        "src": "/assets/img/shapes/sujihiki.jpg",
+        "title": "Tadafusa Hocho Sujihiki",
+        "caption": "Tadafusa sujihiki, shown with a close-up of the blade.",
+        "alt": "Tadafusa sujihiki, shown with a close-up of the blade.",
+        "author": "Arie M den Toom",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tadafusa_Hocho_Sujihiki.jpg",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Tadafusa_Hocho_Sujihiki.jpg/960px-Tadafusa_Hocho_Sujihiki.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "changes": "Uncropped; displayed at a smaller size.",
+        "background": "dark",
+        "width": 960,
+        "height": 621
+      },
+      "makers": [
+        {
+          "id": "tadafusa",
+          "example": "Aogami #2 sujihiki with stainless cladding.",
+          "sourceIds": [
+            "photo-sujihiki"
+          ]
+        },
+        {
+          "id": "misono",
+          "example": "UX10 sujihiki in 240 and 270 mm.",
+          "sourceIds": [
+            "misono-ux10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yanagiba",
+      "name": "Yanagiba",
+      "japanese": "柳刃",
+      "category": "Slicing",
+      "bevel": "Single",
+      "length": "240–330 mm",
+      "use": "Drawing slices of raw fish",
+      "description": "A long sashimi knife with a pointed tip and a single bevel. The profile is often described as willow-leaf shaped.",
+      "note": "Handedness matters. The back and front are different, and its sharpening technique differs from a double-bevel slicer.",
+      "feature": "Pointed slicer",
+      "related": [
+        "sujihiki",
+        "takohiki"
+      ],
+      "sourceIds": [
+        "masahiro",
+        "bevels"
+      ],
+      "number": "08",
+      "photo": {
+        "src": "/assets/img/shapes/yanagiba.jpg",
+        "title": "Yanagiba (front)",
+        "caption": "A 240 mm AUS-8 yanagiba. Maker not identified by the photographer.",
+        "alt": "A 240 mm AUS-8 yanagiba. Maker not identified by the photographer.",
+        "author": "Benlisquare",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yanagiba_(front).jpg",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Yanagiba_%28front%29.jpg/960px-Yanagiba_%28front%29.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "changes": "Uncropped; displayed at a smaller size.",
+        "background": "dark",
+        "width": 960,
+        "height": 640
+      },
+      "makers": [
+        {
+          "id": "suisin",
+          "example": "White #2 Hongasumi yanagiba.",
+          "sourceIds": [
+            "suisin-white2"
+          ]
+        },
+        {
+          "id": "kenji-togashi",
+          "example": "Suisin Densho yanagiba in White #1.",
+          "sourceIds": [
+            "suisin-densho"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "takohiki",
+      "name": "Takohiki",
+      "japanese": "蛸引",
+      "category": "Slicing",
+      "bevel": "Single",
+      "length": "240–330 mm",
+      "use": "Sashimi slicing",
+      "description": "A long, narrow sashimi knife with a squared-off tip, associated with the Tokyo style of fish preparation.",
+      "note": "Also written takobiki. Sakimaru versions have a different, curved tip; the drawing shows the square-tip form.",
+      "feature": "Square tip",
+      "related": [
+        "yanagiba",
+        "sujihiki"
+      ],
+      "sourceIds": [
+        "ichimonji",
+        "masahiro"
+      ],
+      "number": "09",
+      "photo": {
+        "src": "/assets/img/shapes/takohiki.jpg",
+        "title": "Kitchen Knife Sashimi",
+        "caption": "Takohiki below, yanagiba above. Maker not identified by the photographer.",
+        "alt": "Takohiki below, yanagiba above. Maker not identified by the photographer.",
+        "author": "Chris 73 / Wikimedia Commons; rotated version by Ctdunstan",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kitchen_Knife_Sashimi.jpg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Kitchen_Knife_Sashimi.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Existing rotated and reduced version by Ctdunstan; no further edits.",
+        "background": "light",
+        "width": 294,
+        "height": 71
+      },
+      "makers": [
+        {
+          "id": "suisin",
+          "example": "White #2 Hongasumi takohiki, including square-ended examples.",
+          "sourceIds": [
+            "suisin-white2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deba",
+      "name": "Deba",
+      "japanese": "出刃",
+      "category": "Butchery",
+      "bevel": "Single",
+      "length": "150–210 mm",
+      "use": "Breaking down whole fish",
+      "description": "A short, deep blade with a substantial spine. Its weight and geometry suit fish preparation.",
+      "note": "The side profile does not show its thickness. Controlled work at fish joints is different from chopping through large bones.",
+      "feature": "Deep blade",
+      "related": [
+        "honesuki",
+        "yanagiba"
+      ],
+      "sourceIds": [
+        "masahiro",
+        "bevels"
+      ],
+      "number": "10",
+      "photo": {
+        "src": "/assets/img/shapes/deba.jpg",
+        "title": "Hitohira Togashi 165mm Deba Shirogami 2 (2026)-104A7987",
+        "caption": "Hitohira Togashi deba, 165 mm; forged by Kenji Togashi and sharpened by Kenya Togashi.",
+        "alt": "Hitohira Togashi deba, 165 mm; forged by Kenji Togashi and sharpened by Kenya Togashi.",
+        "author": "Frank Schulenburg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hitohira_Togashi_165mm_Deba_Shirogami_2_(2026)-104A7987.jpg",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Hitohira_Togashi_165mm_Deba_Shirogami_2_%282026%29-104A7987.jpg/960px-Hitohira_Togashi_165mm_Deba_Shirogami_2_%282026%29-104A7987.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "changes": "Uncropped; displayed at a smaller size.",
+        "background": "dark",
+        "width": 960,
+        "height": 540,
+        "credit": "© Frank Schulenburg"
+      },
+      "makers": [
+        {
+          "id": "kenji-togashi",
+          "example": "Hitohira Togashi White #2 deba, 165 mm.",
+          "sourceIds": [
+            "photo-deba"
+          ]
+        },
+        {
+          "id": "suisin",
+          "example": "White #2 Hongasumi deba.",
+          "sourceIds": [
+            "suisin-white2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usuba",
+      "name": "Usuba",
+      "japanese": "薄刃",
+      "category": "Vegetables",
+      "bevel": "Single",
+      "length": "165–210 mm",
+      "use": "Precise vegetable work and peeling",
+      "description": "A tall vegetable knife with a single bevel. Used for thin sheets and detailed cuts, including katsuramuki.",
+      "note": "The square-tipped Edo form is shown here. Kamagata usuba has a rounded spine and pointed tip. Neither is simply a single-bevel nakiri substitute.",
+      "feature": "Square Edo profile",
+      "related": [
+        "nakiri",
+        "kiritsuke"
+      ],
+      "sourceIds": [
+        "ichimonji",
+        "korin",
+        "bevels"
+      ],
+      "number": "11",
+      "photo": {
+        "src": "/assets/img/shapes/usuba.jpg",
+        "title": "Hitohira Tanaka Mosuke 210mm Kamagata Usuba Aogami 1 (2026)-104A7986",
+        "caption": "Hitohira Tanaka Mosuke kamagata usuba, 210 mm; forged by Yoshikazu Tanaka.",
+        "alt": "Hitohira Tanaka Mosuke kamagata usuba, 210 mm; forged by Yoshikazu Tanaka.",
+        "author": "Frank Schulenburg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hitohira_Tanaka_Mosuke_210mm_Kamagata_Usuba_Aogami_1_(2026)-104A7986.jpg",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Hitohira_Tanaka_Mosuke_210mm_Kamagata_Usuba_Aogami_1_%282026%29-104A7986.jpg/960px-Hitohira_Tanaka_Mosuke_210mm_Kamagata_Usuba_Aogami_1_%282026%29-104A7986.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "changes": "Uncropped; displayed at a smaller size.",
+        "background": "dark",
+        "width": 960,
+        "height": 540,
+        "credit": "© Frank Schulenburg"
+      },
+      "makers": [
+        {
+          "id": "yoshikazu-tanaka",
+          "example": "Hitohira Tanaka Mosuke Blue #1 kamagata usuba, 210 mm.",
+          "sourceIds": [
+            "photo-usuba"
+          ]
+        },
+        {
+          "id": "suisin",
+          "example": "White #2 Hongasumi usuba and kamagata usuba.",
+          "sourceIds": [
+            "suisin-white2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kiritsuke",
+      "name": "Kiritsuke",
+      "japanese": "切付",
+      "category": "Specialist",
+      "bevel": "Single",
+      "length": "240–300 mm",
+      "use": "Traditional slicing and vegetable work",
+      "description": "A long, angular-tip single-bevel knife combining aspects of vegetable and sashimi knives.",
+      "note": "This entry covers the traditional form. Many knives sold under the same name are double-bevel k-tip gyuto.",
+      "feature": "Angled tip",
+      "related": [
+        "kiritsuke-gyuto",
+        "usuba"
+      ],
+      "sourceIds": [
+        "kiritsuke",
+        "korin"
+      ],
+      "number": "12",
+      "photo": {
+        "status": "pending",
+        "caption": "Traditional single-bevel kiritsuke",
+        "referenceUrl": "https://www.korin.com/HSU-DSKI-240",
+        "reason": "A correctly identified photograph with verified reuse rights is still being sourced."
+      },
+      "makers": [
+        {
+          "id": "kenji-togashi",
+          "example": "Suisin Densho single-bevel kiritsuke in White #1.",
+          "sourceIds": [
+            "suisin-densho"
+          ]
+        },
+        {
+          "id": "suisin",
+          "example": "Densho single-bevel kiritsuke in 240 and 270 mm.",
+          "sourceIds": [
+            "suisin-densho"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "honesuki",
+      "name": "Honesuki",
+      "japanese": "骨スキ",
+      "category": "Butchery",
+      "bevel": "Varies",
+      "length": "145–150 mm",
+      "use": "Poultry boning and joint work",
+      "description": "A stiff, triangular boning knife for working around poultry bones and joints. The pointed tip reaches into confined spaces.",
+      "note": "Grinds and handedness vary. Separating a joint is different from chopping through bone; the outline alone cannot tell you the intended use.",
+      "feature": "Triangular blade",
+      "related": [
+        "deba",
+        "petty"
+      ],
+      "sourceIds": [
+        "honesuki"
+      ],
+      "number": "13",
+      "photo": {
+        "src": "/assets/img/shapes/honesuki.jpg",
+        "title": "zahocho-knives-tokyo-masahiro-honesuki-1",
+        "caption": "Masahiro honesuki, with the angular tip used for poultry work.",
+        "alt": "Masahiro honesuki, with the angular tip used for poultry work.",
+        "author": "Zahocho Knives Tokyo",
+        "sourceUrl": "https://www.flickr.com/photos/zahochoknives/49367674246/",
+        "downloadUrl": "https://live.staticflickr.com/65535/49367674246_c4b8d2cc33_b.jpg",
+        "license": "CC BY-NC-ND 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+        "changes": "Unmodified photo; displayed at a smaller size.",
+        "background": "dark",
+        "width": 1024,
+        "height": 1024
+      },
+      "makers": [
+        {
+          "id": "misono",
+          "example": "UX10 angular honesuki, 145 mm.",
+          "sourceIds": [
+            "misono-ux10"
+          ]
+        },
+        {
+          "id": "kanehide",
+          "example": "Bessaku honesuki in kaku and maru forms.",
+          "sourceIds": [
+            "kanehide-honesuki"
+          ]
+        },
+        {
+          "id": "masahiro",
+          "example": "Angular honesuki shown in the photograph.",
+          "sourceIds": [
+            "photo-honesuki"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chinese-slicer",
+      "name": "Chinese slicer",
+      "japanese": "片刀",
+      "category": "Everyday",
+      "bevel": "Double",
+      "length": "180–220 mm",
+      "use": "Vegetables and boneless proteins",
+      "description": "A tall rectangular knife with a thin blade. The broad face is useful for transferring chopped ingredients.",
+      "note": "Often called a Chinese cleaver. Thin slicers and heavy bone choppers can look similar; this entry covers the thin slicing type.",
+      "feature": "Tall rectangular face",
+      "related": [
+        "nakiri",
+        "gyuto"
+      ],
+      "sourceIds": [
+        "cck"
+      ],
+      "number": "14",
+      "photo": {
+        "src": "/assets/img/shapes/chinese-slicer.jpg",
+        "title": "Chinees hakmessmall",
+        "caption": "A Chinese kitchen knife on a chopping block. Maker and blade thickness not documented.",
+        "alt": "A Chinese kitchen knife on a chopping block. Maker and blade thickness not documented.",
+        "author": "Evanherk",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chinees_hakmessmall.jpg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/70/Chinees_hakmessmall.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Uncropped; displayed at a smaller size.",
+        "background": "dark",
+        "width": 801,
+        "height": 524
+      },
+      "makers": [
+        {
+          "id": "misono",
+          "example": "Thin-blade Chinese knives: No. 82 and No. 86. The range also includes heavier models.",
+          "sourceIds": [
+            "misono-chuuka"
+          ]
+        }
+      ]
+    }
+  ]
+}
