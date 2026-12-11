@@ -1,0 +1,513 @@
+{
+  "updated": "2026-12-11",
+  "sources": {
+    "ichimonji": {
+      "label": "Sakai Ichimonji — knife terminology",
+      "url": "https://global.ichimonji.co.jp/pages/knife-terminology-explain"
+    },
+    "masahiro": {
+      "label": "Masahiro — The Story of Kitchen Knives",
+      "url": "https://masahiro-hamono.com/wp/wp-content/uploads/2024/08/the-story-of-kitchen-knives.pdf"
+    },
+    "korin": {
+      "label": "Korin — knife catalogue and shape guide",
+      "url": "https://www.korin.com/site/PDFs/KORINKNIFECATALOG_CLICKABLE.pdf"
+    },
+    "bunka": {
+      "label": "Chef Knives To Go — bunka profiles",
+      "url": "https://www.chefknivestogo.com/bannobunkas.html"
+    },
+    "kiritsuke": {
+      "label": "Yoshihiro — traditional single-bevel kiritsuke",
+      "url": "https://yoshihiro-knives.myshopify.com/collections/knife-type-single-edged-kiritsuke-multi-purpose-knife"
+    },
+    "honesuki": {
+      "label": "Korin — boning knife shapes",
+      "url": "https://www.korin.com/japanese-knives/styles/boning-knife"
+    },
+    "cck": {
+      "label": "Chef Knives To Go — CCK thin slicer example",
+      "url": "https://www.chefknivestogo.com/cckcleaver2.html"
+    },
+    "bevels": {
+      "label": "Japanese Knife Imports — bevels and handedness",
+      "url": "https://www.japaneseknifeimports.com/pages/faq"
+    }
+  },
+  "shapes": [
+    {
+      "id": "gyuto",
+      "name": "Gyuto",
+      "japanese": "牛刀",
+      "category": "Everyday",
+      "bevel": "Double",
+      "length": "180–270 mm",
+      "use": "Slicing, chopping and general prep",
+      "description": "A pointed, versatile chef’s knife. The edge curves towards the tip, with a flatter working area near the heel.",
+      "note": "The curve and height vary considerably between makers. “Wa-gyuto” describes the handle style, not a separate blade shape.",
+      "feature": "Curved edge",
+      "path": "M225 124 Q450 118 645 188 Q490 246 232 229 L221 159 L183 161 L183 140 L214 140 Z",
+      "tip": [
+        645,
+        188
+      ],
+      "heel": [
+        232,
+        229
+      ],
+      "edge": [
+        435,
+        238
+      ],
+      "related": [
+        "santoku",
+        "kiritsuke-gyuto"
+      ],
+      "sourceIds": [
+        "ichimonji",
+        "masahiro"
+      ],
+      "number": "01"
+    },
+    {
+      "id": "santoku",
+      "name": "Santoku",
+      "japanese": "三徳",
+      "category": "Everyday",
+      "bevel": "Double",
+      "length": "165–180 mm",
+      "use": "Vegetables, fish and boneless meat",
+      "description": "A compact all-purpose blade with a tall heel and a rounded spine that drops towards the tip.",
+      "note": "Usually shorter than a gyuto. There is still some curve at the front; the edge is not necessarily completely flat.",
+      "feature": "Rounded tip",
+      "path": "M226 116 L487 116 Q575 118 602 216 Q469 236 232 230 L221 159 L183 161 L183 140 L214 140 Z",
+      "tip": [
+        602,
+        216
+      ],
+      "heel": [
+        232,
+        230
+      ],
+      "edge": [
+        431,
+        231
+      ],
+      "related": [
+        "gyuto",
+        "bunka"
+      ],
+      "sourceIds": [
+        "masahiro",
+        "korin"
+      ],
+      "number": "02"
+    },
+    {
+      "id": "bunka",
+      "name": "Bunka",
+      "japanese": "文化",
+      "category": "Everyday",
+      "bevel": "Double",
+      "length": "165–180 mm",
+      "use": "General prep and fine tip work",
+      "description": "A compact, tall blade with an angular tip. The clipped spine gives the familiar k-tip outline.",
+      "note": "Names overlap with santoku in some catalogues. Here, bunka identifies the angular-tip form shown in the drawing.",
+      "feature": "Angular tip",
+      "path": "M226 116 L503 116 L606 211 Q461 233 232 229 L221 159 L183 161 L183 140 L214 140 Z",
+      "tip": [
+        606,
+        211
+      ],
+      "heel": [
+        232,
+        229
+      ],
+      "edge": [
+        433,
+        229
+      ],
+      "related": [
+        "santoku",
+        "kiritsuke-gyuto"
+      ],
+      "sourceIds": [
+        "bunka"
+      ],
+      "number": "03"
+    },
+    {
+      "id": "kiritsuke-gyuto",
+      "name": "K-tip gyuto",
+      "japanese": "切付牛刀",
+      "category": "Everyday",
+      "bevel": "Double",
+      "length": "210–270 mm",
+      "use": "Longer all-purpose board work",
+      "description": "A gyuto with a clipped, angular tip, often sold as a kiritsuke gyuto.",
+      "note": "The silhouette resembles a traditional kiritsuke, but the double-bevel construction makes it a different tool. Check the grind as well as the name.",
+      "feature": "Clipped tip",
+      "path": "M226 127 L553 127 L650 205 Q470 236 232 228 L221 159 L183 161 L183 140 L214 140 Z",
+      "tip": [
+        650,
+        205
+      ],
+      "heel": [
+        232,
+        228
+      ],
+      "edge": [
+        439,
+        230
+      ],
+      "related": [
+        "gyuto",
+        "kiritsuke"
+      ],
+      "sourceIds": [
+        "kiritsuke",
+        "ichimonji"
+      ],
+      "number": "04"
+    },
+    {
+      "id": "petty",
+      "name": "Petty",
+      "japanese": "ペティ",
+      "category": "Everyday",
+      "bevel": "Double",
+      "length": "90–150 mm",
+      "use": "Trimming, fruit and small tasks",
+      "description": "A small utility knife with a narrow, pointed blade. Useful when a full-size chef’s knife feels cumbersome.",
+      "note": "The low blade leaves less space for your knuckles on a board. Smaller examples are useful for work held in the hand.",
+      "feature": "Low blade",
+      "path": "M229 146 Q382 137 485 178 Q367 212 232 201 L222 162 L183 161 L183 140 L215 143 Z",
+      "tip": [
+        485,
+        178
+      ],
+      "heel": [
+        232,
+        201
+      ],
+      "edge": [
+        355,
+        205
+      ],
+      "related": [
+        "gyuto",
+        "honesuki"
+      ],
+      "sourceIds": [
+        "korin",
+        "masahiro"
+      ],
+      "number": "05"
+    },
+    {
+      "id": "nakiri",
+      "name": "Nakiri",
+      "japanese": "菜切",
+      "category": "Vegetables",
+      "bevel": "Double",
+      "length": "165–180 mm",
+      "use": "Vegetable chopping and slicing",
+      "description": "A tall, nearly rectangular blade with a mostly flat cutting edge. The broad face makes the profile easy to recognise.",
+      "note": "It can resemble an usuba from the side. The usual double bevel is the important difference; it is not a bone cleaver.",
+      "feature": "Flat edge",
+      "path": "M226 109 L584 109 L591 222 Q589 235 576 235 L232 235 L221 159 L183 161 L183 140 L214 140 Z",
+      "tip": [
+        590,
+        222
+      ],
+      "heel": [
+        232,
+        235
+      ],
+      "edge": [
+        432,
+        235
+      ],
+      "related": [
+        "usuba",
+        "chinese-slicer"
+      ],
+      "sourceIds": [
+        "korin",
+        "ichimonji"
+      ],
+      "number": "06"
+    },
+    {
+      "id": "sujihiki",
+      "name": "Sujihiki",
+      "japanese": "筋引",
+      "category": "Slicing",
+      "bevel": "Double",
+      "length": "240–300 mm",
+      "use": "Slicing boneless meat and fish",
+      "description": "A long, low blade for drawing through food in a single stroke. Its narrow face reduces the area touching the cut.",
+      "note": "Often compared with a yanagiba, but normally ground on both sides. It is a slicer rather than a fish-butchery knife.",
+      "feature": "Long, narrow blade",
+      "path": "M227 139 Q477 129 660 179 Q481 207 232 204 L222 160 L183 161 L183 140 L216 143 Z",
+      "tip": [
+        660,
+        179
+      ],
+      "heel": [
+        232,
+        204
+      ],
+      "edge": [
+        451,
+        202
+      ],
+      "related": [
+        "yanagiba",
+        "gyuto"
+      ],
+      "sourceIds": [
+        "korin",
+        "ichimonji"
+      ],
+      "number": "07"
+    },
+    {
+      "id": "yanagiba",
+      "name": "Yanagiba",
+      "japanese": "柳刃",
+      "category": "Slicing",
+      "bevel": "Single",
+      "length": "240–330 mm",
+      "use": "Drawing slices of raw fish",
+      "description": "A long sashimi knife with a pointed tip and a single bevel. The profile is often described as willow-leaf shaped.",
+      "note": "Handedness matters. The back and front are different, and its sharpening technique differs from a double-bevel slicer.",
+      "feature": "Pointed slicer",
+      "path": "M226 137 Q465 127 655 172 Q477 212 232 206 L222 160 L183 161 L183 140 L216 143 Z",
+      "tip": [
+        655,
+        172
+      ],
+      "heel": [
+        232,
+        206
+      ],
+      "edge": [
+        447,
+        207
+      ],
+      "related": [
+        "sujihiki",
+        "takohiki"
+      ],
+      "sourceIds": [
+        "masahiro",
+        "bevels"
+      ],
+      "number": "08"
+    },
+    {
+      "id": "takohiki",
+      "name": "Takohiki",
+      "japanese": "蛸引",
+      "category": "Slicing",
+      "bevel": "Single",
+      "length": "240–330 mm",
+      "use": "Sashimi slicing",
+      "description": "A long, narrow sashimi knife with a squared-off tip, associated with the Tokyo style of fish preparation.",
+      "note": "Also written takobiki. Sakimaru versions have a different, curved tip; the drawing shows the square-tip form.",
+      "feature": "Square tip",
+      "path": "M226 142 L655 142 L655 193 L232 203 L222 160 L183 161 L183 140 L216 143 Z",
+      "tip": [
+        655,
+        193
+      ],
+      "heel": [
+        232,
+        203
+      ],
+      "edge": [
+        442,
+        198
+      ],
+      "related": [
+        "yanagiba",
+        "sujihiki"
+      ],
+      "sourceIds": [
+        "ichimonji",
+        "masahiro"
+      ],
+      "number": "09"
+    },
+    {
+      "id": "deba",
+      "name": "Deba",
+      "japanese": "出刃",
+      "category": "Butchery",
+      "bevel": "Single",
+      "length": "150–210 mm",
+      "use": "Breaking down whole fish",
+      "description": "A short, deep blade with a substantial spine. Its weight and geometry suit fish preparation.",
+      "note": "The side profile does not show its thickness. Controlled work at fish joints is different from chopping through large bones.",
+      "feature": "Deep blade",
+      "path": "M227 110 Q434 105 571 176 Q452 246 232 242 L221 159 L183 161 L183 140 L214 140 Z",
+      "tip": [
+        571,
+        176
+      ],
+      "heel": [
+        232,
+        242
+      ],
+      "edge": [
+        416,
+        237
+      ],
+      "related": [
+        "honesuki",
+        "yanagiba"
+      ],
+      "sourceIds": [
+        "masahiro",
+        "bevels"
+      ],
+      "number": "10"
+    },
+    {
+      "id": "usuba",
+      "name": "Usuba",
+      "japanese": "薄刃",
+      "category": "Vegetables",
+      "bevel": "Single",
+      "length": "165–210 mm",
+      "use": "Precise vegetable work and peeling",
+      "description": "A tall vegetable knife with a single bevel. Used for thin sheets and detailed cuts, including katsuramuki.",
+      "note": "The square-tipped Edo form is shown here. Kamagata usuba has a rounded spine and pointed tip. Neither is simply a single-bevel nakiri substitute.",
+      "feature": "Square Edo profile",
+      "path": "M226 110 L588 110 L588 237 L232 237 L221 159 L183 161 L183 140 L214 140 Z",
+      "tip": [
+        588,
+        237
+      ],
+      "heel": [
+        232,
+        237
+      ],
+      "edge": [
+        431,
+        237
+      ],
+      "related": [
+        "nakiri",
+        "kiritsuke"
+      ],
+      "sourceIds": [
+        "ichimonji",
+        "korin",
+        "bevels"
+      ],
+      "number": "11"
+    },
+    {
+      "id": "kiritsuke",
+      "name": "Kiritsuke",
+      "japanese": "切付",
+      "category": "Specialist",
+      "bevel": "Single",
+      "length": "240–300 mm",
+      "use": "Traditional slicing and vegetable work",
+      "description": "A long, angular-tip single-bevel knife combining aspects of vegetable and sashimi knives.",
+      "note": "This entry covers the traditional form. Many knives sold under the same name are double-bevel k-tip gyuto.",
+      "feature": "Angled tip",
+      "path": "M226 129 L574 129 L653 202 L232 219 L221 159 L183 161 L183 140 L214 140 Z",
+      "tip": [
+        653,
+        202
+      ],
+      "heel": [
+        232,
+        219
+      ],
+      "edge": [
+        442,
+        211
+      ],
+      "related": [
+        "kiritsuke-gyuto",
+        "usuba"
+      ],
+      "sourceIds": [
+        "kiritsuke",
+        "korin"
+      ],
+      "number": "12"
+    },
+    {
+      "id": "honesuki",
+      "name": "Honesuki",
+      "japanese": "骨スキ",
+      "category": "Butchery",
+      "bevel": "Varies",
+      "length": "145–150 mm",
+      "use": "Poultry boning and joint work",
+      "description": "A stiff, triangular boning knife for working around poultry bones and joints. The pointed tip reaches into confined spaces.",
+      "note": "Grinds and handedness vary. Separating a joint is different from chopping through bone; the outline alone cannot tell you the intended use.",
+      "feature": "Triangular blade",
+      "path": "M225 122 Q365 130 526 175 Q392 203 232 238 L221 159 L183 161 L183 140 L214 140 Z",
+      "tip": [
+        526,
+        175
+      ],
+      "heel": [
+        232,
+        238
+      ],
+      "edge": [
+        387,
+        208
+      ],
+      "related": [
+        "deba",
+        "petty"
+      ],
+      "sourceIds": [
+        "honesuki"
+      ],
+      "number": "13"
+    },
+    {
+      "id": "chinese-slicer",
+      "name": "Chinese slicer",
+      "japanese": "片刀",
+      "category": "Everyday",
+      "bevel": "Double",
+      "length": "180–220 mm",
+      "use": "Vegetables and boneless proteins",
+      "description": "A tall rectangular knife with a thin blade. The broad face is useful for transferring chopped ingredients.",
+      "note": "Often called a Chinese cleaver. Thin slicers and heavy bone choppers can look similar; this entry covers the thin slicing type.",
+      "feature": "Tall rectangular face",
+      "path": "M224 93 L600 93 L608 246 Q430 258 232 251 L221 159 L183 161 L183 140 L214 140 Z",
+      "tip": [
+        608,
+        246
+      ],
+      "heel": [
+        232,
+        251
+      ],
+      "edge": [
+        432,
+        253
+      ],
+      "related": [
+        "nakiri",
+        "gyuto"
+      ],
+      "sourceIds": [
+        "cck"
+      ],
+      "number": "14"
+    }
+  ]
+}

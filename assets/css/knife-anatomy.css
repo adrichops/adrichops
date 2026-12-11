@@ -25,8 +25,6 @@
 .knife-hotspot { position:absolute; transform:translate(-50%,-50%); width:44px; height:44px; border:0; background:transparent; pointer-events:auto; padding:0; }
 .knife-hotspot::before { content:""; display:block; margin:14px; width:16px; height:16px; border:2px solid #fff; background:#262c33; border-radius:50%; box-shadow:0 0 0 2px #15191f99; }
 .knife-hotspot[aria-pressed="true"]::before { background:#f96557; }
-.knife-hotspot span { position:absolute; bottom:44px; left:50%; transform:translateX(-50%); width:max-content; max-width:170px; padding:7px 10px; border-radius:4px; background:var(--ink); color:var(--bg); font-size:12px; line-height:1.4; display:none; }
-.knife-hotspot:hover span,.knife-hotspot:focus-visible span,.knife-hotspot[aria-pressed="true"] span { display:block; }
 .knife-inspector { min-width:0; border-left:1px solid var(--line); padding:30px 26px; background:var(--paper); }
 .knife-inspector .term-japanese { font-size:44px; font-weight:600; margin:18px 0 8px; line-height:1.25; }
 .knife-inspector h2 { font-size:28px; margin:4px 0; line-height:1.25; overflow-wrap:anywhere; }
@@ -74,3 +72,15 @@
   .anatomy-glossary input { width:100%; }
   .anatomy-term-groups { grid-template-columns:1fr; gap:22px; }
 }
+
+.knife-leaders { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
+.knife-leaders line { stroke:#9bacae; stroke-width:1; opacity:.8; }
+.knife-leaders circle { fill:#fff; stroke:#33434b; stroke-width:1; }
+.knife-hotspot::before { width:10px; height:10px; margin:17px; }
+.knife-hotspot:focus-visible { outline:2px solid var(--accent); border-radius:50%; }
+.knife-hotspot.is-tooltip { z-index:3; }
+.knife-hotspot:hover::before,.knife-hotspot:focus-visible::before { background:#f96557; }
+.knife-tooltip { position:absolute; z-index:5; pointer-events:none; width:max-content; max-width:calc(100% - 16px); padding:10px 13px; border-radius:6px; background:var(--ink); color:var(--bg); box-shadow:0 4px 16px #0003; font-size:13px; line-height:1.5; }
+.knife-tooltip[hidden] { display:none; }
+.knife-tooltip strong,.knife-tooltip span { display:block; }
+.knife-tooltip span { font-size:12px; }

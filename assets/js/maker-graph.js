@@ -78,7 +78,7 @@
       el('maker-profile').innerHTML='<span class="kicker">'+esc(n.regionName)+' · '+esc(n.location)+'</span><h2>'+esc(n.name)+'</h2><p class="profile-role" style="--role-color:'+roleColor(n.role)+'">'+esc(n.role)+'</p>'+(n.aliases?.length?'<p class="profile-alias">Also known as '+esc(n.aliases.join(', '))+'</p>':'')+'<p>'+esc(n.specialty)+'</p>'+(n.famousLines?.length?'<h3>Known for</h3><ul>'+n.famousLines.map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul>':'')+'<h3>Relationships <span>'+rels.length+'</span></h3><div class="profile-relations">'+(rels.map(relationshipRow).join('') || '<p>No documented connections yet.</p>')+'</div>'+(n.caveat?'<p class="evidence-note">'+esc(n.caveat)+'</p>':'')+'<details class="profile-sources"><summary>Sources</summary>'+(sourceLinks(n.sourceIds) || '<p>No direct source attached yet.</p>')+'</details><button class="button" type="button" data-maker-suggestion-open>Suggest changes</button>';
     } else {
       const r=regions.get(state.region);
-      el('maker-profile').innerHTML='<span class="kicker">'+(r?esc(r.location):'A shared craft')+'</span><h2>'+(r?esc(r.name):'Meet the makers')+'</h2><p>'+(r?esc(r.summary):'A knife may pass through several workshops before it reaches your kitchen. Explore the people, their roles and their connections.')+'</p><h3>A few useful words</h3><dl class="role-glossary"><dt>Blacksmith</dt><dd>Forges and heat-treats the blade.</dd><dt>Sharpener</dt><dd>Grinds the blade geometry and prepares the edge.</dd><dt>Polisher</dt><dd>Refines the surface and finish.</dd><dt>Handle maker</dt><dd>Makes and fits the grip.</dd></dl><a class="text-link" href="/blog/who-made-your-japanese-knife/">Read the beginner\'s guide →</a>';
+      el('maker-profile').innerHTML='<span class="kicker">'+(r?esc(r.location):'A shared craft')+'</span><h2>'+(r?esc(r.name):'Meet the makers')+'</h2><p>'+(r?esc(r.summary):'A knife may pass through several workshops before it reaches your kitchen. Explore the people, their roles and their connections.')+'</p><h3>A few useful words</h3><dl class="role-glossary"><dt>Blacksmith</dt><dd>Forges and heat-treats the blade.</dd><dt>Sharpener</dt><dd>Grinds the blade geometry and prepares the edge.</dd><dt>Polisher</dt><dd>Refines the surface and finish.</dd><dt>Handle maker</dt><dd>Makes and fits the grip.</dd></dl><a class="text-link" href="/knife-anatomy/">Explore the parts of a knife →</a>';
     }
     el('maker-profile').querySelectorAll('[data-person]').forEach(b=>b.onclick=()=>selectNode(b.dataset.person));
     el('maker-profile').querySelectorAll('[data-relation]').forEach(b=>b.onclick=()=>selectEdge(b.dataset.relation));
@@ -206,4 +206,6 @@
   new MutationObserver(()=>{if(cy)cy.style(graphStyles());}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   mobile.addEventListener('change',()=>{graphKey='';render();});
   el('map-status').textContent='';render();
+  const requestedMaker = new URLSearchParams(location.search).get('maker');
+  if (requestedMaker && nodes.has(requestedMaker)) selectNode(requestedMaker);
 })();

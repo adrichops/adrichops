@@ -1,0 +1,1180 @@
+{
+  "entries": [
+    {
+      "title": "Gyuto",
+      "summary": "A pointed, versatile chef’s knife. The edge curves towards the tip, with a flatter working area near the heel. Slicing, chopping and general prep",
+      "type": "Knife shape",
+      "route": "/knife-shapes/gyuto/",
+      "keywords": "牛刀 The curve and height vary considerably between makers. “Wa-gyuto” describes the handle style, not a separate blade shape."
+    },
+    {
+      "title": "Santoku",
+      "summary": "A compact all-purpose blade with a tall heel and a rounded spine that drops towards the tip. Vegetables, fish and boneless meat",
+      "type": "Knife shape",
+      "route": "/knife-shapes/santoku/",
+      "keywords": "三徳 Usually shorter than a gyuto. There is still some curve at the front; the edge is not necessarily completely flat."
+    },
+    {
+      "title": "Bunka",
+      "summary": "A compact, tall blade with an angular tip. The clipped spine gives the familiar k-tip outline. General prep and fine tip work",
+      "type": "Knife shape",
+      "route": "/knife-shapes/bunka/",
+      "keywords": "文化 Names overlap with santoku in some catalogues. Here, bunka identifies the angular-tip form shown in the drawing."
+    },
+    {
+      "title": "K-tip gyuto",
+      "summary": "A gyuto with a clipped, angular tip, often sold as a kiritsuke gyuto. Longer all-purpose board work",
+      "type": "Knife shape",
+      "route": "/knife-shapes/kiritsuke-gyuto/",
+      "keywords": "切付牛刀 The silhouette resembles a traditional kiritsuke, but the double-bevel construction makes it a different tool. Check the grind as well as the name."
+    },
+    {
+      "title": "Petty",
+      "summary": "A small utility knife with a narrow, pointed blade. Useful when a full-size chef’s knife feels cumbersome. Trimming, fruit and small tasks",
+      "type": "Knife shape",
+      "route": "/knife-shapes/petty/",
+      "keywords": "ペティ The low blade leaves less space for your knuckles on a board. Smaller examples are useful for work held in the hand."
+    },
+    {
+      "title": "Nakiri",
+      "summary": "A tall, nearly rectangular blade with a mostly flat cutting edge. The broad face makes the profile easy to recognise. Vegetable chopping and slicing",
+      "type": "Knife shape",
+      "route": "/knife-shapes/nakiri/",
+      "keywords": "菜切 It can resemble an usuba from the side. The usual double bevel is the important difference; it is not a bone cleaver."
+    },
+    {
+      "title": "Sujihiki",
+      "summary": "A long, low blade for drawing through food in a single stroke. Its narrow face reduces the area touching the cut. Slicing boneless meat and fish",
+      "type": "Knife shape",
+      "route": "/knife-shapes/sujihiki/",
+      "keywords": "筋引 Often compared with a yanagiba, but normally ground on both sides. It is a slicer rather than a fish-butchery knife."
+    },
+    {
+      "title": "Yanagiba",
+      "summary": "A long sashimi knife with a pointed tip and a single bevel. The profile is often described as willow-leaf shaped. Drawing slices of raw fish",
+      "type": "Knife shape",
+      "route": "/knife-shapes/yanagiba/",
+      "keywords": "柳刃 Handedness matters. The back and front are different, and its sharpening technique differs from a double-bevel slicer."
+    },
+    {
+      "title": "Takohiki",
+      "summary": "A long, narrow sashimi knife with a squared-off tip, associated with the Tokyo style of fish preparation. Sashimi slicing",
+      "type": "Knife shape",
+      "route": "/knife-shapes/takohiki/",
+      "keywords": "蛸引 Also written takobiki. Sakimaru versions have a different, curved tip; the drawing shows the square-tip form."
+    },
+    {
+      "title": "Deba",
+      "summary": "A short, deep blade with a substantial spine. Its weight and geometry suit fish preparation. Breaking down whole fish",
+      "type": "Knife shape",
+      "route": "/knife-shapes/deba/",
+      "keywords": "出刃 The side profile does not show its thickness. Controlled work at fish joints is different from chopping through large bones."
+    },
+    {
+      "title": "Usuba",
+      "summary": "A tall vegetable knife with a single bevel. Used for thin sheets and detailed cuts, including katsuramuki. Precise vegetable work and peeling",
+      "type": "Knife shape",
+      "route": "/knife-shapes/usuba/",
+      "keywords": "薄刃 The square-tipped Edo form is shown here. Kamagata usuba has a rounded spine and pointed tip. Neither is simply a single-bevel nakiri substitute."
+    },
+    {
+      "title": "Kiritsuke",
+      "summary": "A long, angular-tip single-bevel knife combining aspects of vegetable and sashimi knives. Traditional slicing and vegetable work",
+      "type": "Knife shape",
+      "route": "/knife-shapes/kiritsuke/",
+      "keywords": "切付 This entry covers the traditional form. Many knives sold under the same name are double-bevel k-tip gyuto."
+    },
+    {
+      "title": "Honesuki",
+      "summary": "A stiff, triangular boning knife for working around poultry bones and joints. The pointed tip reaches into confined spaces. Poultry boning and joint work",
+      "type": "Knife shape",
+      "route": "/knife-shapes/honesuki/",
+      "keywords": "骨スキ Grinds and handedness vary. Separating a joint is different from chopping through bone; the outline alone cannot tell you the intended use."
+    },
+    {
+      "title": "Chinese slicer",
+      "summary": "A tall rectangular knife with a thin blade. The broad face is useful for transferring chopped ingredients. Vegetables and boneless proteins",
+      "type": "Knife shape",
+      "route": "/knife-shapes/chinese-slicer/",
+      "keywords": "片刀 Often called a Chinese cleaver. Thin slicers and heavy bone choppers can look similar; this entry covers the thin slicing type."
+    },
+    {
+      "title": "Ajioka Cutlery Factory",
+      "summary": "Workshop where Yasuaki Taira began learning Japanese-knife sharpening in 1983.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=ajioka-cutlery-factory",
+      "keywords": "Sakai Workshop Ajioka Hamono Seisakusho 味岡刃物製作所 "
+    },
+    {
+      "title": "Tadataka Maruyama",
+      "summary": "Grinding, polishing and sharpening HADO knives, documented in Knifewear's July 2024 interview.",
+      "type": "Sharpener / Polisher",
+      "route": "/maker-map/?maker=tadataka-maruyama",
+      "keywords": "Sakai Sharpener / Polisher  HADO Sumi (historical work) HADO Kirisame (historical work)"
+    },
+    {
+      "title": "Kenya Togashi",
+      "summary": "Named sharpener on Hitohira's Togashi Blue #1 single-bevel gyuto.",
+      "type": "Sharpener",
+      "route": "/maker-map/?maker=kenya-togashi",
+      "keywords": "Sakai Sharpener  Togashi Blue #1 single-bevel gyuto"
+    },
+    {
+      "title": "Heihachi",
+      "summary": "Kyuzo's father and early teacher in rough sharpening, as described by Hitohira.",
+      "type": "Sharpener",
+      "route": "/maker-map/?maker=heihachi",
+      "keywords": "Sakai Sharpener  "
+    },
+    {
+      "title": "Kambei",
+      "summary": "Wide double-bevel sharpening; Hitohira names him as a teacher of Kyuzo.",
+      "type": "Sharpener",
+      "route": "/maker-map/?maker=kambei",
+      "keywords": "Sakai Sharpener  Oboro"
+    },
+    {
+      "title": "Taihei",
+      "summary": "Third-generation handle maker. Began carrying on the family craft in 1992, shaping wood and horn individually.",
+      "type": "Handle maker",
+      "route": "/maker-map/?maker=taihei",
+      "keywords": "Sakai Handle maker  Taihei wa handles Oboro custom handles"
+    },
+    {
+      "title": "Ikeda",
+      "summary": "Sakai carbon forging, traditional single-bevel work and honyaki-adjacent buying context.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=ikeda",
+      "keywords": "Sakai Blacksmith  Ikeda-forged Sakai blades Honyaki and carbon steel listings"
+    },
+    {
+      "title": "Nomura",
+      "summary": "Sakai sharpening, bevel geometry and final cutting feel.",
+      "type": "Sharpener",
+      "route": "/maker-map/?maker=nomura",
+      "keywords": "Sakai Sharpener  Nomura-sharpened Sakai blades"
+    },
+    {
+      "title": "Kenichi Shiraki",
+      "summary": "Sakai carbon forging lineage, honyaki capability and apprenticeship influence.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=kenichi-shiraki",
+      "keywords": "Sakai Blacksmith  Shiraki-forged Sakai blades"
+    },
+    {
+      "title": "Satoshi Nakagawa",
+      "summary": "Ginsan, Aogami, Shirogami and honyaki-capable Sakai forging.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=satoshi-nakagawa",
+      "keywords": "Sakai Blacksmith  Nakagawa Ginsan Nakagawa Aogami Nakagawa Shirogami"
+    },
+    {
+      "title": "Ashi Hamono",
+      "summary": "Thin Sakai laser geometry and clean monosteel performance.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=ashi-hamono",
+      "keywords": "Sakai Workshop  Ashi Ginga AEB-L Ginga White #2 Ginga"
+    },
+    {
+      "title": "Mitsuaki Takada",
+      "summary": "Thin convex hamaguri-style grinding, Suiboku finish and modern Sakai polish.",
+      "type": "Sharpener / Polisher",
+      "route": "/maker-map/?maker=mitsuaki-takada",
+      "keywords": "Sakai Sharpener / Polisher Yohei Hitohira Yohei Takada no Hamono Takada Suiboku Takada Reika Takada Ginsan"
+    },
+    {
+      "title": "Konosuke",
+      "summary": "Sakai curation where smith, sharpener and exact line define the knife.",
+      "type": "Brand",
+      "route": "/maker-map/?maker=konosuke",
+      "keywords": "Sakai Brand  Fujiyama FM Fujiyama HD2"
+    },
+    {
+      "title": "Morihiro",
+      "summary": "Reference-point Sakai sharpening identity behind original Fujiyama context, with later student-lineage relevance for sharpeners such as Nishida, Tadokoro and the Kyuzo/Yauchi trail.",
+      "type": "Sharpener",
+      "route": "/maker-map/?maker=morihiro",
+      "keywords": "Sakai Sharpener  Konosuke Fujiyama context Morihiro sharpening lineage Tanaka x Morihiro Kagekiyo"
+    },
+    {
+      "title": "Nishida",
+      "summary": "Sakai sharpener represented here as part of Morihiro student-lineage context and Baba Hamono / Kagekiyo sharpening context; the Reddit deep dive frames Nishida as a balance of thin cutting feel, taper and confidence.",
+      "type": "Sharpener",
+      "route": "/maker-map/?maker=nishida",
+      "keywords": "Sakai Sharpener  Morihiro student-lineage sharpening Baba Hamono / Kagekiyo sharpening context Tanaka x Nishida Kagekiyo"
+    },
+    {
+      "title": "Kazumi Kawakita",
+      "summary": "Sakai sharpening lineage node for the Kawakita to Morihiro relationship.",
+      "type": "Sharpener",
+      "route": "/maker-map/?maker=kazumi-kawakita",
+      "keywords": "Sakai Sharpener  Kawakita sharpening lineage"
+    },
+    {
+      "title": "Yoshikazu Tanaka",
+      "summary": "Sakai City master blacksmith with 50-plus years at the forge; a carbon, Blue #1, White steel, Damascus and honyaki-adjacent reference point.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=yoshikazu-tanaka",
+      "keywords": "Sakai Blacksmith  Tanaka Blue #1 Tanaka White #1 Tanaka x Kyuzo Tanaka x Tadokoro JNS x Yoshikazu Tanaka Kokorozashi"
+    },
+    {
+      "title": "Kenji Togashi",
+      "summary": "Sakai blacksmith frequently discussed around honyaki, carbon forging and high-end retailer lines.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=kenji-togashi",
+      "keywords": "Sakai Blacksmith  Togashi honyaki Togashi White #1 Togashi Blue #1"
+    },
+    {
+      "title": "Tadokoro Hamono",
+      "summary": "Sakai sharpening and finishing house, represented here with Morihiro student-lineage context and collaborations with named smiths; the wide-bevel deep dive describes Tadokoro as the sturdier, food-release-leaning branch of the comparison.",
+      "type": "Sharpener",
+      "route": "/maker-map/?maker=tadokoro-hamono",
+      "keywords": "Sakai Sharpener  Tanaka x Tadokoro Tadokoro Ginsan Tadokoro Blue #1 Nakagawa x Tadokoro"
+    },
+    {
+      "title": "Kyuzo / Yauchi",
+      "summary": "Sakai wide-bevel sharpening trail kept separate from Myojin/Izo; the Reddit deep dive frames Kyuzo as the more aggressive, high-performance hollow-grind side of the Morihiro-student comparison.",
+      "type": "Sharpener",
+      "route": "/maker-map/?maker=kyuzo-yauchi",
+      "keywords": "Sakai Sharpener Kyuzo Takeshi Yauchi Yauchi Tanaka x Kyuzo Nakagawa x Kyuzo Togashi x Kyuzo"
+    },
+    {
+      "title": "Hitohira",
+      "summary": "Curated Japanese knife brand where hidden and named smith/sharpener pairings matter.",
+      "type": "Brand",
+      "route": "/maker-map/?maker=hitohira",
+      "keywords": "Sakai Brand  Tanaka x Kyuzo Togashi x Kyuzo Nakagawa x Morihiro"
+    },
+    {
+      "title": "Sakai Kikumori",
+      "summary": "Established Sakai brand and house line context for named smith/sharpener discussion.",
+      "type": "Brand",
+      "route": "/maker-map/?maker=sakai-kikumori",
+      "keywords": "Sakai Brand  Kikuzuki Nihonko Sakai Kikumori house lines"
+    },
+    {
+      "title": "Sakai Takayuki",
+      "summary": "Large Sakai brand context for commercial lines, traditional profiles and export-visible knives.",
+      "type": "Brand",
+      "route": "/maker-map/?maker=sakai-takayuki",
+      "keywords": "Sakai Brand  Grand Chef Ginsan 33-layer Damascus"
+    },
+    {
+      "title": "HADO / Fukui",
+      "summary": "Modern Sakai presentation with named craft, Ginsan lines and clean finishing.",
+      "type": "Brand",
+      "route": "/maker-map/?maker=hado",
+      "keywords": "Sakai Brand  HADO Sumi HADO Junpaku HADO Ginsan"
+    },
+    {
+      "title": "Baba Hamono",
+      "summary": "Sakai maker network, Kagekiyo house identity and in-workshop sharpening context.",
+      "type": "Brand",
+      "route": "/maker-map/?maker=baba-hamono",
+      "keywords": "Sakai Brand  Kagekiyo Sakai Ichiji"
+    },
+    {
+      "title": "Kagekiyo",
+      "summary": "Baba Hamono's high-end house line, built around Sakai forged knife tradition, in-workshop hatsuke and Urushi handle work.",
+      "type": "Line / Brand",
+      "route": "/maker-map/?maker=kagekiyo",
+      "keywords": "Sakai Line / Brand  Kagekiyo White #1 Kagekiyo White #2 Kagekiyo Blue #1 Kagekiyo Chromax"
+    },
+    {
+      "title": "Momose Juntetsu",
+      "summary": "Traditional Urushi lacquerware handle craft credited by Baba Hamono for Kagekiyo handles.",
+      "type": "Handle maker",
+      "route": "/maker-map/?maker=momose-juntetsu",
+      "keywords": "Sakai Handle maker  Kagekiyo Urushi handles"
+    },
+    {
+      "title": "Futoshi Nagao",
+      "summary": "Sakai honyaki-maker node added from the honyaki maker trail; keep product claims tied to exact listings.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=futoshi-nagao",
+      "keywords": "Sakai Blacksmith  Nagao honyaki"
+    },
+    {
+      "title": "Genkai",
+      "summary": "Sakai honyaki context and Hitohira-listed brand trail for higher-end traditional work.",
+      "type": "Blacksmith / Brand",
+      "route": "/maker-map/?maker=genkai",
+      "keywords": "Sakai Blacksmith / Brand  Genkai honyaki Hitohira Genkai"
+    },
+    {
+      "title": "Hiroki Ashi",
+      "summary": "Sakai honyaki maker trail connected to the broader Ashi buyer context.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=hiroki-ashi",
+      "keywords": "Sakai Blacksmith  Ashi honyaki context"
+    },
+    {
+      "title": "Jyunichi Takagi",
+      "summary": "Sakai honyaki-maker node for mapping high-end monosteel and hamon discussions.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=jyunichi-takagi",
+      "keywords": "Sakai Blacksmith  Takagi honyaki"
+    },
+    {
+      "title": "Okishiba Masakuni",
+      "summary": "Sakai honyaki-maker node for traditional high-skill forging context.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=okishiba-masakuni",
+      "keywords": "Sakai Blacksmith  Okishiba Masakuni honyaki"
+    },
+    {
+      "title": "Jun Mizuno",
+      "summary": "Sakai honyaki-maker and Mizuno Tanrenjo trail for honyaki and traditional carbon work.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=jun-mizuno",
+      "keywords": "Sakai Blacksmith Mizuno Tanrenjo Mizuno Tanrenjo Mizuno honyaki"
+    },
+    {
+      "title": "Yasha Yukawa",
+      "summary": "Sakai honyaki-maker node for preserving named high-end forging references.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=yasha-yukawa",
+      "keywords": "Sakai Blacksmith  Yukawa honyaki"
+    },
+    {
+      "title": "Yoshikazu Ikeda",
+      "summary": "Named Sakai honyaki maker trail, separate from the generic Ikeda/Nomura relationship example.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=yoshikazu-ikeda",
+      "keywords": "Sakai Blacksmith  Ikeda honyaki"
+    },
+    {
+      "title": "Tatsuo Ikeda",
+      "summary": "Named Sakai honyaki maker trail, kept distinct from other Ikeda references.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=tatsuo-ikeda",
+      "keywords": "Sakai Blacksmith  Tatsuo Ikeda honyaki"
+    },
+    {
+      "title": "Yoshihiro / Yamawaki",
+      "summary": "Sakai honyaki brand trail and Cleancut-listed Yoshihiro Yauji product context across ATS34 and Aogami #2 knives.",
+      "type": "Brand",
+      "route": "/maker-map/?maker=yoshihiro-yamawaki",
+      "keywords": "Sakai Brand Yoshihiro Yauji Yoshihiro honyaki Yoshihiro Yauji ATS34 Yoshihiro Yauji Aogami #2"
+    },
+    {
+      "title": "Kazuo Doi",
+      "summary": "Earlier generation of the Sakai Doi forge; taught his son Keijiro.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=kazuo-doi",
+      "keywords": "Sakai Blacksmith  "
+    },
+    {
+      "title": "Keijiro Doi",
+      "summary": "Historical Sakai smith known for low-temperature forging and Blue #2 steel. Died in 2017.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=keijiro-doi",
+      "keywords": "Sakai Blacksmith  Doi Blue #2"
+    },
+    {
+      "title": "Itsuo Doi",
+      "summary": "Continues the family forging techniques learned from Keijiro, including low-temperature work with Blue #2.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=itsuo-doi",
+      "keywords": "Sakai Blacksmith  Suisin Doi"
+    },
+    {
+      "title": "Kohei Ebuchi",
+      "summary": "Second-generation smith in the Sakai/Osaka knife industry. Knifewear's 2025 visit documents carbon-steel forging of single- and double-bevel blades.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=kohei-ebuchi",
+      "keywords": "Sakai Blacksmith  Touroku Sakai Touroku Sakai Tohwa"
+    },
+    {
+      "title": "Yoshikane Hamono",
+      "summary": "Sanjo convex grinds, SKD, White #2 and controlled workhorse geometry.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=yoshikane",
+      "keywords": "Sanjo Workshop  Yoshikane SKD Yoshikane White #2 Nashiji gyuto"
+    },
+    {
+      "title": "Toshihiro Wakui",
+      "summary": "Small-shop Sanjo forging with Yoshikane influence; JNS documents White #2, Blue #2, Damascus and natural-stone-finished Kokorozashi/Seiryu contexts.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=toshihiro-wakui",
+      "keywords": "Sanjo Blacksmith  Wakui White #2 Wakui nashiji Wakui kasumi Kokorozashi Wakui Wakui Seiryu Wakui Damascus"
+    },
+    {
+      "title": "Syuuji Toyama",
+      "summary": "Handmade Sanjo carbon knives, strong food-moving geometry and JNS-exclusive Noborikoi context across Blue, White and honyaki work.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=syuuji-toyama",
+      "keywords": "Sanjo Blacksmith  Noborikoi Toyama Blue steel Toyama White steel Toyama honyaki"
+    },
+    {
+      "title": "Shigefusa",
+      "summary": "Tokifusa Iizuka and sons in Sanjo; benchmark hand work with Swedish carbon steel, sen finishing, kasumi and in-house Kitaeji cladding.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=shigefusa",
+      "keywords": "Sanjo Blacksmith Tokifusa Iizuka Iizuka family Shigefusa Kitaeji Shigefusa Kasumi Shigefusa Western"
+    },
+    {
+      "title": "Tokifusa Iizuka",
+      "summary": "Named Shigefusa family blacksmith in Sanjo; JNS describes him working with his two sons in a small workshop.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=tokifusa-iizuka",
+      "keywords": "Sanjo Blacksmith  Shigefusa Kasumi Shigefusa Kitaeji"
+    },
+    {
+      "title": "Iizuka family workshop",
+      "summary": "Small Sanjo family workshop behind Shigefusa, represented separately so the graph can show the father-and-sons production context.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=iizuka-family-workshop",
+      "keywords": "Sanjo Workshop  Shigefusa workshop"
+    },
+    {
+      "title": "Kosuke Iwasaki",
+      "summary": "Teacher-lineage node for Tokifusa Iizuka before the Shigefusa workshop context.",
+      "type": "Blacksmith / Teacher",
+      "route": "/maker-map/?maker=kosuke-iwasaki",
+      "keywords": "Sanjo Blacksmith / Teacher  Iwasaki training lineage"
+    },
+    {
+      "title": "Nagashima",
+      "summary": "Later teacher-lineage node for Tokifusa Iizuka in the Shigefusa source trail.",
+      "type": "Blacksmith / Teacher",
+      "route": "/maker-map/?maker=nagashima",
+      "keywords": "Sanjo Blacksmith / Teacher  Nagashima training lineage"
+    },
+    {
+      "title": "Kiyoshi Kato",
+      "summary": "Carbon forging reference point distinct from Echizen's Yoshimi Kato and Sakai blacksmiths; Yoshiaki Fujiwara is the knife-name trail to reconcile by listing.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=kiyoshi-kato",
+      "keywords": "Sanjo Blacksmith Kato Kato-san Kato Workhorse Yoshiaki Fujiwara Kato Workhorse Kato Kasumi Kato honyaki Yoshiaki Fujiwara"
+    },
+    {
+      "title": "Munetoshi / Kouichi Tsurumaki",
+      "summary": "Third-generation Sanjo blacksmith with axe, nata and heavy-blade background; rustic water-quenched, hand-laminated White steel work built for toughness.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=munetoshi",
+      "keywords": "Sanjo Blacksmith Kouichi Tsurumaki Munetoshi Sanjo Munetoshi Kurouchi Munetoshi Sanjo Munetoshi Wa Butcher"
+    },
+    {
+      "title": "Masashi Yamamoto",
+      "summary": "Sanjo profile language, distinctive grinds and visually expressive lines.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=masashi-yamamoto",
+      "keywords": "Sanjo Blacksmith  Kokuen SLD VS1"
+    },
+    {
+      "title": "Tadafusa",
+      "summary": "Sanjo workshop making household and professional kitchen knives with a factory shop in Sanjo.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=tadafusa",
+      "keywords": "Sanjo Workshop  Hocho Kobo Tadafusa Tadafusa bread knife Sanjo workshop knives"
+    },
+    {
+      "title": "Shinichi Watanabe",
+      "summary": "Sanjo blacksmith making hand-forged custom kitchen knives and professional blades.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=shinichi-watanabe",
+      "keywords": "Sanjo Blacksmith  Watanabe Pro Watanabe custom kitchen knives"
+    },
+    {
+      "title": "Naoki Mazaki",
+      "summary": "Sanjo blacksmith known for evolving grinds, tall profiles and White #2 workhorse discussions.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=naoki-mazaki",
+      "keywords": "Sanjo Blacksmith  Mazaki White #2 Mazaki nashiji Mazaki kurouchi"
+    },
+    {
+      "title": "Hinoura Hamono",
+      "summary": "Sanjo family workshop lineage around Mutsumi and Tsukasa Hinoura.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=hinoura-hamono",
+      "keywords": "Sanjo Workshop  Hinoura Ajikataya Hinoura River Jump Hinoura White #2"
+    },
+    {
+      "title": "Mutsumi Hinoura",
+      "summary": "Senior Sanjo smith and father-lineage node for Tsukasa Hinoura.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=mutsumi-hinoura",
+      "keywords": "Sanjo Blacksmith  Mutsumi Hinoura Ajikataya Mutsumi Hinoura White #2"
+    },
+    {
+      "title": "Tsukasa Hinoura",
+      "summary": "Sanjo blacksmith known for high-finish carbon work, River Jump and family-workshop lineage.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=tsukasa-hinoura",
+      "keywords": "Sanjo Blacksmith  Tsukasa Hinoura River Jump Tsukasa Hinoura White #2 Kurikoma"
+    },
+    {
+      "title": "Isamitsu Hamono",
+      "summary": "Small Sanjo workshop node with Hitohira-listed Abe Isamitsu smith context; buyer-facing filters show carbon steel kitchen knives in White #1 and Aogami Super, including gyuto, kiritsuke gyuto, santoku and petty profiles.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=isamitsu-hamono",
+      "keywords": "Sanjo Workshop Abe Isamitsu Blacksmith Isamitsu Isamitsu Aogami Super Isamitsu White #1 Isamitsu White #2 Isamitsu kasumi"
+    },
+    {
+      "title": "Tsuneo Yoshida",
+      "summary": "Former head of Yoshikane manufacturing; uncle of Masashi Yamamoto.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=tsuneo-yoshida",
+      "keywords": "Sanjo Blacksmith  Yoshikane"
+    },
+    {
+      "title": "Kazuomi Yamamoto",
+      "summary": "Named by Cleancut as Yoshikane's leader and successor to Tsuneo Yoshida.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=kazuomi-yamamoto",
+      "keywords": "Sanjo Blacksmith  Yoshikane Shirogami #2"
+    },
+    {
+      "title": "Gihei Hamono",
+      "summary": "Sanjo workshop whose named blacksmiths are Atsushi Hosokawa and Takashi Hosokawa.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=gihei-hamono",
+      "keywords": "Sanjo Workshop  Gihei Aogami #2"
+    },
+    {
+      "title": "Atsushi Hosokawa",
+      "summary": "Named by Knifewear as a maker at Gihei Hamono in Sanjo.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=atsushi-hosokawa",
+      "keywords": "Sanjo Blacksmith  Gihei Aogami #2"
+    },
+    {
+      "title": "Takashi Hosokawa",
+      "summary": "Named by Knifewear as a maker at Gihei Hamono in Sanjo.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=takashi-hosokawa",
+      "keywords": "Sanjo Blacksmith  Gihei Aogami #2"
+    },
+    {
+      "title": "Yujiro Hinoura",
+      "summary": "Second-generation Hinoura workshop owner. Mutsumi describes learning knife making by observing him early in his career.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=yujiro-hinoura",
+      "keywords": "Sanjo Blacksmith  Hinoura workshop"
+    },
+    {
+      "title": "Ogata",
+      "summary": "Independent Takefu maker of thin SG2 knives. Previously worked with Shiro Kamo as a sharpener, according to Cleancut.",
+      "type": "Sharpener / Maker",
+      "route": "/maker-map/?maker=ogata",
+      "keywords": "Echizen Sharpener / Maker  Ogata SG2"
+    },
+    {
+      "title": "Takefu Knife Village",
+      "summary": "Regional maker hub for Echizen forged knives and shared craft visibility.",
+      "type": "Cooperative",
+      "route": "/maker-map/?maker=takefu-knife-village",
+      "keywords": "Echizen Cooperative  Takefu maker network"
+    },
+    {
+      "title": "Yu Kurosaki",
+      "summary": "Highly recognizable hammered and patterned finishes with modern export visibility.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=yu-kurosaki",
+      "keywords": "Echizen Blacksmith  Senko Fujin Shizuku Raijin"
+    },
+    {
+      "title": "Takeshi Saji",
+      "summary": "Expressive Damascus, western handles, R2/SG2 and outdoor-leaning visual language.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=takeshi-saji",
+      "keywords": "Echizen Blacksmith  Saji Rainbow Damascus Saji R2 Saji VG10 Damascus"
+    },
+    {
+      "title": "Shiro Kamo",
+      "summary": "Accessible handmade carbon and stainless-clad Echizen knives.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=shiro-kamo",
+      "keywords": "Echizen Blacksmith  Shiro Kamo Aogami Super Black Dragon Akuma"
+    },
+    {
+      "title": "Yoshimi Kato",
+      "summary": "Damascus, SG2/R2 and clean modern Echizen lines.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=yoshimi-kato",
+      "keywords": "Echizen Blacksmith  Kato SG2 Kato Damascus Kato Nashiji"
+    },
+    {
+      "title": "Katsuyasu Kamo",
+      "summary": "Traditional Echizen forging at Kamo Hamono, including forged knives and agricultural blades.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=katsuyasu-kamo",
+      "keywords": "Echizen Blacksmith  Kamo Hamono Echizen forged knives"
+    },
+    {
+      "title": "Anryu Knives",
+      "summary": "Takefu Knife Village member workshop in the Echizen maker network.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=anryu-hamono",
+      "keywords": "Echizen Workshop  Anryu knives Echizen forged knives"
+    },
+    {
+      "title": "Kitaoka Knives",
+      "summary": "Takefu Knife Village member workshop tied to traditional Echizen forged knives.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=kitaoka-hamono",
+      "keywords": "Echizen Workshop  Kitaoka knives Echizen single-bevel context"
+    },
+    {
+      "title": "Yuji Totani",
+      "summary": "Sharpening Four representative, traditional craftsman and specialist in edge setting and repair.",
+      "type": "Sharpener",
+      "route": "/maker-map/?maker=yuji-totani",
+      "keywords": "Echizen Sharpener  Sharpening Four HATSU"
+    },
+    {
+      "title": "Sharpening Four",
+      "summary": "Takefu Knife Village sharpening workshop context for edge setting, repair and finishing.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=sharpening-four",
+      "keywords": "Echizen Workshop  Sharpening Four HATSU"
+    },
+    {
+      "title": "Okada Knives",
+      "summary": "Takefu Knife Village member workshop in the Echizen production network.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=okada-hamono",
+      "keywords": "Echizen Workshop  Okada knives"
+    },
+    {
+      "title": "Kamoto Hamono",
+      "summary": "Takefu Knife Village member workshop in the Echizen production network.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=kamoto-hamono",
+      "keywords": "Echizen Workshop Kamotou Kamoto Hamono"
+    },
+    {
+      "title": "Honda Knives",
+      "summary": "Takefu Knife Village member workshop in the Echizen production network.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=honda-hamono",
+      "keywords": "Echizen Workshop  Honda knives"
+    },
+    {
+      "title": "Yamamoto Knives",
+      "summary": "Takefu Knife Village member workshop in the Echizen production network.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=yamamoto-hamono",
+      "keywords": "Echizen Workshop  Yamamoto knives"
+    },
+    {
+      "title": "Masakuni Kurosaki",
+      "summary": "Kurosaki family Echizen craft node linked through Takefu Knife Village's STYLE-K listing.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=masakuni-kurosaki",
+      "keywords": "Echizen Blacksmith  STYLE-K"
+    },
+    {
+      "title": "Hatono Hamono",
+      "summary": "Takefu Knife Village member workshop in the Echizen production network.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=hatono-hamono",
+      "keywords": "Echizen Workshop  Hatono Hamono"
+    },
+    {
+      "title": "Takamura Hamono",
+      "summary": "Thin stainless and powdered-steel laser knives from Fukui/Sabae context, often compared with Tojiro as the next performance step.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=takamura",
+      "keywords": "Echizen Workshop  Takamura R2 Takamura Chromax Takamura VG10"
+    },
+    {
+      "title": "Ryusen Hamono",
+      "summary": "High-finish Fukui stainless and Damascus production with polished fit-and-finish context.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=ryusen",
+      "keywords": "Echizen Workshop  Bonten Unryu Blazen Tanganryu"
+    },
+    {
+      "title": "Shibata Koutetsu",
+      "summary": "Thin, hard SG2 performance knives designed around cutting feel; Cleancut describes Takayuki Shibata as a well-known sharpener and emphasizes the fragile, high-performance geometry.",
+      "type": "Sharpener / Brand",
+      "route": "/maker-map/?maker=shibata-koutetsu",
+      "keywords": "Echizen Sharpener / Brand Takayuki Shibata Shibata Kotetsu Shibata Koutetsu SG2 Shibata Kotetsu Bunka Shibata Kotetsu Gyuto"
+    },
+    {
+      "title": "Hiroshi Kato",
+      "summary": "Takefu Knife Village founding member and teacher. Knifewear documents Toru Tamura and Yu Kurosaki among his apprentices.",
+      "type": "Blacksmith / Teacher",
+      "route": "/maker-map/?maker=hiroshi-kato",
+      "keywords": "Echizen Blacksmith / Teacher  Masakage Kiri (historical) Masakage Yuki (historical) Masakage Koishi (historical)"
+    },
+    {
+      "title": "Myojin Riki Seisakusho",
+      "summary": "Kochi workshop context for Myojin family polishing and finishing.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=myojin-riki-seisakusho",
+      "keywords": "Tosa / Kochi Workshop  Myojin Riki Seisakusho Myojin SG2 Myojin Cobalt Special"
+    },
+    {
+      "title": "Naohito Myojin",
+      "summary": "High-end convex sharpening and polishing; Myojin and Izo are treated here as buyer-facing names for the Naohito Myojin profile.",
+      "type": "Sharpener / Polisher",
+      "route": "/maker-map/?maker=naohito-myojin",
+      "keywords": "Tosa / Kochi Sharpener / Polisher Myojin Izo Myojin Riki Tetsujin Myojin Cobalt Special Izo Myojin-polished collaborations"
+    },
+    {
+      "title": "Toru Tamura",
+      "summary": "Named Tetsujin blacksmith; also credited with forging Shirasagi White #2. Knifewear records training under Hiroshi Kato.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=toru-tamura",
+      "keywords": "Tosa / Kochi Blacksmith  Tetsujin kasumi Tetsujin metal flow Tamura forged lines"
+    },
+    {
+      "title": "Tetsujin",
+      "summary": "Buyer-facing line identity where smith and polisher attribution matter.",
+      "type": "Brand",
+      "route": "/maker-map/?maker=tetsujin",
+      "keywords": "Tosa / Kochi Brand  Tetsujin Metal Flow Tetsujin kasumi Tetsujin Blue #2 Kasumi Tetsujin blue steel"
+    },
+    {
+      "title": "Zakuri",
+      "summary": "Kochi/Tosa Knife Japan line for rustic carbon profiles, especially small working knives and single-bevel utility shapes.",
+      "type": "Brand / Workshop",
+      "route": "/maker-map/?maker=zakuri",
+      "keywords": "Tosa / Kochi Brand / Workshop  Zakuri Shime-bocho Zakuri Yanagiba-bocho Zakuri Funayuki-bocho Zakuri Ko-bocho"
+    },
+    {
+      "title": "Toyonaga Hamono",
+      "summary": "Tosa/Kochi Knife Japan maker context for specialty single-bevel and regional working profiles in Gingami #3 and Aogami #2.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=toyonaga-hamono",
+      "keywords": "Tosa / Kochi Workshop  Toyonaga Kiritsuke Gingami #3 Toyonaga Hamokiri Gingami #3 Toyonaga Fuguhiki Aogami #2 Toyonaga Funayuki Honyaki Gingami #3"
+    },
+    {
+      "title": "Sasaoka Hasamiya",
+      "summary": "Tosa Knife Japan branch with Sanuki-no-Megumi and Tosa-no-Daichi product lines.",
+      "type": "Brand / Workshop",
+      "route": "/maker-map/?maker=sasaoka-hasamiya",
+      "keywords": "Tosa / Kochi Brand / Workshop  Sanuki-no-Megumi Tosa-no-Daichi"
+    },
+    {
+      "title": "Katsuhide Kajiya",
+      "summary": "Kochi/Tosa workshop listed by Knife Japan; exact steel and profile claims should stay attached to individual listings.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=katsuhide-kajiya",
+      "keywords": "Tosa / Kochi Workshop  Katsuhide Kajiya knives"
+    },
+    {
+      "title": "Tosa blacksmith context",
+      "summary": "Regional context for Kochi/Tosa forged kitchen and utility knives.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=tosa-kajiya",
+      "keywords": "Tosa / Kochi Workshop  Tosa forged knives Kochi handmade knives"
+    },
+    {
+      "title": "Tateo Myojin",
+      "summary": "Single-bevel specialist in the Myojin family workshop; father of Naohito.",
+      "type": "Sharpener",
+      "route": "/maker-map/?maker=tateo-myojin",
+      "keywords": "Tosa / Kochi Sharpener  Hatsukokoro Shirasagi White #2"
+    },
+    {
+      "title": "Eiji Sasaoka",
+      "summary": "Founded Sasaoka Hasami after twelve years working and training in Sakai. Made scissors, garden tools and kitchen knives.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=eiji-sasaoka",
+      "keywords": "Tosa / Kochi Blacksmith  Sasaoka edge tools"
+    },
+    {
+      "title": "Satoru Sasaoka",
+      "summary": "Second-generation Sasaoka maker who joined his father Eiji in the Tosa family business.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=satoru-sasaoka",
+      "keywords": "Tosa / Kochi Blacksmith  Sasaoka kitchen knives"
+    },
+    {
+      "title": "Tanaka Uchihamono",
+      "summary": "Forged kitchen knives; read by exact smith, line, grind and retailer details.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=tanaka-uchihamono",
+      "keywords": "Miki / Hyogo Workshop  Tanaka Uchihamono listings Tanaka forged knives"
+    },
+    {
+      "title": "Shigeki Tanaka",
+      "summary": "Miki-area blacksmith associated with Tanaka Uchihamono; Cleancut describes limited hand-forged production just outside Kobe, led by Shigeki after Kazuyuki Tanaka.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=shigeki-tanaka",
+      "keywords": "Miki / Hyogo Blacksmith  Tanaka Blue #2 Tanaka R2 Tanaka VG10 Damascus Tanaka R2 Custom Tanaka Kazu Tanaka VIP"
+    },
+    {
+      "title": "Katsuto Tanaka",
+      "summary": "Tanaka family/workshop context for Miki forged knives.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=katsuto-tanaka",
+      "keywords": "Miki / Hyogo Blacksmith  Tanaka family workshop Miki forged knives"
+    },
+    {
+      "title": "Misono",
+      "summary": "Seki-made western-handled professional knives, especially UX10 and Swedish carbon lines.",
+      "type": "Brand",
+      "route": "/maker-map/?maker=misono",
+      "keywords": "Seki / Gifu Brand  UX10 Swedish Carbon 440"
+    },
+    {
+      "title": "MAC",
+      "summary": "Thin stamped/semi-stamped Japanese professional kitchen knives with high export visibility.",
+      "type": "Brand",
+      "route": "/maker-map/?maker=mac",
+      "keywords": "Seki / Gifu Brand  MTH-80 Professional series Superior series"
+    },
+    {
+      "title": "Masahiro",
+      "summary": "Seki production knives for professional kitchens, stainless workhorse context and asymmetrical edge discussions.",
+      "type": "Brand",
+      "route": "/maker-map/?maker=masahiro",
+      "keywords": "Seki / Gifu Brand  MV-H Carbon Bessaku"
+    },
+    {
+      "title": "Glestain",
+      "summary": "Seki production knives with distinctive scalloped/granton-style blade faces.",
+      "type": "Brand",
+      "route": "/maker-map/?maker=glestain",
+      "keywords": "Seki / Gifu Brand  Glestain gyuto Glestain santoku Glestain slicers"
+    },
+    {
+      "title": "Hattori",
+      "summary": "Seki custom and high-finish workshop context often discussed around FH and KD lines.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=hattori",
+      "keywords": "Seki / Gifu Workshop  FH KD Hattori Forum Knife"
+    },
+    {
+      "title": "Suisin",
+      "summary": "Professional Japanese knife brand crossing Sakai and Seki buying conversations.",
+      "type": "Brand",
+      "route": "/maker-map/?maker=suisin",
+      "keywords": "Seki / Gifu Brand  Inox Honyaki High Carbon Suisin Western"
+    },
+    {
+      "title": "Moki",
+      "summary": "Seki/Gifu production brand listed by Hitohira, with outdoor, pocket and other edge tools alongside stainless steel product lines.",
+      "type": "Workshop / Brand",
+      "route": "/maker-map/?maker=moki",
+      "keywords": "Seki / Gifu Workshop / Brand  Moki pocket knives Moki fixed blades Moki steak knife"
+    },
+    {
+      "title": "Kanehide",
+      "summary": "Hitohira-listed western-handled, monosteel working-knife line covering carbon and stainless options, with honesuki, sujihiki, gyuto, chopper and butchery-oriented profiles.",
+      "type": "Brand",
+      "route": "/maker-map/?maker=kanehide",
+      "keywords": "Seki / Gifu Brand  Kanehide Bessaku Kanehide Honesuki Kanehide Hirakiri Gyuto"
+    },
+    {
+      "title": "Tojiro",
+      "summary": "Tsubame/Niigata production knives and the common entry point for Japanese gyuto ownership.",
+      "type": "Brand",
+      "route": "/maker-map/?maker=tojiro",
+      "keywords": "Tsubame / Niigata Brand  DP Basic Zen Oboro"
+    },
+    {
+      "title": "Fujitora",
+      "summary": "Tojiro-linked domestic/export brand context for stainless production knives.",
+      "type": "Brand",
+      "route": "/maker-map/?maker=fujitora",
+      "keywords": "Tsubame / Niigata Brand  Fujitora DP Fujitora VG10"
+    },
+    {
+      "title": "Ivan Fonseca",
+      "summary": "Canadian-born former chef and Tosho Knife Arts co-founder. Worked at Konosuke after moving to Japan in 2014; now works in Kyoto with Komon.",
+      "type": "Sharpener / Polisher",
+      "route": "/maker-map/?maker=ivan-fonseca",
+      "keywords": "Kyoto Sharpener / Polisher  Traditional Japanese knife polishing Komon sharpening and polishing"
+    },
+    {
+      "title": "Komon",
+      "summary": "Kyoto gallery and workshop run by Yuka Nakanishi and Ivan Fonseca, combining sharpening and polishing with Japanese craft.",
+      "type": "Workshop / Brand",
+      "route": "/maker-map/?maker=komon",
+      "keywords": "Kyoto Workshop / Brand  Komon gallery and workshop"
+    },
+    {
+      "title": "Nigara Hamono",
+      "summary": "Hirosaki workshop known for Anmon, Damascus, SG2/R2 and visually expressive forged lines.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=nigara-hamono",
+      "keywords": "Aomori / Hirosaki Workshop  Anmon Tsuchime Damascus SG2/R2"
+    },
+    {
+      "title": "Tsuyoshi Yoshizawa",
+      "summary": "Nigara Hamono maker node used to separate workshop identity from individual smith context.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=tsuyoshi-yoshizawa",
+      "keywords": "Aomori / Hirosaki Blacksmith  Nigara Anmon Nigara Damascus"
+    },
+    {
+      "title": "Takeda Hamono",
+      "summary": "Distinctive tall, thin, forged knives with kurouchi character and Aogami Super buyer lore.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=takeda-hamono",
+      "keywords": "Okayama / Niimi Workshop  NAS Classic Takeda AS"
+    },
+    {
+      "title": "Shosui Takeda",
+      "summary": "Blacksmith identity behind Takeda's highly recognizable profiles and forged geometry.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=shosui-takeda",
+      "keywords": "Okayama / Niimi Blacksmith  Takeda NAS Takeda Classic"
+    },
+    {
+      "title": "Otsuki Hamono",
+      "summary": "Rural Okayama father-and-son workshop context from Knife Japan, with kitchen and agricultural tools, kurouchi work and final sharpness emphasized.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=otsuki-hamono",
+      "keywords": "Okayama / Niimi Workshop  Otsuki Deba Otsuki Nakiri Otsuki Ajikiri Otsuki Kaki-bocho"
+    },
+    {
+      "title": "Bizen Osafune Nihon-to",
+      "summary": "Okayama listing from Knife Japan, included as Bizen/Osafune regional context rather than a Takeda relationship.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=bizen-osafune-nihonto",
+      "keywords": "Okayama / Niimi Workshop  Bizen Osafune Nihon-to knives"
+    },
+    {
+      "title": "Moritaka Hamono",
+      "summary": "Kumamoto forge known for Aogami Super, carbon workhorse profiles and long-running family workshop context.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=moritaka-hamono",
+      "keywords": "Kumamoto Workshop  Aogami Super Ishime Moritaka carbon knives"
+    },
+    {
+      "title": "Minomo Hamono",
+      "summary": "Kumamoto workshop listed by Knife Japan; exact smith, steel and line details should be checked on individual product pages.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=minomo-hamono",
+      "keywords": "Kumamoto Workshop  Minomo Hamono knives"
+    },
+    {
+      "title": "Okahide Hamono",
+      "summary": "Kumamoto workshop listed by Knife Japan; useful as a regional reference for smaller everyday knives.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=okahide-hamono",
+      "keywords": "Kumamoto Workshop  Okahide Kitchen Mini Okahide Hamono knives"
+    },
+    {
+      "title": "Fukamizu Hamono",
+      "summary": "Kagoshima workshop listed by Knife Japan; exact line, steel and smith details should be verified per listing.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=fukamizu-hamono",
+      "keywords": "Kagoshima Workshop  Fukamizu Hamono knives"
+    },
+    {
+      "title": "Hayashida Hamono",
+      "summary": "Nagasaki workshop listed by Knife Japan; exact product attribution should stay with individual listings.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=hayashida-hamono",
+      "keywords": "Nagasaki Workshop  Hayashida Hamono knives"
+    },
+    {
+      "title": "Mori Kajiya",
+      "summary": "Nagasaki workshop listed by Knife Japan.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=mori-kajiya",
+      "keywords": "Nagasaki Workshop  Mori Kajiya knives"
+    },
+    {
+      "title": "Shigemitsu Hamono",
+      "summary": "Nagasaki workshop listed by Knife Japan.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=shigemitsu-hamono",
+      "keywords": "Nagasaki Workshop  Shigemitsu Hamono knives"
+    },
+    {
+      "title": "Yoshimitsu Kajiya",
+      "summary": "Nagasaki smith/workshop listed by Knife Japan; homepage examples include tall nakiri context.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=yoshimitsu-kajiya",
+      "keywords": "Nagasaki Workshop  Yoshimitsu Kajiya Nakiri Yoshimitsu Kajiya knives"
+    },
+    {
+      "title": "Yoshimitsu Hamono",
+      "summary": "Nagasaki workshop listed by Knife Japan; keep separate from Yoshimitsu Kajiya unless a stronger source ties them together.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=yoshimitsu-hamono",
+      "keywords": "Nagasaki Workshop  Yoshimitsu Hamono knives"
+    },
+    {
+      "title": "Matsubara",
+      "summary": "Tall, sturdy knives with thin edges and visible distal taper; Cleancut frames the line around rougher looks, blade height and cutting performance.",
+      "type": "Workshop / Brand",
+      "route": "/maker-map/?maker=matsubara-hamono",
+      "keywords": "Nagasaki Workshop / Brand  Matsubara Aogami #2 Matsubara Shirogami #1 Matsubara Kiri cleaver"
+    },
+    {
+      "title": "Homi Kajiya",
+      "summary": "Yamaguchi workshop listed by Knife Japan.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=homi-kajiya",
+      "keywords": "Yamaguchi Workshop  Homi Kajiya knives"
+    },
+    {
+      "title": "Ikenami Hamono",
+      "summary": "Tanegashima Island workshop listed by Knife Japan, with scissors/shears and kitchen knife context.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=ikenami-hamono",
+      "keywords": "Tanegashima Workshop  Ikenami Hamono Bannou Ikenami Hamono Tanebasami"
+    },
+    {
+      "title": "Kawasaki Kajiya",
+      "summary": "Saga workshop listed by Knife Japan; homepage examples include recycled-steel oyster knife context.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=kawasaki-kajiya",
+      "keywords": "Saga Workshop  Kawasaki Kajiya Kakiake-bocho Kawasaki Kajiya knives"
+    },
+    {
+      "title": "Mikami Hamono",
+      "summary": "Hiroshima workshop listed by Knife Japan.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=mikami-hamono",
+      "keywords": "Hiroshima Workshop  Mikami Hamono knives"
+    },
+    {
+      "title": "Moriya Munemitsu YHC",
+      "summary": "Shimane workshop listed by Knife Japan, with homepage context around Yasugi specialty steels.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=moriya-munemitsu-yhc",
+      "keywords": "Shimane Workshop  Moriya Munemitsu YHC knives"
+    },
+    {
+      "title": "Unshu Chuzen Hamono",
+      "summary": "Shimane workshop listed by Knife Japan.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=unshu-chuzen-hamono",
+      "keywords": "Shimane Workshop  Unshu Chuzen Hamono knives"
+    },
+    {
+      "title": "Unshu Yukimitsu Hamono",
+      "summary": "Shimane workshop listed by Knife Japan; homepage copy frames the branch around traditional sharpness from the home of Japanese steel.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=unshu-yukimitsu-hamono",
+      "keywords": "Shimane Workshop  Unshu Yukimitsu Hamono knives"
+    },
+    {
+      "title": "Nakamura Hamono",
+      "summary": "Miyazaki listing from Knife Japan; represented separately from the Oita listing until a stronger source connects them.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=nakamura-hamono-miyazaki",
+      "keywords": "Miyazaki Workshop  Nakamura Hamono Miyazaki knives"
+    },
+    {
+      "title": "Yamamoto Hamono",
+      "summary": "Miyazaki workshop listed by Knife Japan.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=yamamoto-hamono-miyazaki",
+      "keywords": "Miyazaki Workshop  Yamamoto Hamono knives"
+    },
+    {
+      "title": "Nakamura Hamono",
+      "summary": "Oita listing from Knife Japan; represented separately from the Miyazaki listing until product-page evidence connects them.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=nakamura-hamono-oita",
+      "keywords": "Oita Workshop  Nakamura Hamono Oita knives"
+    },
+    {
+      "title": "Okubo Kajiya",
+      "summary": "Tokushima workshop listed by Knife Japan; homepage examples include Aogami #2 nakiri and santoku.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=okubo-kajiya",
+      "keywords": "Tokushima Workshop  Okubo Kajiya Nakiri Okubo Kajiya Santoku"
+    },
+    {
+      "title": "Otsuka Hamono",
+      "summary": "Tottori workshop listed by Knife Japan; homepage copy highlights custom mountain cherry handles.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=otsuka-hamono",
+      "keywords": "Tottori Workshop  Otsuka Hamono knives"
+    },
+    {
+      "title": "Yashima Nogu Kogyo",
+      "summary": "Tottori workshop listed by Knife Japan.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=yashima-nogu-kogyo",
+      "keywords": "Tottori Workshop  Yashima Nogu Kogyo knives"
+    },
+    {
+      "title": "Yasuaki Taira",
+      "summary": "Second-generation head of Morihiro Kaji Kojo, handling forging through sharpening and finishing. Trained in Sakai before learning forging from his father.",
+      "type": "Blacksmith / Sharpener",
+      "route": "/maker-map/?maker=yasuaki-taira",
+      "keywords": "Fukuoka Blacksmith / Sharpener Taira Yasuaki 平 泰明 平泰明 Morihiro kitchen knives (Yame) White #1 mizu-honyaki gyuto Mt Fuji and moon mirror-finished honyaki Tamahagane honyaki sakimaru yanagiba"
+    },
+    {
+      "title": "Morihiro Kaji Kojo (Yame)",
+      "summary": "Family forge founded in 1961, now led by Yasuaki Taira. Produces knives through an integrated manufacturing process.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=morihiro-kaji-kojo-yame",
+      "keywords": "Fukuoka Workshop Morihiro Blacksmith Factory 盛弘鍛治工場 盛弘鍛冶工場 盛弘の包丁 Morihiro kitchen knives"
+    },
+    {
+      "title": "First-generation Morihiro (Yame)",
+      "summary": "Founder of the family forge and Yasuaki Taira's father and forging teacher.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=morihiro-yame-founder",
+      "keywords": "Fukuoka Blacksmith  "
+    },
+    {
+      "title": "Shiro Kunimitsu",
+      "summary": "Fukuoka maker listed by Knife Japan; homepage examples include Kurouchi Special Yanagiba.",
+      "type": "Workshop",
+      "route": "/maker-map/?maker=shiro-kunimitsu",
+      "keywords": "Fukuoka Workshop  Shiro Kunimitsu Kurouchi Special Yanagiba"
+    },
+    {
+      "title": "Jiro",
+      "summary": "Low-volume Jiro Tsuchime knives with Hitohira retailer-routing context and a BBQ knife story tied to mountain cooking in Nagano.",
+      "type": "Blacksmith / Brand",
+      "route": "/maker-map/?maker=jiro",
+      "keywords": "Nagano Blacksmith / Brand  Jiro Tsuchime Gyuto Jiro Tsuchime Sujihiki Jiro BBQ Knife"
+    },
+    {
+      "title": "Daitoku",
+      "summary": "Hitohira-listed blacksmith story: a fifth-generation family context, old-style local-order work and hand-finished edges, with bread knife work highlighted.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=daitoku",
+      "keywords": "Mie Blacksmith  Daitoku bread knife Daitoku forged knives"
+    },
+    {
+      "title": "Teruyasu Fujiwara",
+      "summary": "Highly distinctive carbon and stainless-clad knives with strong community discussion around grind variance and performance.",
+      "type": "Blacksmith",
+      "route": "/maker-map/?maker=teruyasu-fujiwara",
+      "keywords": "Tokyo Blacksmith TF Fujiwara Denka Maboroshi Nashiji"
+    },
+    {
+      "title": "Hitohira Tokyo",
+      "summary": "Tokyo retail and wholesale operation for Japanese knives, tools and stones; Hitohira describes in-store sharpening and repair workshops.",
+      "type": "Brand / Retailer",
+      "route": "/maker-map/?maker=hitohira-tokyo",
+      "keywords": "Tokyo Brand / Retailer  Hitohira house lines Hitohira Tokyo store World Sharpeners Union"
+    },
+    {
+      "title": "Morihei",
+      "summary": "Asakusabashi, Tokyo knife and whetstone supplier with a long history of relationships with blacksmiths, sharpeners and natural stone makers.",
+      "type": "Supplier / Brand",
+      "route": "/maker-map/?maker=morihei",
+      "keywords": "Tokyo Supplier / Brand  Morihei Hisamoto Morihei stones Morihei natural stones"
+    },
+    {
+      "title": "HI-CONDITION",
+      "summary": "Asakusabashi, Tokyo brand context listed by Hitohira; useful as a retail/source node rather than a single-maker claim.",
+      "type": "Brand / Retailer",
+      "route": "/maker-map/?maker=hi-condition",
+      "keywords": "Tokyo Brand / Retailer  HI-CONDITION"
+    },
+    {
+      "title": "Cutlery Tsubaya",
+      "summary": "Tokyo cutlery-store context listed by Hitohira; source-led node for retailer curation and house-line discovery.",
+      "type": "Retailer / Brand",
+      "route": "/maker-map/?maker=tsubaya",
+      "keywords": "Tokyo Retailer / Brand  Tsubaya house lines Cutlery Tsubaya"
+    },
+    {
+      "title": "Kanatoko",
+      "summary": "Hitohira-listed brand node added for follow-up sourcing and line mapping.",
+      "type": "Brand",
+      "route": "/maker-map/?maker=kanatoko",
+      "keywords": "Tokyo Brand  Kanatoko"
+    }
+  ]
+}

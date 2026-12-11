@@ -1,6 +1,17 @@
 (function () {
   const root = document.documentElement;
-  const storedTheme = localStorage.getItem('adrichops-theme') || 'dark';
+  const memory = new Map();
+  const storage = {
+    get(key) {
+      if (memory.has(key)) return memory.get(key);
+      try { return localStorage.getItem(key); } catch (_) { return null; }
+    },
+    set(key, value) {
+      memory.set(key, value);
+      try { localStorage.setItem(key, value); return true; } catch (_) { return false; }
+    }
+  };
+  const storedTheme = storage.get('adrichops-theme') === 'light' ? 'light' : 'dark';
   root.setAttribute('data-theme', storedTheme);
   const themeButton = document.querySelector('[data-theme-toggle]');
   const brandLogo = document.querySelector('[data-brand-logo]');
@@ -11,13 +22,13 @@
     const isDark = root.getAttribute('data-theme') === 'dark';
     if(themeButton) themeButton.innerHTML = isDark ? sun : moon;
     if(brandLogo) brandLogo.src = isDark ? brandLogo.dataset.logoDark : brandLogo.dataset.logoLight;
-    if(themeFavicon) themeFavicon.href = isDark ? '/assets/brand/favicon-dark.png' : '/assets/brand/favicon-light.png';
+    if(themeFavicon) themeFavicon.href = isDark ? '/assets/brand/favicon-dark-32.png' : '/assets/brand/favicon-light-32.png';
   }
   syncThemeAssets();
   if (themeButton) themeButton.addEventListener('click', () => {
     const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
-    localStorage.setItem('adrichops-theme', next);
+    storage.set('adrichops-theme', next);
     syncThemeAssets();
   });
 
@@ -57,39 +68,103 @@
     if (e.matches) closeNav(false);
   });
 
+  // Native modal inertness plus explicit focus return and iOS scroll locking.
+  let activeModal = null;
+  let modalTrigger = null;
+  let scrollPosition = 0;
+  let bodyStyle = '';
+  const isVisible = el => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden' && !el.closest('[hidden],[inert]');
+  function sizeModal() {
+    if (!activeModal) return;
+    const viewport = window.visualViewport;
+    activeModal.style.setProperty('--modal-height', `${viewport ? viewport.height : innerHeight}px`);
+    activeModal.style.setProperty('--modal-top', `${viewport ? viewport.offsetTop : 0}px`);
+  }
+  function closeModal() {
+    if (!activeModal) return;
+    const modal = activeModal;
+    const trigger = modalTrigger;
+    activeModal = null;
+    modal.classList.remove('is-open');
+    modal.close();
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.cssText = bodyStyle;
+    window.scrollTo({ top: scrollPosition, behavior: 'instant' });
+    if (trigger?.isConnected && isVisible(trigger)) trigger.focus({ preventScroll: true });
+  }
+  function openModal(modal, first, trigger) {
+    if (!modal || activeModal === modal) return;
+    if (activeModal) closeModal();
+    modalTrigger = trigger || document.activeElement;
+    closeNav(false);
+    scrollPosition = window.scrollY;
+    bodyStyle = document.body.style.cssText;
+    Object.assign(document.body.style, { position: 'fixed', top: `-${scrollPosition}px`, width: '100%', overflow: 'hidden' });
+    activeModal = modal;
+    sizeModal();
+    modal.setAttribute('aria-hidden', 'false');
+    modal.classList.add('is-open');
+    modal.showModal();
+    (first || modal.querySelector('button,input,select,textarea'))?.focus({ preventScroll: true });
+  }
+  window.visualViewport?.addEventListener('resize', sizeModal);
+  window.visualViewport?.addEventListener('scroll', sizeModal);
+  window.addEventListener('resize', sizeModal);
+  document.querySelectorAll('dialog').forEach(modal => {
+    modal.addEventListener('cancel', event => { event.preventDefault(); closeModal(); });
+    modal.addEventListener('click', event => {
+      const link = event.target.closest('a[href]');
+      if (activeModal === modal && link && !event.defaultPrevented && event.button === 0 &&
+          !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey &&
+          !link.hasAttribute('download') && (!link.target || link.target === '_self')) {
+        // Restore document scroll before the browser records this history entry.
+        closeModal();
+      }
+    });
+    modal.addEventListener('keydown', event => {
+      if (event.key !== 'Tab') return;
+      const controls = [...modal.querySelectorAll('a[href],button,input,select,textarea,[tabindex]')]
+        .filter(el => !el.disabled && el.tabIndex >= 0 && isVisible(el));
+      const first = controls[0], last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+    });
+  });
+
   const searchButton = document.querySelector('[data-search-open]');
   const dialog = document.querySelector('[data-search-dialog]');
   const closeButton = document.querySelector('[data-search-close]');
   const input = document.querySelector('[data-search-input]');
   const results = document.querySelector('[data-search-results]');
   let posts = [];
+  let postsLoading;
   async function loadPosts(){
     if (posts.length) return posts;
-    try { const res = await fetch('/data/posts.json'); const json = await res.json(); posts = json.posts || []; } catch(e) { posts = []; }
-    return posts;
+    if (!postsLoading) postsLoading = fetch('/data/search.json').then(res => {
+      if (!res.ok) throw new Error('Search unavailable');
+      return res.json();
+    }).then(json => { posts = json.entries || []; return posts; }).finally(() => { postsLoading = null; });
+    return postsLoading;
   }
-  function openSearch(){
+  function openSearch(event){
     if (!dialog) return;
-    closeNav(false);
-    dialog.classList.add('is-open');
-    dialog.setAttribute('aria-hidden', 'false');
-    loadPosts().then(() => { renderSearch(''); setTimeout(() => input && input.focus(), 0); });
+    openModal(dialog, input, event?.currentTarget || searchButton);
+    results.textContent = 'Loading search…';
+    loadPosts().then(() => { if (dialog.open) renderSearch(input.value); }).catch(() => {
+      if (dialog.open) results.innerHTML = '<p class="search-result" role="status">Search could not load. Close and reopen to retry, or <a href="/knife-shapes/">browse knife shapes</a>.</p>';
+    });
   }
   function closeSearch(){
-    if (!dialog) return;
-    dialog.classList.remove('is-open');
-    dialog.setAttribute('aria-hidden', 'true');
+    if (activeModal === dialog) closeModal();
   }
   function renderSearch(q){
     if (!results) return;
-    const query = q.trim().toLowerCase();
+    const query = q.normalize('NFKC').trim().toLowerCase();
     const matches = posts.filter(p => {
-      const productText = (p.products || []).map(product => [product.name, product.category, product.note].join(' ')).join(' ');
-      const takeaways = (p.takeaways || []).join(' ');
-      const hay = [p.title, p.summary, p.deck, p.type, p.category, p.maker, p.steel, p.bestFor, p.bodyMarkdown, takeaways, productText].join(' ').toLowerCase();
+      const hay = [p.title, p.summary, p.type, p.keywords].join(' ').normalize('NFKC').toLowerCase();
       return !query || hay.includes(query);
     }).slice(0, 9);
-    results.innerHTML = matches.map(p => `<a class="search-result" href="${p.route}"><strong>${escapeHTML(p.title)}</strong><span>${escapeHTML(p.type || 'Note')} · ${escapeHTML(p.readTime || '')}</span></a>`).join('') || '<div class="search-result"><strong>No matching notes yet.</strong><span>Try maker, nakiri, cleaver, cai dao, VG10, Shapton or board.</span></div>';
+    results.innerHTML = matches.map(p => `<a class="search-result" href="${p.route}"><strong>${escapeHTML(p.title)}</strong><span>${escapeHTML(p.type || 'Reference')}</span></a>`).join('') || '<div class="search-result"><strong>No matching makers or shapes.</strong><span>Try Takada, Sakai, gyuto or nakiri.</span></div>';
   }
   function escapeHTML(str){ return String(str || '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s])); }
   if (searchButton) searchButton.addEventListener('click', openSearch);
@@ -97,28 +172,11 @@
   if (dialog) dialog.addEventListener('click', e => { if (e.target === dialog) closeSearch(); });
   if (input) input.addEventListener('input', e => renderSearch(e.target.value));
   window.addEventListener('keydown', e => {
-    if (e.key === '/' && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); openSearch(); }
-    if (e.key === 'Escape') { closeSearch(); closeNav(true); closeSuggestionDialog(); }
-  });
-
-  document.querySelectorAll('[data-save-post]').forEach(btn => {
-    const id = btn.getAttribute('data-save-post');
-    const saved = new Set(JSON.parse(localStorage.getItem('adrichops-saved') || '[]'));
-    function sync(){ btn.classList.toggle('primary', saved.has(id)); btn.setAttribute('aria-pressed', saved.has(id) ? 'true' : 'false'); }
-    sync();
-    btn.addEventListener('click', () => { saved.has(id) ? saved.delete(id) : saved.add(id); localStorage.setItem('adrichops-saved', JSON.stringify([...saved])); sync(); });
-  });
-  document.querySelectorAll('[data-copy-link]').forEach(btn => btn.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(location.href); btn.textContent = 'Copied'; setTimeout(()=>btn.textContent='Copy link', 1400); } catch(e) {}
-  }));
-
-  document.querySelectorAll('[data-filter-input]').forEach(input => {
-    const target = input.getAttribute('data-filter-input');
-    const rows = [...document.querySelectorAll(`[data-filter-group="${target}"] [data-filter-item]`)];
-    input.addEventListener('input', () => {
-      const q = input.value.trim().toLowerCase();
-      rows.forEach(row => { row.hidden = q && !row.getAttribute('data-filter-text').toLowerCase().includes(q); });
-    });
+    if (e.key === '/' && !activeModal && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); openSearch(); }
+    if (e.key === 'Escape') {
+      if (activeModal) { e.preventDefault(); closeModal(); }
+      else if (navToggle?.getAttribute('aria-expanded') === 'true') closeNav(true);
+    }
   });
 
   document.querySelectorAll('[data-current-url]').forEach(input => {
@@ -131,20 +189,12 @@
   const suggestionDialog = document.querySelector('[data-maker-suggestion-dialog]');
   const suggestionOpenButtons = document.querySelectorAll('[data-maker-suggestion-open]');
   const suggestionCloseButtons = document.querySelectorAll('[data-maker-suggestion-close]');
-  function openSuggestionDialog(){
+  function openSuggestionDialog(event){
     if (!suggestionDialog) return;
-    closeNav(false);
-    suggestionDialog.classList.add('is-open');
-    suggestionDialog.setAttribute('aria-hidden', 'false');
-    setTimeout(() => {
-      const first = suggestionDialog.querySelector('input, select, textarea, button');
-      if (first) first.focus();
-    }, 0);
+    openModal(suggestionDialog, null, event?.currentTarget);
   }
   function closeSuggestionDialog(){
-    if (!suggestionDialog) return;
-    suggestionDialog.classList.remove('is-open');
-    suggestionDialog.setAttribute('aria-hidden', 'true');
+    if (activeModal === suggestionDialog) closeModal();
   }
   suggestionOpenButtons.forEach(button => button.addEventListener('click', openSuggestionDialog));
   suggestionCloseButtons.forEach(button => button.addEventListener('click', closeSuggestionDialog));
@@ -188,7 +238,5 @@
       });
     });
   }
-  bindAsyncForm('[data-feedback-form]', 'Feedback sent.');
-  bindAsyncForm('[data-newsletter-form]', 'Signed up.');
   bindAsyncForm('[data-maker-suggestion-form]', 'Suggestion sent for review.');
 })();
