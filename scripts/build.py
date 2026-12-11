@@ -4,9 +4,10 @@ from pathlib import Path
 import json, html, datetime, hashlib, sys, shutil
 import shape_library
 import collection_page
+import account_policy
 ROOT = Path(__file__).resolve().parents[1]
 BASE_URL = 'https://adrichops.pages.dev'
-NAV = [('/', 'Maker map'), ('/knife-shapes/', 'Knife shapes'), ('/knife-anatomy/', 'Knife anatomy'), ('/collection/', 'My collection'), ('/about/', 'About')]
+NAV = [('/', 'Maker map'), ('/knife-shapes/', 'Knife shapes'), ('/knife-anatomy/', 'Knife anatomy'), ('/collection/', 'Update your collection'), ('/about/', 'About')]
 
 
 def load_maker_graph():
@@ -92,7 +93,7 @@ def header(current=''):
 
 
 def write(path, content):
-    for english,japanese in [('Knife shapes','包丁の形'),('Knife anatomy','包丁の構造'),('My collection','包丁の記録')]:
+    for english,japanese in [('Knife shapes','包丁の形'),('Knife anatomy','包丁の構造'),('Update your collection','包丁の記録')]:
         content=content.replace('<h1>'+english+'</h1>','<h1>'+english+' <span class="heading-jp" lang="ja">// '+japanese+'</span></h1>')
     path = ROOT / path.lstrip('/')
     if path.suffix == '':
@@ -213,13 +214,11 @@ def knife_anatomy_page():
 
 
 def footer():
-    return f'''<dialog class="search-dialog" data-search-dialog aria-hidden="true" aria-label="Search Adrichops"><div class="search-panel"><header><input data-search-input type="search" aria-label="Search makers and shapes" placeholder="A maker, shape or region…"><button class="icon-button" type="button" data-search-close aria-label="Close search">×</button></header><div class="search-results" data-search-results aria-live="polite"></div></div></dialog><footer class="footer"><div class="footer-inner"><p>Adrichops · A free knife reference, by Adrian.</p><nav class="footer-links"><a href="/maker-map/">Makers</a><a href="/knife-shapes/">Shapes</a><a href="/knife-anatomy/">Anatomy</a><a href="/collection/">My collection</a><a href="/about/">About</a><a href="/privacy/">Privacy</a></nav></div></footer><script src="{asset_url('assets/js/main.js')}" defer></script><script src="{asset_url('assets/js/photo-reveal.js')}" defer></script></body></html>'''
+    return f'''<dialog class="search-dialog" data-search-dialog aria-hidden="true" aria-label="Search Adrichops"><div class="search-panel"><header><input data-search-input type="search" aria-label="Search makers and shapes" placeholder="A maker, shape or region…"><button class="icon-button" type="button" data-search-close aria-label="Close search">×</button></header><div class="search-results" data-search-results aria-live="polite"></div></div></dialog><footer class="footer"><div class="footer-inner"><p>Adrichops · A free knife reference, by Adrian.</p><nav class="footer-links"><a href="/maker-map/">Makers</a><a href="/knife-shapes/">Shapes</a><a href="/knife-anatomy/">Anatomy</a><a href="/collection/">Update your collection</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Account terms</a></nav></div></footer><script src="{asset_url('assets/js/main.js')}" defer></script><script src="{asset_url('assets/js/photo-reveal.js')}" defer></script></body></html>'''
 
 def about_page():
     return head('About — Adrichops','A personal, free reference for knife makers, shapes and anatomy.','/about/')+header('About')+'''<main id="main-content" class="page prose-page"><p class="catalogue-label">About the project</p><h1>I’m Adrian.</h1><p class="prose-lead">I spent a couple of years working as a line cook during college. That is where my interest in knives started.</p><p>I learned to sharpen on my manager’s chipped Shun, then bought a Tojiro DP gyuto. I used it through the rest of my time in the kitchen and kept it afterwards. It arrived very thin and sharp, but the unfinished spine could get uncomfortable during long sessions.</p><p>A trip to Japan brought me to Takada-san and the people at Baba Hamono. I wanted a place to keep track of the makers, workshops and connections I was learning about. Adrichops grew out of that.</p><h2>What you’ll find here</h2><p>The maker map follows people and their relationships. The shape library explains the silhouettes. The anatomy viewer helps put names to the parts of a knife.</p><p>Everything is free to use. There are no affiliate links, paid placements or product rankings.</p><h2>Interface</h2><p>The badges, buttons and card styles use <a href="https://www.ff.bio/ui/evangelion">Evangelion UI by Soham Waychal</a>, adapted for this reference.</p><h2>Sources and corrections</h2><p>References are attached to maker profiles and shape entries. Community reports are marked where a direct source is still missing. Names, workshop relationships and knife terminology can be complicated; a label here is not the final word.</p><p>If something in the maker map needs correcting, use its “Suggest changes” button. Include a source if you have one.</p><a class="button" href="/maker-map/">Open the maker map</a></main>'''+footer()
 
-def privacy_page():
-    return head('Privacy — Adrichops','How the free Adrichops reference handles browser preferences and maker corrections.','/privacy/')+header('')+'''<main id="main-content" class="page prose-page"><p class="catalogue-label">Privacy</p><h1>What the site stores</h1><h2>Browsing</h2><p>No account is needed to browse the reference. Your light or dark theme preference is saved in your browser. Shape filters appear in the page address so you can share a filtered view. Searches and filters are not submitted to an advertising service.</p><h2>Your collection</h2><p>Collection accounts are optional and start private. We store your username, a salted password hash, a hashed recovery code and the knife details you enter in Cloudflare’s database. We do not ask for an email address. A secure sign-in cookie lasts up to 30 days; signing out revokes it. Short-lived, hashed request identifiers help limit repeated sign-in attempts.</p><p>Keep your recovery code safe: it is the way to reset a forgotten password. You can export your knife records or permanently delete your account and its collection from Account settings. If you choose Public, your username and all saved knife details appear on a shareable collection page. Switching back to Private makes that page unavailable to visitors, though copies previously saved by others cannot be recalled. Your password and recovery code are never shown publicly. Collection records are not added to the maker directory or shape library.</p><h2>Maker corrections</h2><p>If you send a suggestion, the site stores the email address, optional name, correction details and source links you supply, along with the page address and submission time. These are used to review the correction.</p><h2>Earlier versions of the site</h2><p>The newsletter and feedback forms have been retired. Previously submitted information has not been deleted as part of the redesign. Old finder and saved-article preferences may remain on your device; clearing this site’s browser data removes them.</p><h2>Hosting and external references</h2><p>Cloudflare hosts this site and processes requests to serve its pages. External references take you to independently operated websites with their own privacy policies. Adrichops does not add affiliate or referral tracking to those links.</p></main>'''+footer()
 
 def main():
     graph = load_maker_graph()
@@ -241,7 +240,8 @@ def main():
     write('/maker-map/',maker_map_page(graph))
     write('/knife-anatomy/',knife_anatomy_page())
     write('/about/',about_page())
-    write('/privacy/',privacy_page())
+    write('/privacy/',account_policy.privacy(sys.modules[__name__]))
+    write('/terms/',account_policy.terms(sys.modules[__name__]))
     write('/collection/',collection_page.page(sys.modules[__name__]))
     for old,target in [('about.html','/about/'),('privacy.html','/privacy/'),('makers.html','/maker-map/'),('knife-photos.html','/maker-map/')]:
         write('/'+old,redirect_page(target))
@@ -255,7 +255,7 @@ def main():
             seen.add(n['id'])
             search.append({'title':n['name'],'summary':n.get('specialty',''),'type':n.get('role','Maker'),'route':'/maker-map/?maker='+n['id'],'keywords':' '.join([region['name'],n.get('role',''),' '.join(n.get('aliases',[])),' '.join(n.get('famousLines',[]))])})
     (ROOT/'data/search.json').write_text(json.dumps({'entries':search},ensure_ascii=False,indent=2)+'\n')
-    urls=['/','/maker-map/','/knife-shapes/','/knife-anatomy/','/collection/','/about/','/privacy/']+['/knife-shapes/'+k['id']+'/' for k in shape_library.SHAPES]
+    urls=['/','/maker-map/','/knife-shapes/','/knife-anatomy/','/collection/','/about/','/privacy/','/terms/']+['/knife-shapes/'+k['id']+'/' for k in shape_library.SHAPES]
     (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASE_URL}{u}</loc></url>\n' for u in urls)+'</urlset>\n')
     (ROOT/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n')
     print(f'Built {len(urls)} reference pages; {len(search)} searchable makers and shapes.')

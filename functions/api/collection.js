@@ -2,6 +2,7 @@ import { Buffer } from 'node:buffer';
 import { scrypt, randomBytes, timingSafeEqual } from 'node:crypto';
 // The Pages database binding can provision this feature without database-admin credentials.
 // Idempotent DDL only: existing account and site records are never reset.
+export const POLICY_VERSION = '2026-12-11';
 let schemaReady;
 async function ensureSchema(db) {
  if(!schemaReady) schemaReady=(async()=>{
@@ -11,6 +12,8 @@ async function ensureSchema(db) {
    db.prepare('CREATE INDEX IF NOT EXISTS collection_sessions_user ON collection_sessions(user_id)'),
    db.prepare('CREATE TABLE IF NOT EXISTS collection_knives (id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES collection_users(id) ON DELETE CASCADE, details TEXT NOT NULL, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL)'),
    db.prepare('CREATE INDEX IF NOT EXISTS collection_knives_user ON collection_knives(user_id)'),
+   db.prepare("CREATE TABLE IF NOT EXISTS collection_preferences (user_id TEXT PRIMARY KEY REFERENCES collection_users(id) ON DELETE CASCADE, email TEXT NOT NULL DEFAULT '', email_opt_in INTEGER NOT NULL DEFAULT 0 CHECK (email_opt_in IN (0,1)), consent_version TEXT, consent_at INTEGER, terms_version TEXT, terms_at INTEGER, updated_at INTEGER NOT NULL)"),
+   db.prepare('CREATE TABLE IF NOT EXISTS collection_email_choices (id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES collection_users(id) ON DELETE CASCADE, email TEXT NOT NULL, opted_in INTEGER NOT NULL CHECK (opted_in IN (0,1)), policy_version TEXT NOT NULL, recorded_at INTEGER NOT NULL)'),
    db.prepare('CREATE TABLE IF NOT EXISTS collection_limits (key TEXT PRIMARY KEY, count INTEGER NOT NULL, expires_at INTEGER NOT NULL)')
   ]);
   const columns=await db.prepare('PRAGMA table_info(collection_users)').all();
@@ -39,8 +42,20 @@ async function limited(db,key,max,now) {
  const row=await db.prepare('INSERT INTO collection_limits (key,count,expires_at) VALUES (?,1,?) ON CONFLICT(key) DO UPDATE SET count=CASE WHEN expires_at<=? THEN 1 ELSE count+1 END, expires_at=CASE WHEN expires_at<=? THEN excluded.expires_at ELSE expires_at END RETURNING count').bind(key,now+900,now,now).first();
  if(row.count>max) fail('Too many attempts. Please try again in 15 minutes.',429);
 }
+function emailChoice(body) {
+ if(typeof body.email!=='string' || typeof body.email_opt_in!=='boolean') fail('Check your email preferences.');
+ const email=body.email.trim();
+ if(email.length>254 || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) fail('Enter a valid email address or leave it blank.');
+ if(body.email_opt_in && !email) fail('Add an email address to receive updates.');
+ if(body.email_opt_in && body.consent_version!==POLICY_VERSION) fail('Please reload and review the email choice.');
+ return {email,opted:body.email_opt_in?1:0};
+}
 export function validateKnife(input) {
  const out={};
+ out.status=input.status??'owned';if(!['owned','wishlist'].includes(out.status)) fail('Choose collection or wishlist.');
+ out.product_url=(input.product_url??'');if(typeof out.product_url!=='string'||out.product_url.length>2000) fail('Use a link under 2,000 characters.');
+ out.product_url=out.product_url.trim();
+ if(out.product_url){try{const url=new URL(out.product_url);if(url.protocol!=='https:'||url.username||url.password) throw new Error();out.product_url=url.href;}catch{fail('Use a full https:// product link.');}}
  for(const name of ['name','shape','maker','sharpener','steel','handle_type','handle_material']) {
   if(input[name]!=null && typeof input[name]!=='string') fail('Invalid '+name);
   out[name]=(input[name] || '').trim();if(out[name].length>120) fail('Keep each description under 120 characters.');
@@ -78,11 +93,12 @@ export async function onRequest({request,env}) {
     const owner=await db.prepare('SELECT id,username FROM collection_users WHERE username=? AND is_public=1').bind(requested.toLowerCase()).first();
     if(!owner) fail('This collection is private or unavailable.',404);
     const {results}=await db.prepare('SELECT id,details FROM collection_knives WHERE user_id=? ORDER BY created_at DESC,id').bind(owner.id).all();
-    return reply({public_view:true,user:{username:owner.username,is_public:true},knives:results.map(k=>({id:k.id,...JSON.parse(k.details)}))});
+    return reply({public_view:true,user:{username:owner.username,is_public:true},knives:results.map(k=>({id:k.id,status:'owned',...JSON.parse(k.details)})).filter(k=>k.status==='owned')});
    }
    if(!user) return reply({user:null,knives:[]});
    const {results}=await db.prepare('SELECT id,details,created_at,updated_at FROM collection_knives WHERE user_id=? ORDER BY created_at DESC,id').bind(user.id).all();
-   return reply({user:{username:user.username,is_public:!!user.is_public},knives:results.map(k=>({id:k.id,...JSON.parse(k.details),created_at:k.created_at,updated_at:k.updated_at}))});
+   const preferences=await db.prepare('SELECT email,email_opt_in,consent_version,consent_at,terms_version,terms_at FROM collection_preferences WHERE user_id=?').bind(user.id).first();
+   return reply({user:{username:user.username,is_public:!!user.is_public},preferences:preferences?{...preferences,email_opt_in:!!preferences.email_opt_in}:{email:'',email_opt_in:false,terms_version:null},knives:results.map(k=>({id:k.id,status:'owned',...JSON.parse(k.details),created_at:k.created_at,updated_at:k.updated_at}))});
   }
   const action=body.action;
   if(['signup','login','recover'].includes(action)) {
@@ -93,9 +109,15 @@ export async function onRequest({request,env}) {
    await limited(db,'auth:'+await hash(request.headers.get('cf-connecting-ip')||'local'),20,now);
    let account=await db.prepare('SELECT * FROM collection_users WHERE username=?').bind(username).first(),recovery;
    if(action==='signup') {
+    if(body.accept_terms!==true || body.terms_version!==POLICY_VERSION) fail('Read and accept the account terms to create an account.');
+    const choice=emailChoice({email:'',email_opt_in:false,...body});
     if(account) fail('That username is unavailable. Try another.');
     recovery=token();const password_hash=await passwordHash(password),recovery_hash=await hash(recovery),id=crypto.randomUUID();
-    try{await db.prepare('INSERT INTO collection_users (id,username,password_hash,recovery_hash,created_at) VALUES (?,?,?,?,?)').bind(id,username,password_hash,recovery_hash,now).run();}catch(e){if(String(e).includes('UNIQUE')) fail('That username is unavailable. Try another.');throw e;}
+    try{await db.batch([
+     db.prepare('INSERT INTO collection_users (id,username,password_hash,recovery_hash,created_at) VALUES (?,?,?,?,?)').bind(id,username,password_hash,recovery_hash,now),
+     db.prepare('INSERT INTO collection_preferences (user_id,email,email_opt_in,consent_version,consent_at,terms_version,terms_at,updated_at) VALUES (?,?,?,?,?,?,?,?)').bind(id,choice.email,choice.opted,choice.opted?POLICY_VERSION:null,choice.opted?now:null,POLICY_VERSION,now,now),
+     db.prepare('INSERT INTO collection_email_choices (id,user_id,email,opted_in,policy_version,recorded_at) VALUES (?,?,?,?,?,?)').bind(crypto.randomUUID(),id,choice.email,choice.opted,POLICY_VERSION,now)
+    ]);}catch(e){if(String(e).includes('UNIQUE')) fail('That username is unavailable. Try another.');throw e;}
     account={id,username};
    } else if(action==='login') {
     const valid=await verify(password,account?.password_hash);if(!account||!valid) fail('Username or password is incorrect.',401);
@@ -115,6 +137,16 @@ export async function onRequest({request,env}) {
    return reply({user:{username:account.username},...(recovery?{recovery}:{} )},200,cookie(session));
   }
   if(!user) fail('Sign in to manage your collection.',401);
+  if(action==='preferences') {
+   const choice=emailChoice(body);
+   const previous=await db.prepare('SELECT email,email_opt_in FROM collection_preferences WHERE user_id=?').bind(user.id).first();
+   if(previous?.email===choice.email && previous.email_opt_in===choice.opted) return reply({ok:true});
+   await db.batch([
+    db.prepare('INSERT INTO collection_preferences (user_id,email,email_opt_in,consent_version,consent_at,updated_at) VALUES (?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET email=excluded.email,email_opt_in=excluded.email_opt_in,consent_version=excluded.consent_version,consent_at=excluded.consent_at,updated_at=excluded.updated_at').bind(user.id,choice.email,choice.opted,choice.opted?POLICY_VERSION:null,choice.opted?now:null,now),
+    db.prepare('INSERT INTO collection_email_choices (id,user_id,email,opted_in,policy_version,recorded_at) VALUES (?,?,?,?,?,?)').bind(crypto.randomUUID(),user.id,choice.email,choice.opted,POLICY_VERSION,now)
+   ]);
+   return reply({ok:true});
+  }
   if(action==='visibility') {
    if(typeof body.is_public!=='boolean') fail('Choose public or private.');
    await db.prepare('UPDATE collection_users SET is_public=? WHERE id=?').bind(body.is_public?1:0,user.id).run();
@@ -130,13 +162,13 @@ export async function onRequest({request,env}) {
    }
    const id=crypto.randomUUID();
    const result=await db.prepare('INSERT INTO collection_knives (id,user_id,details,created_at,updated_at) SELECT ?,?,?,?,? WHERE (SELECT count(*) FROM collection_knives WHERE user_id=?)<500').bind(id,user.id,details,now,now,user.id).run();
-   if(!result.meta.changes) fail('Your collection has reached the 500-knife limit.');return reply({ok:true,id},201);
+   if(!result.meta.changes) fail('Your collection and wishlist have reached the 500-entry limit.');return reply({ok:true,id},201);
   }
   if(action==='delete') {const result=await db.prepare('DELETE FROM collection_knives WHERE id=? AND user_id=?').bind(String(body.id||''),user.id).run();if(!result.meta.changes) fail('Knife not found.',404);return reply({ok:true});}
   if(action==='delete-account') {
    const account=await db.prepare('SELECT password_hash FROM collection_users WHERE id=?').bind(user.id).first();
    if(typeof body.password!=='string'||body.password.length>128||!(await verify(body.password,account.password_hash))) fail('Password is incorrect.',401);
-   await db.batch([db.prepare('DELETE FROM collection_knives WHERE user_id=?').bind(user.id),db.prepare('DELETE FROM collection_sessions WHERE user_id=?').bind(user.id),db.prepare('DELETE FROM collection_users WHERE id=?').bind(user.id)]);
+   await db.batch([db.prepare('DELETE FROM collection_email_choices WHERE user_id=?').bind(user.id),db.prepare('DELETE FROM collection_preferences WHERE user_id=?').bind(user.id),db.prepare('DELETE FROM collection_knives WHERE user_id=?').bind(user.id),db.prepare('DELETE FROM collection_sessions WHERE user_id=?').bind(user.id),db.prepare('DELETE FROM collection_users WHERE id=?').bind(user.id)]);
    return reply({ok:true},200,cookie('',0));
   }
   fail('Unknown action.');
