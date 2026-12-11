@@ -58,7 +58,7 @@ def head(title, desc, route='/', image='/assets/img/hero-gyuto.svg', schema=None
 <meta property="og:url" content="{esc(canonical)}">
 <meta property="og:image" content="{esc(absolute_image(image))}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/brand/mark.svg" type="image/svg+xml">
+<link rel="icon" href="{asset_url('assets/brand/mark.svg')}" type="image/svg+xml">
 
 <link rel="stylesheet" href="{asset_url('assets/css/site.css')}">
 <link rel="stylesheet" href="{refinement}">
@@ -76,7 +76,7 @@ def header(current=''):
     nav = ''.join(f'<a href="{href}" {"aria-current=" + chr(34) + "page" + chr(34) if current==label else ""}>{esc(label)}</a>' for href,label in NAV)
     return f'''<header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="/" aria-label="Adrichops home"><img class="brand-logo" src="/assets/brand/wordmark-dark.svg" alt="Adrichops" width="310" height="52" data-brand-logo data-logo-dark="/assets/brand/wordmark-dark.svg" data-logo-light="/assets/brand/wordmark-light.svg"></a>
+    <a class="brand" href="/" aria-label="Adrichops home"><img class="brand-logo" src="{asset_url('assets/brand/wordmark-dark.svg')}" alt="Adrichops" width="438" height="116" data-brand-logo data-logo-dark="{asset_url('assets/brand/wordmark-dark.svg')}" data-logo-light="{asset_url('assets/brand/wordmark-light.svg')}"></a>
     <nav class="nav-tabs" id="primary-navigation" data-nav-menu aria-label="Primary navigation">{nav}</nav>
     <div class="header-actions">
       <button class="icon-button menu-button" type="button" data-nav-toggle aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation"><span aria-hidden="true"></span></button>

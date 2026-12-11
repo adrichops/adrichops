@@ -94,12 +94,12 @@
     if(state.view==='directory')el('map-caption').textContent=list.length+' makers and workshops'+(state.region?' · '+regions.get(state.region).name:'');
   }
   function graphStyles() {
-    const dark=document.documentElement.dataset.theme==='dark', ink=dark?'#f3f5f7':'#16191d', paper=dark?'#191d22':'#ffffff';
+    const theme=getComputedStyle(document.documentElement), ink=theme.getPropertyValue('--ink').trim(), paper=theme.getPropertyValue('--paper').trim(), surface=theme.getPropertyValue('--paper-2').trim();
     return [
       {selector:'node',style:{'label':'data(label)','shape':'roundrectangle','width':180,'height':86,'background-color':paper,'border-width':3,'border-color':'data(color)','color':ink,'font-family':'system-ui, sans-serif','font-size':22,'font-weight':600,'text-wrap':'wrap','text-max-width':165,'text-valign':'center','text-halign':'center'}},
-      {selector:'node.region',style:{'shape':'ellipse','width':170,'height':124,'background-color':dark?'#29333e':'#eaf1f7','font-size':20,'text-max-width':140}},
+      {selector:'node.region',style:{'shape':'ellipse','width':170,'height':124,'background-color':surface,'font-size':20,'text-max-width':140}},
       {selector:'node.external',style:{'border-style':'dashed'}},
-      {selector:'node.focus',style:{'border-width':4,'background-color':dark?'#29333e':'#eaf1f7'}},
+      {selector:'node.focus',style:{'border-width':4,'background-color':surface}},
       {selector:'edge',style:{'curve-style':'bezier','width':2.5,'line-color':'data(color)','target-arrow-color':'data(color)','target-arrow-shape':'triangle','arrow-scale':0.8,'label':'data(label)','font-size':12,'font-family':'system-ui, sans-serif','color':ink,'text-wrap':'wrap','text-max-width':78,'text-background-color':paper,'text-background-opacity':1,'text-background-padding':4,'text-rotation':'none','text-margin-y':-8}},
       {selector:'edge.provisional',style:{'line-style':'dashed'}},
       {selector:'edge',style:{'label':''}},

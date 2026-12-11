@@ -205,7 +205,7 @@ function updateMaterials(){
   for(const meshes of partMeshes.values())for(const mesh of meshes){
     const id=mesh.userData.part;
     const active=id===selected || selected==='jigane' && ['hira','kireha'].includes(id);
-    mesh.material.emissive.set(active?'#f2b78b':'#000000');mesh.material.emissiveIntensity=active?.035:0;
+    mesh.material.emissive.set(active?'#f08724':'#000000');mesh.material.emissiveIntensity=active?.035:0;
     const transparent=revealTang && ['e','kakumaki'].includes(id);
     if(mesh.material.transparent!==transparent){mesh.material.transparent=transparent;mesh.material.needsUpdate=true;}
     mesh.material.opacity=mesh.material.transparent?.13:1;mesh.material.depthWrite=!mesh.material.transparent;
@@ -220,13 +220,13 @@ function updateMaterials(){
       const p=bladePoint(t,v,skin(t,v)+.02+(layerView && v>.14?.8:0));
       if(layerView && v>.14)p.y+=1.65;points.push(p);
     }
-    highlightLine=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),80,.015,6,false),new THREE.MeshBasicMaterial({color:'#ff6a4f'}));model.add(highlightLine);
+    highlightLine=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),80,.015,6,false),new THREE.MeshBasicMaterial({color:'#f08724'}));model.add(highlightLine);
   }else if(['kissaki','ago','ejiri'].includes(selected)){
     let points;
     if(selected==='kissaki')points=[bladePoint(.91,1,.03),bladePoint(1,1,.03),bladePoint(.91,0,.03)];
     else if(selected==='ago')points=[new THREE.Vector3(-2.22,.20,.065),new THREE.Vector3(-1.95,-.06,.065),new THREE.Vector3(-1.8,-.91,.065)];
     else points=Array.from({length:9},(_,i)=>new THREE.Vector3(-6.855,.32+Math.cos(i*Math.PI/4)*.39,Math.sin(i*Math.PI/4)*.39));
-    highlightLine=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),40,.02,6,false),new THREE.MeshBasicMaterial({color:'#ff6a4f'}));model.add(highlightLine);
+    highlightLine=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),40,.02,6,false),new THREE.MeshBasicMaterial({color:'#f08724'}));model.add(highlightLine);
   }
 }
 function hideTooltip(){
