@@ -1,5 +1,5 @@
 import { Buffer } from 'node:buffer';
-import { pbkdf2, randomBytes, timingSafeEqual } from 'node:crypto';
+import { scrypt, randomBytes, timingSafeEqual } from 'node:crypto';
 // The Pages database binding can provision this feature without database-admin credentials.
 // Idempotent DDL only: existing account and site records are never reset.
 let schemaReady;
@@ -21,12 +21,17 @@ async function ensureSchema(db) {
  })().catch(error=>{schemaReady=null;throw error;});
  await schemaReady;
 }
-const iterations = 600000;
+// OWASP scrypt profile: N=2^14, r=8, p=5; about 16 MiB per derivation.
+const scryptOptions = {N:16384,r:8,p:5,maxmem:32*1024*1024};
 const token = () => randomBytes(32).toString('hex');
 const hash = async text => [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)))].map(x=>x.toString(16).padStart(2,'0')).join('');
-const derive = (password,salt) => new Promise((resolve,reject)=>pbkdf2(password,salt,iterations,32,'sha256',(err,key)=>err?reject(err):resolve(key)));
-async function passwordHash(password) {const salt=randomBytes(16).toString('hex');return salt+':'+(await derive(password,salt)).toString('hex');}
-async function verify(password,stored) {const [salt,expected]=(stored || '00000000000000000000000000000000:'+ '0'.repeat(64)).split(':');const actual=await derive(password,salt);return timingSafeEqual(actual,Buffer.from(expected,'hex'));}
+const derive = (password,salt) => new Promise((resolve,reject)=>scrypt(password,salt,32,scryptOptions,(err,key)=>err?reject(err):resolve(key)));
+async function passwordHash(password) {const salt=randomBytes(16).toString('hex');return 'scrypt$16384$8$5$'+salt+'$'+(await derive(password,salt)).toString('hex');}
+async function verify(password,stored) {
+ const valid=/^scrypt\$16384\$8\$5\$[a-f0-9]{32}\$[a-f0-9]{64}$/.test(stored||'');
+ const parts=valid?stored.split('$'):['scrypt','16384','8','5','0'.repeat(32),'0'.repeat(64)];
+ const actual=await derive(password,parts[4]);return timingSafeEqual(actual,Buffer.from(parts[5],'hex')) && valid;
+}
 function reply(body,status=200,cookie) {return new Response(JSON.stringify(body),{status,headers:{'content-type':'application/json','cache-control':'private, no-store','x-content-type-options':'nosniff',...(cookie?{'set-cookie':cookie}:{})}});}
 function cookie(value,age=2592000) {return `adrichops_session=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${age}`;}
 function fail(message,status=400) {throw Object.assign(new Error(message),{status});}
@@ -135,5 +140,5 @@ export async function onRequest({request,env}) {
    return reply({ok:true},200,cookie('',0));
   }
   fail('Unknown action.');
- } catch(error) {if(error.status) return reply({error:error.message},error.status);console.error('Collection request failed:',error.name);return reply({error:'Could not save or load your collection. Please try again.'},503);}
+ } catch(error) {if(error.status) return reply({error:error.message},error.status);console.error('Collection request failed:',error.name,error.message);return reply({error:'Could not save or load your collection. Please try again.'},503);}
 }
