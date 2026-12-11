@@ -1,0 +1,5 @@
+Visual reference: Evangelion UI Original by ff.bio
+https://www.ff.bio/ui/evangelion
+Reference documentation describes the UI as MIT licensed.
+Adrichops uses a custom CSS adaptation of the amber palette, condensed typography and panel treatment; it does not bundle the React component library.
+Barlow Condensed and Share Tech Mono are self-hosted under the SIL Open Font License. Their license files are in /assets/fonts/.
