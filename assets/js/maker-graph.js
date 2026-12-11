@@ -19,26 +19,26 @@
   const nodes = new Map(graph.regions.flatMap(r => r.nodes.map(n => [n.id,{...n,regionId:r.id,regionName:r.name,location:n.location || r.location}])));
   const sources = new Map(graph.sources.map(s => [s.id,s]));
   const edges = graph.regions.flatMap(r => r.edges || []).filter(e => nodes.has(e.from) && nodes.has(e.to)).map((e,i) => ({...e,id:'relation-'+i}));
-  const colors = ['#ff776b','#efbd49','#72d695','#61d6cb','#6bb7ff','#cfa3ff'];
+  const colors = ['#f08724','#4c96ff','#5ee39b','#e6e4de','#e31c18'];
   const regionColor = id => colors[[...regions.keys()].indexOf(id)%colors.length];
   const regionLabel = r => r.name.replaceAll(' / ',' /\n')+(r.name.toLowerCase().includes(r.location.toLowerCase())?'':'\n'+r.location.replaceAll(' / ',' /\n'));
-  const geography = new MakerGeography(el('maker-canvas'), [...regions.values()], regionColor, selectRegion);
+  const geography = new MakerRegionField(el('maker-canvas'), [...regions.values()], regionColor, selectRegion);
   const layouts = new Map();
   function roleColor(role) {
     role = role.toLowerCase();
-    if (role.includes('polisher')) return '#61d6cb';
-    if (role.includes('blacksmith')) return '#ff776b';
-    if (role.includes('sharpener')) return '#efbd49';
-    if (role.includes('handle')) return '#cfa3ff';
-    return '#6bb7ff';
+    if (role.includes('polisher')) return '#5ee39b';
+    if (role.includes('blacksmith')) return '#f08724';
+    if (role.includes('sharpener')) return '#4c96ff';
+    if (role.includes('handle')) return '#e6e4de';
+    return '#e31c18';
   }
   function edgeColor(e) {
-    if (['student','teacher','apprenticeship','worked-under','family'].includes(e.kind)) return '#56ce8b';
-    if (['works-at','workshop-background','succession'].includes(e.kind) || (e.kind==='regional-hub' && /workshop|maker identity/i.test(e.label))) return '#6bb7ff';
-    if (['smith-to-sharpener','brand-to-sharpener'].includes(e.kind)) return '#efbd49';
-    if (e.kind==='alias') return '#61d6cb';
-    if (['regional-hub','regional-peer','region-member'].includes(e.kind)) return '#aeb8c3';
-    return '#ff968a';
+    if (['student','teacher','apprenticeship','worked-under','family'].includes(e.kind)) return '#5ee39b';
+    if (['works-at','workshop-background','succession'].includes(e.kind) || (e.kind==='regional-hub' && /workshop|maker identity/i.test(e.label))) return '#4c96ff';
+    if (['smith-to-sharpener','brand-to-sharpener'].includes(e.kind)) return '#f08724';
+    if (e.kind==='alias') return '#e6e4de';
+    if (['regional-hub','regional-peer','region-member'].includes(e.kind)) return '#a1968c';
+    return '#e31c18';
   }
   const adjacent = id => edges.filter(e => e.from===id || e.to===id);
   function edgeLabel(e) {
@@ -75,10 +75,10 @@
       el('maker-profile').innerHTML='<button class="button small" data-profile-back type="button">Back to maker</button><span class="kicker">Relationship</span><h2>'+esc(e.label || e.kind)+'</h2><p class="relationship-direction">'+esc(nodes.get(e.from).name)+' → '+esc(nodes.get(e.to).name)+'</p><p>'+esc(e.detail)+'</p><p class="evidence-note">'+(community(e)?'Community report or missing direct source. Treat this relationship as provisional.':'Read the linked source for the scope of this relationship.')+'</p><div class="profile-sources">'+sourceLinks(e.sourceIds)+'</div><div class="profile-actions">'+[e.from,e.to].map(id=>'<button class="button" type="button" data-person="'+esc(id)+'">'+esc(nodes.get(id).name)+'</button>').join('')+'</div>';
     } else if (n) {
       const rels=adjacent(n.id);
-      el('maker-profile').innerHTML='<span class="kicker">'+esc(n.regionName)+' · '+esc(n.location)+'</span><h2>'+esc(n.name)+'</h2><p class="profile-role" style="--role-color:'+roleColor(n.role)+'">'+esc(n.role)+'</p>'+(n.aliases?.length?'<p class="profile-alias">Also known as '+esc(n.aliases.join(', '))+'</p>':'')+'<p>'+esc(n.specialty)+'</p>'+(n.famousLines?.length?'<h3>Known for</h3><ul>'+n.famousLines.map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul>':'')+'<h3>Relationships <span>'+rels.length+'</span></h3><div class="profile-relations">'+(rels.map(relationshipRow).join('') || '<p>No documented connections yet.</p>')+'</div>'+(n.caveat?'<p class="evidence-note">'+esc(n.caveat)+'</p>':'')+'<details class="profile-sources"><summary>Sources</summary>'+(sourceLinks(n.sourceIds) || '<p>No direct source attached yet.</p>')+'</details><button class="button" type="button" data-maker-suggestion-open>Suggest changes</button>';
+      el('maker-profile').innerHTML='<div class="eva-panel-title">MAKER PROFILE <span lang="ja">// 職人紹介</span></div><span class="kicker">'+esc(n.regionName)+' · '+esc(n.location)+'</span><h2>'+esc(n.name)+'</h2><p class="profile-role eu-badge" style="--role-color:'+roleColor(n.role)+'">'+esc(n.role)+'</p>'+(n.aliases?.length?'<p class="profile-alias">Also known as '+esc(n.aliases.join(', '))+'</p>':'')+'<p>'+esc(n.specialty)+'</p>'+(n.famousLines?.length?'<h3>Known for</h3><ul>'+n.famousLines.map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul>':'')+'<h3>RELATIONSHIPS <span lang="ja">// 関係</span> <span>'+rels.length+'</span></h3><div class="profile-relations">'+(rels.map(relationshipRow).join('') || '<p>No documented connections yet.</p>')+'</div>'+(n.caveat?'<p class="evidence-note">'+esc(n.caveat)+'</p>':'')+'<details class="profile-sources"><summary>Sources</summary>'+(sourceLinks(n.sourceIds) || '<p>No direct source attached yet.</p>')+'</details><button class="button" type="button" data-maker-suggestion-open>Suggest changes</button>';
     } else {
       const r=regions.get(state.region);
-      el('maker-profile').innerHTML='<span class="kicker">'+(r?esc(r.location):'A shared craft')+'</span><h2>'+(r?esc(r.name):'Meet the makers')+'</h2><p>'+(r?esc(r.summary):'A knife may pass through several workshops before it reaches your kitchen. Explore the people, their roles and their connections.')+'</p><h3>A few useful words</h3><dl class="role-glossary"><dt>Blacksmith</dt><dd>Forges and heat-treats the blade.</dd><dt>Sharpener</dt><dd>Grinds the blade geometry and prepares the edge.</dd><dt>Polisher</dt><dd>Refines the surface and finish.</dd><dt>Handle maker</dt><dd>Makes and fits the grip.</dd></dl><a class="text-link" href="/knife-anatomy/">Explore the parts of a knife →</a>';
+      el('maker-profile').innerHTML='<div class="eva-panel-title">MAKER PROFILE <span lang="ja">// 職人紹介</span></div><span class="kicker">'+(r?esc(r.location):'A shared craft')+'</span><h2>'+(r?esc(r.name):'Meet the makers')+'</h2><p>'+(r?esc(r.summary):'A knife may pass through several workshops before it reaches your kitchen. Explore the people, their roles and their connections.')+'</p><h3>A few useful words</h3><dl class="role-glossary"><dt>Blacksmith</dt><dd>Forges and heat-treats the blade.</dd><dt>Sharpener</dt><dd>Grinds the blade geometry and prepares the edge.</dd><dt>Polisher</dt><dd>Refines the surface and finish.</dd><dt>Handle maker</dt><dd>Makes and fits the grip.</dd></dl><a class="text-link" href="/knife-anatomy/">Explore the parts of a knife →</a>';
     }
     el('maker-profile').querySelectorAll('[data-person]').forEach(b=>b.onclick=()=>selectNode(b.dataset.person));
     el('maker-profile').querySelectorAll('[data-relation]').forEach(b=>b.onclick=()=>selectEdge(b.dataset.relation));
@@ -88,16 +88,17 @@
   }
   function showDirectory() {
     const list=filtered();
-    el('maker-directory').innerHTML=list.map(n=>'<button type="button" class="directory-row'+(state.node===n.id?' selected':'')+'" data-person="'+esc(n.id)+'" style="--role-color:'+roleColor(n.role)+'"><strong>'+esc(n.name)+'</strong><span>'+esc(n.role)+'</span><small>'+esc(n.regionName)+'</small></button>').join('') || '<div class="map-empty"><h2>No makers found</h2><p>Try another name or clear the filters.</p><button type="button" class="button" data-clear-filters>Clear filters</button></div>';
+    el('maker-directory').innerHTML=list.map(n=>'<button type="button" class="directory-row eu-episode-card'+(state.node===n.id?' selected':'')+'" data-person="'+esc(n.id)+'" style="--role-color:'+roleColor(n.role)+'"><strong>'+esc(n.name)+'</strong><span>'+esc(n.role)+'</span><small>'+esc(n.regionName)+'</small></button>').join('') || '<div class="map-empty"><h2>No makers found</h2><p>Try another name or clear the filters.</p><button type="button" class="button" data-clear-filters>Clear filters</button></div>';
     el('maker-directory').querySelectorAll('[data-person]').forEach(b=>b.onclick=()=>selectNode(b.dataset.person));
     el('maker-directory').querySelector('[data-clear-filters]')?.addEventListener('click',reset);
     if(state.view==='directory')el('map-caption').textContent=list.length+' makers and workshops'+(state.region?' · '+regions.get(state.region).name:'');
   }
   function graphStyles() {
-    const theme=getComputedStyle(document.documentElement), ink=theme.getPropertyValue('--ink').trim(), paper=theme.getPropertyValue('--paper').trim(), surface=theme.getPropertyValue('--paper-2').trim();
+    // Keep the reference's dark graph surface so role colours stay readable in either page theme.
+    const ink='#f4e8dc',paper='#0b0607',surface='#12090a';
     return [
-      {selector:'node',style:{'label':'data(label)','shape':'roundrectangle','width':180,'height':86,'background-color':paper,'border-width':3,'border-color':'data(color)','color':ink,'font-family':'system-ui, sans-serif','font-size':22,'font-weight':600,'text-wrap':'wrap','text-max-width':165,'text-valign':'center','text-halign':'center'}},
-      {selector:'node.region',style:{'shape':'ellipse','width':170,'height':124,'background-color':surface,'font-size':20,'text-max-width':140}},
+      {selector:'node',style:{'label':'data(label)','shape':'hexagon','width':210,'height':112,'background-color':paper,'border-width':3,'border-color':'data(color)','color':ink,'font-family':'system-ui, sans-serif','font-size':22,'font-weight':600,'text-wrap':'wrap','text-max-width':145,'text-valign':'center','text-halign':'center'}},
+      {selector:'node.region',style:{'shape':'hexagon','width':170,'height':124,'background-color':surface,'font-size':20,'text-max-width':140}},
       {selector:'node.external',style:{'border-style':'dashed'}},
       {selector:'node.focus',style:{'border-width':4,'background-color':surface}},
       {selector:'edge',style:{'curve-style':'bezier','width':2.5,'line-color':'data(color)','target-arrow-color':'data(color)','target-arrow-shape':'triangle','arrow-scale':0.8,'label':'data(label)','font-size':12,'font-family':'system-ui, sans-serif','color':ink,'text-wrap':'wrap','text-max-width':78,'text-background-color':paper,'text-background-opacity':1,'text-background-padding':4,'text-rotation':'none','text-margin-y':-8}},
@@ -127,7 +128,7 @@
       const connected=edges.filter(e=>local.has(e.from)||local.has(e.to));
       const ids=new Set([...local,...connected.flatMap(e=>[e.from,e.to])]);
       [...ids].forEach((id,i)=>{const n=nodes.get(id),angle=i*2*Math.PI/ids.size;elements.push({data:{id,label:n.name,role:n.role,color:roleColor(n.role)},classes:local.has(id)?'maker':'maker external',position:{x:Math.cos(angle)*600,y:Math.sin(angle)*600}});});
-      local.forEach(id=>elements.push({data:{id:'member:'+id,source:hub,target:id,color:'#aeb8c3',label:'Regional association'},classes:'membership'}));
+      local.forEach(id=>elements.push({data:{id:'member:'+id,source:hub,target:id,color:'#a1968c',label:'Regional association'},classes:'membership'}));
       connected.forEach(e=>elements.push({data:{id:e.id,source:e.from,target:e.to,label:edgeLabel(e),color:edgeColor(e)},classes:community(e)?'provisional':''}));
       el('map-caption').textContent=region.name+' · '+local.size+' makers · '+connected.length+' relationships';
     }else{
@@ -188,10 +189,10 @@
     root.querySelectorAll('[data-map-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mapView===state.view)));
     el('maker-directory').hidden=state.view!=='directory';el('region-grid').hidden=true;
     el('maker-canvas').hidden=state.view!=='map';
-    geography.stage.hidden=state.view!=='map';
+    geography.show(state.view==='map',state.region);
     root.querySelector('.map-location-note').hidden=Boolean(state.region) || state.view!=='map';
-    root.querySelector('[data-map-view="map"]').textContent=state.region?'Graph':'Map';
-    root.querySelector('.map-zoom').hidden=state.view!=='map';
+    root.querySelector('[data-map-view="map"]').textContent=state.region?'Graph':'Hex field';
+    root.querySelector('.map-zoom').hidden=state.view!=='map'||!state.region;
     el('map-back').disabled=false;
     showDirectory();showProfile();showGraph();
   }
