@@ -40,7 +40,7 @@
     if(value.includes('handle')) return 'handle';
     return value.includes('brand')?'brand':'workshop';
   }
-  const roleShape = role => ({blacksmith:'diamond',sharpener:'ellipse',polisher:'pentagon',handle:'round-rectangle',workshop:'rectangle',brand:'hexagon'}[roleKind(role)]);
+  const roleShape = role => ({blacksmith:'diamond',sharpener:'ellipse',polisher:'cut-rectangle',handle:'round-rectangle',workshop:'rectangle',brand:'hexagon'}[roleKind(role)]);
   const roleSymbol = role => '<i class="role-symbol" data-role="'+roleKind(role)+'" aria-hidden="true"></i>';
   function edgeColor(e) {
     if (['student','teacher','apprenticeship','worked-under','family'].includes(e.kind)) return '#5ee39b';
@@ -110,7 +110,6 @@
       {selector:'node',style:{'label':'data(label)','shape':'data(shape)','width':230,'height':138,'background-color':paper,'border-width':3,'border-color':'data(color)','color':ink,'font-family':'system-ui, sans-serif','font-size':22,'font-weight':600,'text-wrap':'wrap','text-max-width':145,'text-valign':'center','text-halign':'center'}},
       {selector:'node.region',style:{'shape':'round-rectangle','width':170,'height':124,'background-color':surface,'font-size':20,'text-max-width':140}},
       {selector:'node[shape = "diamond"]',style:{'width':260,'height':180,'text-max-width':130}},
-      {selector:'node[shape = "pentagon"]',style:{'height':160,'text-max-width':140}},
       {selector:'node.external',style:{'border-style':'dashed'}},
       {selector:'node.focus',style:{'border-width':4,'background-color':surface}},
       {selector:'edge',style:{'curve-style':'bezier','width':2.5,'line-color':'data(color)','target-arrow-color':'data(color)','target-arrow-shape':'triangle','arrow-scale':0.8,'label':'data(label)','font-size':12,'font-family':'system-ui, sans-serif','color':ink,'text-wrap':'wrap','text-max-width':78,'text-background-color':paper,'text-background-opacity':1,'text-background-padding':4,'text-rotation':'none','text-margin-y':-8}},

@@ -11,7 +11,7 @@
 .role-symbol{display:inline-block;flex:0 0 17px;width:17px;height:17px;background:currentColor;vertical-align:middle}
 .role-symbol[data-role=blacksmith]{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .role-symbol[data-role=sharpener]{border-radius:50%}
-.role-symbol[data-role=polisher]{clip-path:polygon(50% 0,100% 38%,81% 100%,19% 100%,0 38%)}
+.role-symbol[data-role=polisher]{height:13px;clip-path:polygon(20% 0,80% 0,100% 25%,100% 75%,80% 100%,20% 100%,0 75%,0 25%)}
 .role-symbol[data-role=handle]{height:13px;border-radius:4px}
 .role-symbol[data-role=workshop]{height:13px}
 .role-symbol[data-role=brand]{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
