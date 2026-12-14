@@ -5,9 +5,10 @@ import { scrypt, randomBytes, timingSafeEqual } from 'node:crypto';
 // The Pages database binding can provision this feature without database-admin credentials.
 // Idempotent DDL only: existing account and site records are never reset.
 export const POLICY_VERSION = '2026-12-11';
-let schemaReady;
+let schemaReady=false;
 async function ensureSchema(db) {
- if(!schemaReady) schemaReady=(async()=>{
+ // Cache completed setup only: Workers cannot share pending I/O across requests.
+ if(schemaReady) return;
   await db.batch([
    db.prepare('CREATE TABLE IF NOT EXISTS collection_users (id TEXT PRIMARY KEY, username TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL, recovery_hash TEXT NOT NULL, created_at INTEGER NOT NULL, is_public INTEGER NOT NULL DEFAULT 0 CHECK (is_public IN (0,1)))'),
    db.prepare('CREATE TABLE IF NOT EXISTS collection_sessions (token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES collection_users(id) ON DELETE CASCADE, expires_at INTEGER NOT NULL)'),
@@ -23,8 +24,7 @@ async function ensureSchema(db) {
    try {await db.prepare('ALTER TABLE collection_users ADD COLUMN is_public INTEGER NOT NULL DEFAULT 0 CHECK (is_public IN (0,1))').run();}
    catch(error) {if(!String(error).includes('duplicate column')) throw error;}
   }
- })().catch(error=>{schemaReady=null;throw error;});
- await schemaReady;
+ schemaReady=true;
 }
 // OWASP scrypt profile: N=2^14, r=8, p=5; about 16 MiB per derivation.
 const scryptOptions = {N:16384,r:8,p:5,maxmem:32*1024*1024};
