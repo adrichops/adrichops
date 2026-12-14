@@ -24,14 +24,14 @@ def photo(k, detail=False, linked=False, eager=False):
     return f'<figure class="shape-photo">{picture}<figcaption>{caption}<span class="photo-credit">Photo: <a href="{esc(p["sourceUrl"])}" target="_blank" rel="noopener" title="{esc(p["title"])}">{esc(p.get("credit", p["author"]))}</a> · <a href="{esc(p["licenseUrl"])}" target="_blank" rel="license noopener">{esc(p["license"])}</a></span>{changes}</figcaption></figure>'
 
 def maker_links(k):
-    return '<div class="shape-maker-links"><span>Makers</span>'+''.join(f'<a href="/maker-map/?maker={m["id"]}">{esc(MAKERS[m["id"]]["name"])} <span aria-hidden="true">↗</span></a>' for m in k['makers'])+'</div>'
+    return '<div class="shape-maker-links"><span>Makers</span>'+''.join(f'<a href="/makers/{m["id"]}/">{esc(MAKERS[m["id"]]["name"])} <span aria-hidden="true">↗</span></a>' for m in k['makers'])+'</div>'
 
 def maker_section(k):
     cards = []
     for item in k['makers']:
         m = MAKERS[item['id']]
         source = DATA['sources'][item['sourceIds'][0]]
-        cards.append(f'<article class="shape-maker eu-episode-card"><p class="catalogue-label">{esc(m["role"])} · {esc(m["region"])}</p><h3><a href="/maker-map/?maker={m["id"]}">{esc(m["name"])} <span aria-hidden="true">↗</span></a></h3><p>{esc(item["example"])}</p><a class="maker-evidence" href="{esc(source["url"])}" target="_blank" rel="noopener">Example and source ↗<span class="sr-only">: {esc(source["label"])}</span></a></article>')
+        cards.append(f'<article class="shape-maker eu-episode-card"><p class="catalogue-label">{esc(m["role"])} · {esc(m["region"])}</p><h3><a href="/makers/{m["id"]}/">{esc(m["name"])} <span aria-hidden="true">↗</span></a></h3><p>{esc(item["example"])}</p><a class="maker-evidence" href="{esc(source["url"])}" target="_blank" rel="noopener">Example and source ↗<span class="sr-only">: {esc(source["label"])}</span></a></article>')
     return '<section class="shape-makers"><h2 class="eva-panel-title">MAKERS TO EXPLORE <span lang="ja">// 作り手を知る</span></h2><p>People, workshops and brands with documented examples of this shape. Open a profile to explore their work and connections.</p><div class="shape-makers-grid">'+''.join(cards)+'</div></section>'
 
 def card(k):

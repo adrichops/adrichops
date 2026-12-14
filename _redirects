@@ -3,10 +3,3 @@
 /makers.html /maker-map/ 301
 /knife-photos.html /maker-map/ 301
 /knife-photos/ /maker-map/ 301
-/about/ /about/index.html 200
-/privacy/ /privacy/index.html 200
-/maker-map/ /maker-map/index.html 200
-/knife-anatomy/ /knife-anatomy/index.html 200
-/knife-shapes/ /knife-shapes/index.html 200
-/knife-shapes/:slug/ /knife-shapes/:slug/index.html 200
-/japan-2027/ /japan-2027/index.html 200

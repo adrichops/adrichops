@@ -5,6 +5,7 @@ import json, html, datetime, hashlib, sys, shutil
 import shape_library
 import collection_page
 import account_policy
+import maker_profiles
 ROOT = Path(__file__).resolve().parents[1]
 BASE_URL = 'https://adrichops.pages.dev'
 NAV = [('/', 'Maker map'), ('/knife-shapes/', 'Knife shapes'), ('/knife-anatomy/', 'Knife anatomy'), ('/collection/', 'Update your collection'), ('/about/', 'About')]
@@ -233,6 +234,7 @@ def main():
         (ROOT/'data'/filename).unlink(missing_ok=True)
     for filename in ['blog.js','finder.js','kit-builder.js','explore-deck.js']:
         (ROOT/'assets/js'/filename).unlink(missing_ok=True)
+    profile_ids=maker_profiles.build(sys.modules[__name__],graph)
     write('/index.html', maker_map_page(graph, '/'))
     write('/knife-shapes/', shape_library.catalogue(sys.modules[__name__]))
     for shape in shape_library.SHAPES:
@@ -253,9 +255,10 @@ def main():
         for n in region['nodes']:
             if n['id'] in seen: continue
             seen.add(n['id'])
-            search.append({'title':n['name'],'summary':n.get('specialty',''),'type':n.get('role','Maker'),'route':'/maker-map/?maker='+n['id'],'keywords':' '.join([region['name'],n.get('role',''),' '.join(n.get('aliases',[])),' '.join(n.get('famousLines',[]))])})
+            search.append({'title':n['name'],'summary':n.get('specialty',''),'type':n.get('role','Maker'),'route':'/makers/'+n['id']+'/','keywords':' '.join([region['name'],n.get('role',''),' '.join(n.get('aliases',[])),' '.join(n.get('famousLines',[]))])})
     (ROOT/'data/search.json').write_text(json.dumps({'entries':search},ensure_ascii=False,indent=2)+'\n')
     urls=['/','/maker-map/','/knife-shapes/','/knife-anatomy/','/collection/','/about/','/privacy/','/terms/']+['/knife-shapes/'+k['id']+'/' for k in shape_library.SHAPES]
+    urls+=['/makers/'+id+'/' for id in profile_ids]
     (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASE_URL}{u}</loc></url>\n' for u in urls)+'</urlset>\n')
     (ROOT/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n')
     print(f'Built {len(urls)} reference pages; {len(search)} searchable makers and shapes.')

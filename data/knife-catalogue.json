@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "takamura-vg10-gyuto-210",
+      "maker_id": "takamura",
+      "maker": "Takamura",
+      "line": "VG10 Special",
+      "name": "Takamura VG10 Special gyuto 210 mm",
+      "shape": "Gyuto",
+      "nominal_length": 210,
+      "steel": "VG-10",
+      "source": {
+        "url": "https://cleancut.eu/products/takamura-vg10-special-gyuto-210mm",
+        "label": "Cleancut · Takamura VG10 Special",
+        "type": "Retailer specification",
+        "checked": "2026-12-14"
+      },
+      "bevel": "Double",
+      "handle_type": "Western / yo",
+      "handle_material": "Pakkawood",
+      "note": "VG10 Special listing; do not use this entry for the separate hammered VG10 line."
+    },
+    {
+      "id": "takamura-vg10-petty-130",
+      "maker_id": "takamura",
+      "maker": "Takamura",
+      "line": "VG10 Special",
+      "name": "Takamura VG10 Special petty 130 mm",
+      "shape": "Petty",
+      "nominal_length": 130,
+      "steel": "VG-10",
+      "source": {
+        "url": "https://cleancut.eu/products/takamura-vg10-special-petty-130mm",
+        "label": "Cleancut · Takamura VG10 Special",
+        "type": "Retailer specification",
+        "checked": "2026-12-14"
+      },
+      "bevel": "Double",
+      "handle_type": "Western / yo",
+      "handle_material": "Pakkawood",
+      "note": "VG10 Special listing; do not use this entry for the separate hammered VG10 line."
+    },
+    {
+      "id": "takamura-vg10-santoku-170",
+      "maker_id": "takamura",
+      "maker": "Takamura",
+      "line": "VG10 Special",
+      "name": "Takamura VG10 Special santoku 170 mm",
+      "shape": "Santoku",
+      "nominal_length": 170,
+      "steel": "VG-10",
+      "source": {
+        "url": "https://cleancut.eu/products/takamura-vg10-special-santoku-170mm",
+        "label": "Cleancut · Takamura VG10 Special",
+        "type": "Retailer specification",
+        "checked": "2026-12-14"
+      },
+      "bevel": "Double",
+      "handle_type": "Western / yo",
+      "handle_material": "Pakkawood",
+      "note": "The santoku listing specifies 170 mm, although its stock code contains 165. Check the version you own."
+    },
+    {
+      "id": "takamura-r2-gyuto-210",
+      "maker_id": "takamura",
+      "maker": "Takamura",
+      "line": "R2 / SG2",
+      "name": "Takamura R2 / SG2 gyuto 210 mm",
+      "shape": "Gyuto",
+      "nominal_length": 210,
+      "steel": "SG2",
+      "source": {
+        "url": "https://cleancut.eu/products/takamura-r2-gyuto-210mm",
+        "label": "Cleancut · Takamura R2",
+        "type": "Retailer specification",
+        "checked": "2026-12-14"
+      },
+      "reference_measurements": {
+        "Edge length": "213 mm",
+        "Heel height": "45.8 mm",
+        "Spine at middle": "1.5 mm"
+      },
+      "note": "Sold as 210 mm. Cleancut also lists a 213 mm edge and warns that measurements vary. Handle and bevel details are left for the owner to confirm."
+    },
+    {
+      "id": "tojiro-f-808",
+      "maker_id": "tojiro",
+      "maker": "Tojiro",
+      "line": "Classic / DP",
+      "name": "Tojiro Classic / DP gyuto 210 mm",
+      "shape": "Gyuto",
+      "nominal_length": 210,
+      "steel": "VG-10",
+      "source": {
+        "url": "https://www.tojiro.de/dp-3-lagen-hq/tojiro-dp-3-lagen-hq-kochmesser-210mm",
+        "label": "Tojiro.de · F-808",
+        "type": "Retailer specification",
+        "checked": "2026-12-14"
+      },
+      "model": "F-808",
+      "bevel": "Double",
+      "handle_type": "Western / yo",
+      "handle_material": "Micarta (as listed by Tojiro.de)",
+      "note": "Classic is the current listing name for this DP line. Match the model number; other Tojiro lines and versions can differ."
+    },
+    {
+      "id": "tojiro-f-809",
+      "maker_id": "tojiro",
+      "maker": "Tojiro",
+      "line": "Classic / DP",
+      "name": "Tojiro Classic / DP gyuto 240 mm",
+      "shape": "Gyuto",
+      "nominal_length": 240,
+      "steel": "VG-10",
+      "source": {
+        "url": "https://www.tojiro.de/dp-3-lagen-hq/tojiro-dp-3-lagen-hq-kochmesser-240mm",
+        "label": "Tojiro.de · F-809",
+        "type": "Retailer specification",
+        "checked": "2026-12-14"
+      },
+      "model": "F-809",
+      "bevel": "Double",
+      "handle_type": "Western / yo",
+      "handle_material": "Micarta (as listed by Tojiro.de)",
+      "note": "Classic is the current listing name for this DP line. Match the model number; other Tojiro lines and versions can differ."
+    },
+    {
+      "id": "tojiro-f-503",
+      "maker_id": "tojiro",
+      "maker": "Tojiro",
+      "line": "Classic / DP",
+      "name": "Tojiro Classic / DP santoku 170 mm",
+      "shape": "Santoku",
+      "nominal_length": 170,
+      "steel": "VG-10",
+      "source": {
+        "url": "https://www.tojiro.de/dp-3-lagen-hq/tojiro-dp-3-lagen-hq-santoku-170mm",
+        "label": "Tojiro.de · F-503",
+        "type": "Retailer specification",
+        "checked": "2026-12-14"
+      },
+      "model": "F-503",
+      "bevel": "Double",
+      "handle_type": "Western / yo",
+      "handle_material": "Micarta (as listed by Tojiro.de)",
+      "note": "Classic is the current listing name for this DP line. Match the model number; other Tojiro lines and versions can differ."
+    },
+    {
+      "id": "takada-suiboku-blue1-nakiri-180",
+      "maker_id": "mitsuaki-takada",
+      "maker": "Takada no Hamono",
+      "line": "Suiboku Blue #1",
+      "name": "Takada no Hamono Suiboku Blue #1 nakiri 180 mm",
+      "shape": "Nakiri",
+      "nominal_length": 180,
+      "steel": "Aogami / Blue #1",
+      "source": {
+        "url": "https://mtckitchen.com/collections/takada-no-hamono/products/takada-blue-steel-1-suiboku-nakiri-180mm-7-1-with-rosewood-handle",
+        "label": "MTC Kitchen · Suiboku Blue #1 nakiri",
+        "type": "Retailer specification",
+        "checked": "2026-12-14"
+      },
+      "sharpener": "Mitsuaki Takada",
+      "blacksmith": "Yoshikazu Tanaka",
+      "bevel": "Double",
+      "handle_material": "Rosewood / pakkawood ferrule",
+      "note": "This entry follows the rosewood-handled MTC listing. The smith attribution applies to this Blue #1 knife, not automatically to every Takada line."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+"""Source-led maker entries: existing reference notes plus selectively researched additions."""
+import json
+from urllib.parse import quote
+from html import escape as e
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+
+def build(b,graph):
+    editorial=json.loads((ROOT/'data/maker-profiles.json').read_text())
+    catalogue=json.loads((ROOT/'data/knife-catalogue.json').read_text())['entries']
+    sources={s['id']:s for s in graph['sources']}
+    nodes={}; regions={}
+    for r in graph['regions']:
+        for n in r['nodes']:
+            nodes.setdefault(n['id'],n); regions.setdefault(n['id'],r)
+    edges=[edge for r in graph['regions'] for edge in r.get('edges',[])]
+    def refs(ids):
+        return '<ul class="maker-citations">'+''.join(f'<li><a href="{e(sources[id]["url"])}" target="_blank" rel="noopener">{e(sources[id]["label"])} ↗</a></li>' for id in dict.fromkeys(ids) if id in sources)+'</ul>'
+    def heading(en,ja):return f'<h2 class="eva-panel-title">{en} <span lang="ja">// {ja}</span></h2>'
+    def relationship(edge):
+        source_ids=edge.get('sourceIds',[])
+        provisional=not source_ids or edge.get('confidence')=='low' or any(t in edge.get('sourceType','').lower() for t in ['community','reddit','forum'])
+        regional=edge.get('kind')=='regional-peer'
+        label='Regional context — not a working relationship' if regional else 'Provisional · needs confirmation' if provisional else edge.get('sourceType','Source linked')
+        return f'''<article class="maker-relationship"><span class="eu-badge" data-variant="{'monolith' if regional else 'amber' if provisional else 'blue'}">{e(label)}</span><h3>{e(edge.get('label',edge['kind']))}</h3><p class="maker-path"><a href="/makers/{e(edge['from'])}/">{e(nodes[edge['from']]['name'])}</a> <span aria-hidden="true">→</span> <a href="/makers/{e(edge['to'])}/">{e(nodes[edge['to']]['name'])}</a></p><p>{e(edge.get('detail',''))}</p>{refs(source_ids) if source_ids else '<p class="maker-gap">No direct source attached yet.</p>'}</article>'''
+    for id,n in nodes.items():
+        p=editorial.get(id); r=regions[id]
+        intro=p['intro'] if p else n.get('specialty','')
+        role=n.get('role','Maker').lower()
+        variant='mint' if 'polish' in role else 'blue' if 'sharpen' in role else 'amber' if 'smith' in role else 'monolith' if 'handle' in role else 'emergency'
+        body=f'''<main id="main-content" class="page maker-entry"><nav class="maker-breadcrumb" aria-label="Breadcrumb"><a href="/">Maker map</a><span aria-hidden="true"> / </span>{e(n['name'])}</nav><header class="maker-entry-head"><p class="catalogue-label">{e(r['name'])} · {e(n.get('location',r.get('location','')))}</p><h1>{e(n['name'])}</h1><div class="maker-entry-meta"><span class="eu-badge" data-variant="{variant}">{e(n.get('role','Maker'))}</span><span class="catalogue-label">{'Profile notes checked '+e(p['checked']) if p else 'Reference notes · profile in progress'}</span></div><p class="maker-lead">{e(intro)}</p>{refs(p['sourceIds']) if p else ''}<a class="eu-btn button" href="/maker-map/?maker={id}">Find on the map ↗</a></header>'''
+        if n.get('aliases'):
+            body+=f'<section>{heading("NAMES","名称")}<p>{e(" · ".join(n["aliases"]))}</p>{refs(n.get("sourceIds",[]))}</section>'
+        if p:
+            body+=f'<section>{heading("WORKING HISTORY","歩み")}<ol class="maker-timeline">'
+            for item in p.get('timeline',[]):body+=f'<li><strong>{e(item["date"])}</strong><div><p>{e(item["text"])}</p>{refs(item["sourceIds"])}</div></li>'
+            body+='</ol></section>'
+            for note in p.get('notes',[]):body+=f'<section class="maker-editorial"><h2>{e(note["title"])}</h2><p>{e(note["text"])}</p>{refs(note["sourceIds"])}</section>'
+        records=[k for k in catalogue if k['maker_id']==id]
+        if records:
+            body+=f'<section>{heading("KNIFE RECORDS","包丁一覧")}<p>Published details for specific versions. These are reference entries, not live stock listings. Your own knife may measure differently or have another handle.</p><div class="maker-knife-records">'
+            for k in records:
+                specs=[('Shape',k['shape']),('Nominal length',str(k['nominal_length'])+' mm'),('Steel',k['steel'])]
+                specs += [(label,k[key]) for key,label in [('model','Model'),('blacksmith','Blacksmith'),('sharpener','Sharpener'),('bevel','Bevel'),('handle_type','Handle type'),('handle_material','Handle material')] if k.get(key)]
+                measurements=k.get('reference_measurements',{})
+                body+=f'''<article id="{k['id']}" class="maker-knife-record eu-episode-card"><p class="catalogue-label">{e(k['line'])}</p><h3>{e(k['shape'])} · {k['nominal_length']} mm{(' · '+e(k['model'])) if k.get('model') else ''}</h3><dl>{''.join(f'<div><dt>{e(label)}</dt><dd>{e(value)}</dd></div>' for label,value in specs)}</dl>{('<p>Retailer measurements: '+e('; '.join(label+': '+value for label,value in measurements.items()))+'.</p>') if measurements else ''}<p>{e(k['note'])}</p><p class="maker-record-source"><a href="{e(k['source']['url'])}" target="_blank" rel="noopener">{e(k['source']['label'])} ↗</a><br>Source checked {e(k['source']['checked'])}</p><div class="maker-record-actions"><a class="eu-btn button" href="/collection/?catalogue={k['id']}">Record this knife</a><a class="eu-btn button" href="/collection/?catalogue={k['id']}&amp;list=wishlist">Save to wishlist</a></div></article>'''
+            body+='</div></section>'
+        elif n.get('famousLines'):
+            body+=f'<section>{heading("LINES TO EXPLORE","シリーズ")}<ul>'+''.join(f'<li>{e(line)}</li>' for line in n['famousLines'])+'</ul><p>These names come from the existing reference notes. Individual variants have not yet been added to the collection catalogue.</p>'+refs(n.get('sourceIds',[]))+'</section>'
+        rels=[edge for edge in edges if id in [edge['from'],edge['to']] and edge['from'] in nodes and edge['to'] in nodes]
+        body+=f'<section>{heading("CONNECTIONS","つながり")}<div class="maker-connections">'+(''.join(relationship(edge) for edge in rels) if rels else '<p>No sourced connections recorded here yet.</p>')+'</div></section>'
+        gaps=p.get('gaps',[]) if p else ['A fuller history and line-by-line attributions have not yet been researched for this entry.']
+        if n.get('caveat') and not p:gaps=gaps+[n['caveat']]
+        body+=f'<section class="maker-open-notes">{heading("STILL TO CHECK","確認事項")}<ul>'+''.join(f'<li>{e(gap)}</li>' for gap in dict.fromkeys(gaps))+'</ul><p>This reference grows one source at a time. A shop listing can document a particular knife without establishing the history of an entire workshop.</p><a class="text-link" href="mailto:adrichops@gmail.com?subject='+quote('Maker reference: '+n['name'])+'">Send a correction or a useful source ↗</a></section>'
+        body+=f'<section>{heading("SOURCE TRAIL","出典")}'+(refs(n.get('sourceIds',[])) if n.get('sourceIds') else '<p>No direct source attached yet.</p>')+'</section></main>'
+        b.write('/makers/'+id+'/',b.head(n['name']+' — Adrichops',intro,'/makers/'+id+'/')+b.header('Maker map')+'<link rel="stylesheet" href="'+b.asset_url('assets/css/maker-profiles.css')+'">'+body+b.footer())
+    return list(nodes)

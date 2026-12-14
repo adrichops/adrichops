@@ -27,9 +27,13 @@ call({'action':'save','knife':knife},expected=401)
 created,_=call({'action':'save','knife':knife},ca,expected=201);kid=created['id']
 assert len(call(cookie=ca)[0]['knives'])==1
 assert call(cookie=ca)[0]['knives'][0]['status']=='owned'
-wish={**knife,'name':'Private wish','status':'wishlist','year':'','product_url':'https://example.com/knife'}
+wish={**knife,'catalogue_id':'takamura-vg10-gyuto-210','name':'Private wish','status':'wishlist','year':'','product_url':'https://example.com/knife'}
 w,_=call({'action':'save','knife':wish},ca,expected=201);wid=w['id']
 assert len(call(cookie=ca)[0]['knives'])==2
+linked=next(k for k in call(cookie=ca)[0]['knives'] if k['id']==wid)
+assert linked['catalogue_id']=='takamura-vg10-gyuto-210' and linked['length']==210
+call({'action':'save','knife':{**wish,'catalogue_id':'invented-id'}},ca,expected=400)
+call({'action':'save','knife':{**wish,'catalogue_id':[]}},ca,expected=400)
 call({'action':'save','knife':{**wish,'status':'anything'}},ca,expected=400)
 call({'action':'save','knife':{**wish,'product_url':'javascript:alert(1)'}},ca,expected=400)
 call({'action':'save','id':wid,'knife':wish},cb,expected=404)
@@ -43,6 +47,7 @@ assert len(public['knives'])==1 and public['knives'][0]['name']==knife['name']
 assert 'Private wish' not in json.dumps(public) and 'qa@example.invalid' not in json.dumps(public) and 'preferences' not in public
 call({'action':'save','id':wid,'knife':{**wish,'status':'owned','year':2026}},ca)
 assert len(call(path='?user='+a)[0]['knives'])==2
+assert next(k for k in call(path='?user='+a)[0]['knives'] if k['id']==wid)['catalogue_id']==wish['catalogue_id']
 call({'action':'save','id':wid,'knife':wish},ca)
 assert len(call(path='?user='+a)[0]['knives'])==1
 assert set(public['user'])=={'username','is_public'}
@@ -80,4 +85,4 @@ assert not call(cookie=ca3)[0]['knives']
 call({'action':'delete-account','password':newpass},ca3)
 call({'action':'delete-account','password':password},cb)
 assert call(cookie=ca3)[0]['user'] is None
-print('PASS: versioned terms, optional email consent and withdrawal, private wishlists, wishlist-to-owned moves, safe links, signup, sign-in, persistence, validation, account isolation, CSRF, recovery rotation, session revocation, public sharing and revocation, edit, removal and account deletion.')
+print('PASS: validated catalogue links and independent measurements, versioned terms, optional email consent and withdrawal, private wishlists, wishlist-to-owned moves, safe links, signup, sign-in, persistence, validation, account isolation, CSRF, recovery rotation, session revocation, public sharing and revocation, edit, removal and account deletion.')

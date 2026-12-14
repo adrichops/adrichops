@@ -22,12 +22,17 @@
         {
           "id": "ajioka-cutlery-factory",
           "name": "Ajioka Cutlery Factory",
-          "aliases": ["Ajioka Hamono Seisakusho", "味岡刃物製作所"],
+          "aliases": [
+            "Ajioka Hamono Seisakusho",
+            "味岡刃物製作所"
+          ],
           "role": "Workshop",
           "location": "Sakai, Osaka (training connection)",
           "specialty": "Workshop where Yasuaki Taira began learning Japanese-knife sharpening in 1983.",
           "famousLines": [],
-          "sourceIds": ["morihiro-yame-official"],
+          "sourceIds": [
+            "morihiro-yame-official"
+          ],
           "caveat": "Historical training entry; the source does not identify his individual instructor."
         },
         {
@@ -165,8 +170,6 @@
           "name": "Mitsuaki Takada",
           "role": "Sharpener / Polisher",
           "aliases": [
-            "Yohei",
-            "Hitohira Yohei",
             "Takada no Hamono"
           ],
           "specialty": "Thin convex hamaguri-style grinding, Suiboku finish and modern Sakai polish.",
@@ -179,7 +182,8 @@
             "takada-official",
             "mtc-takada",
             "hitohira-brands"
-          ]
+          ],
+          "caveat": "The Yohei attribution in the map is a community-reported connection; it is not treated here as a confirmed alias."
         },
         {
           "id": "konosuke",
@@ -712,8 +716,13 @@
           "from": "ashi-hamono",
           "to": "mitsuaki-takada",
           "kind": "workshop-background",
-          "label": "Ashi background",
-          "detail": "Takada's profile is tied to years at Ashi Hamono before founding Takada no Hamono."
+          "label": "Worked at Ashi before 2018",
+          "detail": "MTC Kitchen reports that Takada spent nearly 14 years at Ashi Hamono before founding Takada no Hamono in 2018.",
+          "sourceType": "Retailer profile",
+          "sourceIds": [
+            "mtc-takada"
+          ],
+          "confidence": "high"
         },
         {
           "from": "hitohira",
@@ -1031,6 +1040,18 @@
             "korin-doi-craftsmen"
           ],
           "sourceType": "retailer",
+          "confidence": "high"
+        },
+        {
+          "from": "yoshikazu-tanaka",
+          "to": "mitsuaki-takada",
+          "kind": "smith-to-sharpener",
+          "label": "Suiboku Blue #1 nakiri",
+          "detail": "MTC Kitchen attributes forging of its Suiboku Blue #1 nakiri to Yoshikazu Tanaka, with Takada’s sharpening and finish. This is a line-specific attribution.",
+          "sourceType": "Retailer product attribution",
+          "sourceIds": [
+            "mtc-takada-blue1"
+          ],
           "confidence": "high"
         }
       ]
@@ -1979,18 +2000,18 @@
           "id": "takamura",
           "name": "Takamura Hamono",
           "role": "Workshop",
-          "specialty": "Thin stainless and powdered-steel laser knives from Fukui/Sabae context, often compared with Tojiro as the next performance step.",
+          "specialty": "Family workshop in Echizen, Fukui, with thin-ground VG10, R2 / SG2 and Chromax knives.",
           "famousLines": [
             "Takamura R2",
             "Takamura Chromax",
             "Takamura VG10"
           ],
           "sourceIds": [
-            "cleancut-makers",
-            "kkf-community",
-            "reddit-truechefknives"
+            "cleancut-takamura-guide"
           ],
-          "caveat": "Official source URL still pending; relationship is included as buyer comparison context."
+          "aliases": [
+            "高村刃物"
+          ]
         },
         {
           "id": "ryusen",
@@ -2982,7 +3003,7 @@
           "id": "tojiro",
           "name": "Tojiro",
           "role": "Brand",
-          "specialty": "Tsubame/Niigata production knives and the common entry point for Japanese gyuto ownership.",
+          "specialty": "Knife manufacturer in Tsubame, Niigata. Its range includes the Classic / DP line and several distinct Japanese- and Western-handle series.",
           "famousLines": [
             "DP",
             "Basic",
@@ -2990,7 +3011,11 @@
             "Oboro"
           ],
           "sourceIds": [
-            "tojiro-official"
+            "tojiro-history",
+            "tojiro-classic-f808"
+          ],
+          "aliases": [
+            "藤次郎"
           ]
         },
         {
@@ -3013,12 +3038,12 @@
           "from": "tojiro",
           "to": "fujitora",
           "kind": "line-collaboration",
-          "label": "brand family",
-          "detail": "Fujitora is shown as Tojiro-linked brand context for domestic/export naming.",
-          "sourceType": "retailer",
-          "confidence": "medium",
+          "label": "Company history: Fujitora → Tojiro",
+          "detail": "Tojiro’s own history records Fujitora Farm Equipment in 1953 and Fujitora Industry in 1964. This corporate history does not establish that every differently branded knife has identical specifications.",
+          "sourceType": "Manufacturer history",
+          "confidence": "high",
           "sourceIds": [
-            "tojiro-official"
+            "tojiro-history"
           ]
         }
       ]
@@ -3770,7 +3795,11 @@
         {
           "id": "yasuaki-taira",
           "name": "Yasuaki Taira",
-          "aliases": ["Taira Yasuaki", "平 泰明", "平泰明"],
+          "aliases": [
+            "Taira Yasuaki",
+            "平 泰明",
+            "平泰明"
+          ],
           "role": "Blacksmith / Sharpener",
           "location": "Yame, Fukuoka",
           "specialty": "Second-generation head of Morihiro Kaji Kojo, handling forging through sharpening and finishing. Trained in Sakai before learning forging from his father.",
@@ -3780,18 +3809,30 @@
             "Mt Fuji and moon mirror-finished honyaki",
             "Tamahagane honyaki sakimaru yanagiba"
           ],
-          "sourceIds": ["morihiro-yame-official", "kabuki-yasuaki-taira"],
+          "sourceIds": [
+            "morihiro-yame-official",
+            "kabuki-yasuaki-taira"
+          ],
           "caveat": "Kabuki's named examples establish these honyaki offerings, not the construction of every Taira knife. His father's Morihiro identity belongs to the Yame family forge, not the separate Sakai sharpener node."
         },
         {
           "id": "morihiro-kaji-kojo-yame",
           "name": "Morihiro Kaji Kojo (Yame)",
-          "aliases": ["Morihiro Blacksmith Factory", "盛弘鍛治工場", "盛弘鍛冶工場", "盛弘の包丁"],
+          "aliases": [
+            "Morihiro Blacksmith Factory",
+            "盛弘鍛治工場",
+            "盛弘鍛冶工場",
+            "盛弘の包丁"
+          ],
           "role": "Workshop",
           "location": "Yame, Fukuoka",
           "specialty": "Family forge founded in 1961, now led by Yasuaki Taira. Produces knives through an integrated manufacturing process.",
-          "famousLines": ["Morihiro kitchen knives"],
-          "sourceIds": ["morihiro-yame-official"],
+          "famousLines": [
+            "Morihiro kitchen knives"
+          ],
+          "sourceIds": [
+            "morihiro-yame-official"
+          ],
           "caveat": "Separate from the Morihiro sharpening identity in Sakai."
         },
         {
@@ -3801,7 +3842,10 @@
           "location": "Yame, Fukuoka (historical)",
           "specialty": "Founder of the family forge and Yasuaki Taira's father and forging teacher.",
           "famousLines": [],
-          "sourceIds": ["morihiro-yame-official", "kabuki-yasuaki-taira"],
+          "sourceIds": [
+            "morihiro-yame-official",
+            "kabuki-yasuaki-taira"
+          ],
           "caveat": "Personal name not established by these sources; kept separate from Sakai's Morihiro."
         },
         {
@@ -3824,7 +3868,10 @@
           "kind": "apprenticeship",
           "label": "Sharpening training in Sakai",
           "detail": "Taira began sharpening training at Ajioka in 1983.",
-          "sourceIds": ["morihiro-yame-official", "kabuki-yasuaki-taira"]
+          "sourceIds": [
+            "morihiro-yame-official",
+            "kabuki-yasuaki-taira"
+          ]
         },
         {
           "from": "morihiro-yame-founder",
@@ -3832,7 +3879,10 @@
           "kind": "family",
           "label": "Father and forging teacher",
           "detail": "After Sakai, Taira learned traditional forging from his father.",
-          "sourceIds": ["morihiro-yame-official", "kabuki-yasuaki-taira"]
+          "sourceIds": [
+            "morihiro-yame-official",
+            "kabuki-yasuaki-taira"
+          ]
         },
         {
           "from": "yasuaki-taira",
@@ -3840,7 +3890,9 @@
           "kind": "works-at",
           "label": "Second-generation workshop head",
           "detail": "Taira leads the Yame forge as its second generation.",
-          "sourceIds": ["morihiro-yame-official"]
+          "sourceIds": [
+            "morihiro-yame-official"
+          ]
         },
         {
           "from": "morihiro-yame-founder",
@@ -3848,7 +3900,9 @@
           "kind": "workshop-background",
           "label": "Founded workshop in 1961",
           "detail": "The first generation established the family forge in Yame.",
-          "sourceIds": ["morihiro-yame-official"]
+          "sourceIds": [
+            "morihiro-yame-official"
+          ]
         }
       ]
     },
@@ -4606,6 +4660,26 @@
       "label": "Kabuki Knives: Yasuaki Taira biography and attributed knives",
       "url": "https://www.kabukiknives.com/the-choice-of-us/craftsmen/yasuaki-taira/",
       "accessed": "2026-09-11"
+    },
+    {
+      "id": "cleancut-takamura-guide",
+      "label": "Cleancut · Takamura workshop and lines",
+      "url": "https://cleancut.eu/pages/takamura-guide"
+    },
+    {
+      "id": "tojiro-history",
+      "label": "Tojiro · official company history (Japanese)",
+      "url": "https://tojiro.net/history/"
+    },
+    {
+      "id": "tojiro-classic-f808",
+      "label": "Tojiro.de · Classic / DP F-808",
+      "url": "https://www.tojiro.de/dp-3-lagen-hq/tojiro-dp-3-lagen-hq-kochmesser-210mm"
+    },
+    {
+      "id": "mtc-takada-blue1",
+      "label": "MTC Kitchen · Takada Suiboku Blue #1 nakiri",
+      "url": "https://mtckitchen.com/collections/takada-no-hamono/products/takada-blue-steel-1-suiboku-nakiri-180mm-7-1-with-rosewood-handle"
     }
   ],
   "pendingSourceIds": [

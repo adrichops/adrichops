@@ -1,0 +1,23 @@
+"""Check editorial evidence, exact variant references and generated profile coverage."""
+import json,re
+from pathlib import Path
+from urllib.parse import urlsplit
+root=Path(__file__).resolve().parents[1]
+g=json.loads((root/'data/maker-graph.json').read_text()); sources={s['id'] for s in g['sources']}
+nodes={n['id'] for r in g['regions'] for n in r['nodes']}
+profiles=json.loads((root/'data/maker-profiles.json').read_text())
+catalogue=json.loads((root/'data/knife-catalogue.json').read_text())['entries']
+assert len({k['id'] for k in catalogue})==len(catalogue)
+for k in catalogue:
+ assert re.fullmatch('[a-z0-9-]+',k['id']) and k['maker_id'] in nodes
+ assert 1<=k['nominal_length']<=1000
+ assert k['source']['checked'] and urlsplit(k['source']['url']).scheme=='https'
+ assert not any(key in k for key in ['year','length','height','taper_heel','taper_mid','taper_tip']), 'Owner measurements must not be catalogue defaults'
+ assert k['id'] in (root/'makers'/k['maker_id']/'index.html').read_text()
+for id,p in profiles.items():
+ assert id in nodes and p['gaps'] and p['checked']
+ for item in [p,*p['timeline'],*p['notes']]:assert item['sourceIds'] and set(item['sourceIds'])<=sources
+for id in nodes:
+ assert (root/'makers'/id/'index.html').exists()
+ assert f'/makers/{id}/' in (root/'sitemap.xml').read_text()
+print(f'PASS: {len(catalogue)} unique sourced variants, {len(profiles)} researched profiles, {len(nodes)} linked maker entries, owner measurements separated.')

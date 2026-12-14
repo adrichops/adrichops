@@ -1,3 +1,5 @@
+import catalogue from '../../data/knife-catalogue.json';
+const catalogueIds=new Set(catalogue.entries.map(entry=>entry.id));
 import { Buffer } from 'node:buffer';
 import { scrypt, randomBytes, timingSafeEqual } from 'node:crypto';
 // The Pages database binding can provision this feature without database-admin credentials.
@@ -52,6 +54,8 @@ function emailChoice(body) {
 }
 export function validateKnife(input) {
  const out={};
+ out.catalogue_id=input.catalogue_id??'';
+ if(typeof out.catalogue_id!=='string'||(out.catalogue_id&&!catalogueIds.has(out.catalogue_id))) fail('Choose a listed catalogue entry or enter the knife manually.');
  out.status=input.status??'owned';if(!['owned','wishlist'].includes(out.status)) fail('Choose collection or wishlist.');
  out.product_url=(input.product_url??'');if(typeof out.product_url!=='string'||out.product_url.length>2000) fail('Use a link under 2,000 characters.');
  out.product_url=out.product_url.trim();
