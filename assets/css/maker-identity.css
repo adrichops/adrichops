@@ -1,18 +1,18 @@
-/* Original artwork only. Japanese names are text, not logo substitutes. */
-.maker-entry-identity,.maker-panel-identity,.maker-directory-identity{display:flex;align-items:center;gap:clamp(13px,2.5vw,26px);min-width:0}
-.maker-entry-identity,.maker-panel-identity{align-items:flex-start}
-.maker-entry-identity>div,.maker-panel-identity>div{min-width:0}
-.maker-identity-figure{flex:none;margin:0;width:var(--mark-width,128px)}
-.maker-identity-badge,.directory-row .maker-identity-badge{box-sizing:border-box;display:grid;place-items:center;flex:none;inline-size:var(--mark-width,128px);block-size:var(--mark-height,104px);padding:var(--mark-padding,10px);background:#fff9ed;border:1px solid var(--line-strong);border-radius:10px}
-.maker-identity-badge img{display:block;width:100%;height:100%;min-height:0;min-width:0;object-fit:contain}
-.maker-identity-badge img[src$="mitsuaki-takada.jpg"]{border-radius:50%;width:min(100%,var(--mark-height,104px));aspect-ratio:1;height:auto;max-height:100%}
-.maker-japanese,.maker-entry p.maker-japanese{margin:0 0 8px;font:650 .96rem/1.35 system-ui,sans-serif;color:var(--muted)}
-.maker-japanese a{color:inherit!important;text-decoration:underline;text-underline-offset:3px}
-.maker-identity-figure figcaption{margin-top:5px;color:var(--muted);font:.70rem/1.35 system-ui,sans-serif;overflow-wrap:anywhere}
-.maker-identity-figure a{text-decoration:underline;text-underline-offset:2px}
-.maker-panel-identity{--mark-width:92px;--mark-height:70px;--mark-padding:7px;gap:12px;margin-top:15px}
-.maker-panel-identity h2{margin:.35rem 0}
-.maker-panel-identity .profile-role{margin:0}
-.maker-directory-identity{--mark-width:68px;--mark-height:44px;--mark-padding:4px;gap:10px}
-.maker-directory-identity strong{line-height:1.2;overflow-wrap:anywhere}
-@media(max-width:760px){.maker-directory-identity{grid-column:1/-1}.maker-entry-identity{--mark-width:90px;--mark-height:80px;--mark-padding:8px}.maker-entry-identity h1{font-size:clamp(1.85rem,7.8vw,3rem)}}
+/* A quiet maker's mark next to the headline, not a card or gallery. */
+.maker-entry .maker-entry-identity{display:flex;align-items:center;justify-content:space-between;gap:clamp(11px,4vw,46px);min-width:0}
+.maker-entry-identity-copy{flex:1;min-width:0}
+.maker-identity-figure{flex:none;inline-size:clamp(74px,15vw,132px);min-width:0;margin:0;text-align:center}
+.maker-identity-badge{box-sizing:border-box;display:grid;place-items:center;inline-size:100%;block-size:clamp(63px,12vw,102px);padding:clamp(6px,1.4vw,14px);border:1px solid var(--line-strong);border-radius:5px;background:#e9dfd0}
+.maker-identity-badge img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}
+.maker-identity-figure[data-artwork-tone=emblem] .maker-identity-badge{background:var(--paper);border-color:var(--line-strong)}
+.maker-identity-figure[data-artwork-tone=emblem] img{width:auto;height:100%;max-width:100%;aspect-ratio:1;clip-path:circle(49%)}
+.maker-identity-figure[data-artwork-tone=seal] .maker-identity-badge{background:#e2d4be}
+.maker-identity-figure figcaption{margin-top:6px;font:.64rem/1.3 var(--eva-mono);letter-spacing:.025em}
+.maker-entry .maker-identity-figure figcaption a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.maker-entry p.maker-japanese{margin:0 0 8px;font:650 .97rem/1.35 system-ui,sans-serif;color:var(--muted)}
+.maker-entry .maker-japanese a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:550px){
+  .maker-entry .maker-entry-identity{align-items:flex-start}
+  .maker-entry-identity-copy h1{font-size:clamp(1.85rem,7.8vw,3rem)}
+  .maker-entry .maker-identity-figure{margin-top:7px}
+}

@@ -12,11 +12,11 @@ def maker_identity(node):
     mark=MARKS.get(node['id'])
     if not mark:
         return ''
-    title=MARK_LABELS[mark['kind']]+(' · '+mark['scope'] if mark.get('scope') else '')
     artwork=mark.get('artwork')
     if not artwork:
         return ''
-    return f'<figure class="maker-identity-figure"><div class="maker-identity-badge" data-mark-kind="artwork"><img src="/assets/img/maker-marks/{e(artwork["file"])}" alt="{e(artwork["alt"])}"></div><figcaption><a href="{e(artwork["source"])}" target="_blank" rel="noopener">{e(artwork["credit"])} ↗</a></figcaption></figure>'
+    tone='emblem' if node['id']=='mitsuaki-takada' else 'seal' if node['id']=='sakai-kikumori' else 'wordmark'
+    return f'<figure class="maker-identity-figure" data-artwork-tone="{tone}"><div class="maker-identity-badge" data-mark-kind="artwork"><img src="/assets/img/maker-marks/{e(artwork["file"])}" alt="{e(artwork["alt"])}" decoding="async"></div><figcaption><a href="{e(artwork["source"])}" target="_blank" rel="noopener" aria-label="{e(artwork["credit"])}" title="{e(artwork["credit"])}">Mark source <span aria-hidden="true">↗</span></a></figcaption></figure>'
 
 def maker_japanese(node):
     mark=MARKS.get(node['id'])
@@ -59,7 +59,7 @@ def build(b,graph):
         intro=p['intro'] if p else n.get('specialty','')
         role=n.get('role','Maker').lower()
         variant='mint' if 'polish' in role else 'blue' if 'sharpen' in role else 'amber' if 'smith' in role else 'monolith' if 'handle' in role else 'emergency'
-        body=f'''<main id="main-content" class="page maker-entry"><nav class="maker-breadcrumb" aria-label="Breadcrumb"><a href="/maker-map/">Maker map</a><span aria-hidden="true"> / </span>{e(n['name'])}</nav><header class="maker-entry-head"><div class="maker-entry-identity">{maker_identity(n)}<div><p class="catalogue-label">{e(r['name'])} · {e(n.get('location',r.get('location','')))}</p><h1>{e(n['name'])}</h1>{maker_japanese(n)}<div class="maker-entry-meta"><span class="eu-badge" data-variant="{variant}">{e(n.get('role','Maker'))}</span><span class="catalogue-label">{'Sources checked '+e(p['checked']) if p else 'Maker profile'}</span></div></div></div>{f'<p class="maker-lead">{e(intro)}</p>' if p and p.get('relevance') else ''}<a class="eu-btn button" href="/maker-map/?maker={id}">Find on the map ↗</a></header>'''
+        body=f'''<main id="main-content" class="page maker-entry"><nav class="maker-breadcrumb" aria-label="Breadcrumb"><a href="/maker-map/">Maker map</a><span aria-hidden="true"> / </span>{e(n['name'])}</nav><header class="maker-entry-head"><div class="maker-entry-identity"><div class="maker-entry-identity-copy"><p class="catalogue-label">{e(r['name'])} · {e(n.get('location',r.get('location','')))}</p><h1>{e(n['name'])}</h1>{maker_japanese(n)}<div class="maker-entry-meta"><span class="eu-badge" data-variant="{variant}">{e(n.get('role','Maker'))}</span><span class="catalogue-label">{'Sources checked '+e(p['checked']) if p else 'Maker profile'}</span></div></div>{maker_identity(n)}</div>{f'<p class="maker-lead">{e(intro)}</p>' if p and p.get('relevance') else ''}<a class="eu-btn button" href="/maker-map/?maker={id}">Find on the map ↗</a></header>'''
         relevance=(p.get('relevance') if p else None) or intro or 'This entry is documented in the maker directory. Its specific contribution is still being researched.'
         body += f'<section class="maker-relevance" aria-labelledby="maker-why"><h2 id="maker-why">Why they matter</h2><p>{e(relevance)}</p>{refs(p["sourceIds"] if p else n.get("sourceIds",[]))}</section>'
         body += line_guide(p, n)

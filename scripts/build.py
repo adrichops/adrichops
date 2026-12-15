@@ -66,7 +66,7 @@ def head(title, desc, route='/', image='/assets/img/hero-gyuto.svg', schema=None
 <link rel="stylesheet" href="{asset_url('assets/css/site.css')}">
 <link rel="stylesheet" href="{refinement}">
 {viewer_css}
-{anatomy_css}{('<link rel="stylesheet" href="'+asset_url('assets/css/maker-identity.css')+'">') if route in ('/', '/maker-map/') or route.startswith('/makers/') else ''}
+{anatomy_css}{('<link rel="stylesheet" href="'+asset_url('assets/css/maker-identity.css')+'">') if route.startswith('/makers/') else ''}
 <link rel="preload" href="/assets/fonts/barlow-condensed-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{asset_url('assets/css/evangelion.css')}">
 <link rel="stylesheet" href="{asset_url('assets/css/reference.css')}">

@@ -45,3 +45,8 @@ for id in nodes:
  assert f'/makers/{id}/' in (root/'sitemap.xml').read_text()
 print(f'PASS: {len(catalogue)} unique sourced variants, {len(profiles)} researched profiles, {len(nodes)} linked maker entries, owner measurements separated.')
 print(f'PASS: {len(marks)} source-linked Japanese spellings; {sum(bool(x.get("artwork")) for x in marks.values())} genuine marks; no simulated logos; shared profile sections on all {len(nodes)} pages.')
+
+for path in ('index.html','maker-map/index.html','assets/js/maker-graph.js'):
+ page=(root/path).read_text()
+ assert '/assets/img/maker-marks/' not in page and 'data-mark-kind="artwork"' not in page and 'maker-identity.css' not in page,path
+print('PASS: original maker artwork appears on standalone profile pages only.')
