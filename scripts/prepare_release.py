@@ -10,7 +10,7 @@ if not (japan/'index.html').exists():raise SystemExit('The existing Japan planne
 out.mkdir(parents=True)
 for directory in ['makers','collection','terms','about','privacy','maker-map','knife-anatomy','knife-shapes','assets/css','assets/js','assets/fonts','assets/vendor','assets/img/shapes','functions']:
  shutil.copytree(ROOT/directory,out/directory)
-files=['index.html','404.html','retired.html','about.html','privacy.html','makers.html','knife-photos.html','sitemap.xml','robots.txt','_headers','_redirects','wrangler.toml','data/maker-graph.json','data/knife-catalogue.json','data/japan-boundary.json','data/knife-shapes.json','data/search.json','assets/brand/mark.svg','assets/brand/wordmark-dark.svg','assets/brand/wordmark-light.svg','assets/img/hero-gyuto.svg']
+files=['index.html','404.html','retired.html','about.html','privacy.html','makers.html','knife-photos.html','sitemap.xml','robots.txt','_headers','_redirects','wrangler.toml','data/maker-graph.json','data/maker-marks.json','data/knife-catalogue.json','data/japan-boundary.json','data/knife-shapes.json','data/search.json','assets/brand/mark.svg','assets/brand/wordmark-dark.svg','assets/brand/wordmark-light.svg','assets/img/hero-gyuto.svg']
 for file in files:
  dest=out/file;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/file,dest)
 shutil.copytree(japan,out/'japan-2027')

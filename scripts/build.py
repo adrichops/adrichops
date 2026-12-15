@@ -66,7 +66,7 @@ def head(title, desc, route='/', image='/assets/img/hero-gyuto.svg', schema=None
 <link rel="stylesheet" href="{asset_url('assets/css/site.css')}">
 <link rel="stylesheet" href="{refinement}">
 {viewer_css}
-{anatomy_css}
+{anatomy_css}{('<link rel="stylesheet" href="'+asset_url('assets/css/maker-identity.css')+'">') if route in ('/', '/maker-map/') or route.startswith('/makers/') else ''}
 <link rel="preload" href="/assets/fonts/barlow-condensed-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{asset_url('assets/css/evangelion.css')}">
 <link rel="stylesheet" href="{asset_url('assets/css/reference.css')}">
@@ -255,7 +255,7 @@ def main():
         for n in region['nodes']:
             if n['id'] in seen: continue
             seen.add(n['id'])
-            search.append({'title':n['name'],'summary':n.get('specialty',''),'type':n.get('role','Maker'),'route':'/makers/'+n['id']+'/','keywords':' '.join([region['name'],n.get('role',''),' '.join(n.get('aliases',[])),' '.join(n.get('famousLines',[]))])})
+            search.append({'title':n['name'],'summary':n.get('specialty',''),'type':n.get('role','Maker'),'route':'/makers/'+n['id']+'/','keywords':' '.join([region['name'],n.get('role',''),' '.join(n.get('aliases',[])),' '.join(n.get('famousLines',[])), maker_profiles.MARKS.get(n['id'],{}).get('text','')])})
     (ROOT/'data/search.json').write_text(json.dumps({'entries':search},ensure_ascii=False,indent=2)+'\n')
     urls=['/','/maker-map/','/knife-shapes/','/knife-anatomy/','/collection/','/about/','/privacy/','/terms/']+['/knife-shapes/'+k['id']+'/' for k in shape_library.SHAPES]
     urls+=['/makers/'+id+'/' for id in profile_ids]

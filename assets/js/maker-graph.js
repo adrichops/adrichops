@@ -15,6 +15,21 @@
     el('map-status').innerHTML = 'The maker directory could not load. <button type="button" onclick="location.reload()">Try again</button>';
     return;
   }
+  // Optional and separately sourced: a failed badge feed must not break the map.
+  const marks = await fetch('/data/maker-marks.json', {cache:'no-cache'})
+    .then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  const markLabels = {name:'Published Japanese name',brand:'Published Japanese brand name',inscription:'Documented blade inscription'};
+  const initials = name => name.trim().split(/\s+/).slice(0,2).map(w=>Array.from(w)[0]).join('').toUpperCase();
+  const getMark = node => {
+    const m = Object.hasOwn(marks,node.id) ? marks[node.id] : null;
+    return m && Object.hasOwn(markLabels,m.kind) && typeof m.text === 'string' && /^https:\/\//.test(m.source) ? m : null;
+  };
+  function makerIdentity(node, compact=false) {
+    const m=getMark(node);
+    const title=m ? markLabels[m.kind]+(m.scope?' · '+m.scope:'') : '';
+    const badge='<span class="maker-identity-badge" data-mark-kind="'+(m?m.kind:'initials')+'" data-mark-size="'+(m&&Array.from(m.text).length>6?'long':'short')+'"'+(m?' lang="ja"':' aria-hidden="true"')+'>'+esc(m?m.text:initials(node.name))+'</span>';
+    return compact || !m ? badge : '<figure class="maker-identity-figure">'+badge+'<figcaption><a href="'+esc(m.source)+'" target="_blank" rel="noopener">'+esc(title)+' ↗</a></figcaption></figure>';
+  }
   const regions = new Map(graph.regions.map(r => [r.id,r]));
   const nodes = new Map(graph.regions.flatMap(r => r.nodes.map(n => [n.id,{...n,regionId:r.id,regionName:r.name,location:n.location || r.location}])));
   const sources = new Map(graph.sources.map(s => [s.id,s]));
@@ -69,7 +84,7 @@
   const community = e => e.confidence === 'low' || /community|forum|reddit/i.test(e.sourceType || '') || !(e.sourceIds || []).length;
   function matches(n) {
     return (!state.region || n.regionId===state.region) && (!state.role || n.role.toLowerCase().replaceAll('-',' ').includes(state.role)) &&
-      (!state.query || [n.name,...(n.aliases || []),n.regionName,n.role,...(n.famousLines || [])].join(' ').toLowerCase().includes(state.query));
+      (!state.query || [n.name,getMark(n)?.text,...(n.aliases || []),n.regionName,n.role,...(n.famousLines || [])].join(' ').toLowerCase().includes(state.query));
   }
   const filtered = () => [...nodes.values()].filter(matches).sort((a,b) => a.name.localeCompare(b.name));
   function sourceLinks(ids) {
@@ -85,7 +100,7 @@
       el('maker-profile').innerHTML='<button class="eu-btn button small" data-profile-back type="button">Back to maker</button><div class="eva-panel-title">RELATIONSHIP <span lang="ja">// 関係</span></div><h2>'+esc(e.label || e.kind)+'</h2><p class="relationship-direction">'+esc(nodes.get(e.from).name)+' → '+esc(nodes.get(e.to).name)+'</p><p>'+esc(e.detail)+'</p><p class="evidence-note">'+(community(e)?'Community report or missing direct source. Treat this relationship as provisional.':'Read the linked source for the scope of this relationship.')+'</p><div class="profile-sources">'+sourceLinks(e.sourceIds)+'</div><div class="profile-actions">'+[e.from,e.to].map(id=>'<button class="eu-btn button" type="button" data-person="'+esc(id)+'">'+esc(nodes.get(id).name)+'</button>').join('')+'</div>';
     } else if (n) {
       const rels=adjacent(n.id);
-      el('maker-profile').innerHTML='<div class="eva-panel-title">MAKER PROFILE <span lang="ja">// 職人紹介</span></div><span class="kicker">'+esc(n.regionName)+' · '+esc(n.location)+'</span><h2>'+esc(n.name)+'</h2><p class="profile-role eu-badge" style="--role-color:'+roleColor(n.role)+'">'+roleSymbol(n.role)+esc(n.role)+'</p>'+(n.aliases?.length?'<p class="profile-alias">Also known as '+esc(n.aliases.join(', '))+'</p>':'')+'<p>'+esc(n.specialty)+'</p>'+(n.famousLines?.length?'<h3 class="eva-panel-title">KNOWN FOR <span lang="ja">// 代表作</span></h3><ul>'+n.famousLines.map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul>':'')+'<p><a class="eu-btn button" href="/makers/'+encodeURIComponent(n.id)+'/">Full maker profile ↗</a></p>'+'<h3 class="eva-panel-title">RELATIONSHIPS <span lang="ja">// 関係</span> <span>'+rels.length+'</span></h3><div class="profile-relations">'+(rels.map(relationshipRow).join('') || '<p>No documented connections yet.</p>')+'</div>'+(n.caveat?'<p class="evidence-note">'+esc(n.caveat)+'</p>':'')+'<details class="profile-sources"><summary>SOURCES <span lang="ja">// 出典</span></summary>'+(sourceLinks(n.sourceIds) || '<p>No direct source attached yet.</p>')+'</details><button class="eu-btn button" type="button" data-maker-suggestion-open>Suggest changes</button>';
+      el('maker-profile').innerHTML='<div class="eva-panel-title">MAKER PROFILE <span lang="ja">// 職人紹介</span></div><div class="maker-panel-identity">'+makerIdentity(n)+'<div><span class="kicker">'+esc(n.regionName)+' · '+esc(n.location)+'</span><h2>'+esc(n.name)+'</h2><p class="profile-role eu-badge" style="--role-color:'+roleColor(n.role)+'">'+roleSymbol(n.role)+esc(n.role)+'</p></div></div>'+(n.aliases?.length?'<p class="profile-alias">Also known as '+esc(n.aliases.join(', '))+'</p>':'')+'<p>'+esc(n.specialty)+'</p>'+(n.famousLines?.length?'<h3 class="eva-panel-title">KNOWN FOR <span lang="ja">// 代表作</span></h3><ul>'+n.famousLines.map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul>':'')+'<p><a class="eu-btn button" href="/makers/'+encodeURIComponent(n.id)+'/">Full maker profile ↗</a></p>'+'<h3 class="eva-panel-title">RELATIONSHIPS <span lang="ja">// 関係</span> <span>'+rels.length+'</span></h3><div class="profile-relations">'+(rels.map(relationshipRow).join('') || '<p>No documented connections yet.</p>')+'</div>'+(n.caveat?'<p class="evidence-note">'+esc(n.caveat)+'</p>':'')+'<details class="profile-sources"><summary>SOURCES <span lang="ja">// 出典</span></summary>'+(sourceLinks(n.sourceIds) || '<p>No direct source attached yet.</p>')+'</details><button class="eu-btn button" type="button" data-maker-suggestion-open>Suggest changes</button>';
     } else {
       const r=regions.get(state.region);
       el('maker-profile').innerHTML='<div class="eva-panel-title">MAKER PROFILE <span lang="ja">// 職人紹介</span></div><span class="kicker">'+(r?esc(r.location):'A shared craft')+'</span><h2>'+(r?esc(r.name):'Meet the makers')+'</h2><p>'+(r?esc(r.summary):'A knife may pass through several workshops before it reaches your kitchen. Explore the people, their roles and their connections.')+'</p><h3 class="eva-panel-title">THE CRAFT <span lang="ja">// 職人の仕事</span></h3><dl class="role-glossary"><dt>Blacksmith</dt><dd>Forges and heat-treats the blade.</dd><dt>Sharpener</dt><dd>Grinds the blade geometry and prepares the edge.</dd><dt>Polisher</dt><dd>Refines the surface and finish.</dd><dt>Handle maker</dt><dd>Makes and fits the grip.</dd></dl><a class="text-link" href="/knife-anatomy/">Explore the parts of a knife →</a>';
@@ -98,7 +113,7 @@
   }
   function showDirectory() {
     const list=filtered();
-    el('maker-directory').innerHTML=list.map(n=>'<button type="button" class="directory-row eu-episode-card'+(state.node===n.id?' selected':'')+'" data-person="'+esc(n.id)+'" style="--role-color:'+roleColor(n.role)+'"><strong>'+esc(n.name)+'</strong><span class="directory-role">'+roleSymbol(n.role)+esc(n.role)+'</span><small>'+esc(n.regionName)+'</small></button>').join('') || '<div class="map-empty"><h2>No makers found</h2><p>Try another name or clear the filters.</p><button type="button" class="eu-btn button" data-clear-filters>Clear filters</button></div>';
+    el('maker-directory').innerHTML=list.map(n=>'<button type="button" class="directory-row eu-episode-card'+(state.node===n.id?' selected':'')+'" data-person="'+esc(n.id)+'" style="--role-color:'+roleColor(n.role)+'"><span class="maker-directory-identity">'+makerIdentity(n,true)+'<strong>'+esc(n.name)+'</strong></span><span class="directory-role">'+roleSymbol(n.role)+esc(n.role)+'</span><small>'+esc(n.regionName)+'</small></button>').join('') || '<div class="map-empty"><h2>No makers found</h2><p>Try another name or clear the filters.</p><button type="button" class="eu-btn button" data-clear-filters>Clear filters</button></div>';
     el('maker-directory').querySelectorAll('[data-person]').forEach(b=>b.onclick=()=>selectNode(b.dataset.person));
     el('maker-directory').querySelector('[data-clear-filters]')?.addEventListener('click',reset);
     if(state.view==='directory')el('map-caption').textContent=list.length+' makers and workshops'+(state.region?' · '+regions.get(state.region).name:'');
@@ -138,7 +153,7 @@
       const local=new Set(filtered().map(n=>n.id));
       const connected=edges.filter(e=>local.has(e.from)||local.has(e.to));
       const ids=new Set([...local,...connected.flatMap(e=>[e.from,e.to])]);
-      [...ids].forEach((id,i)=>{const n=nodes.get(id),angle=i*2*Math.PI/ids.size;elements.push({data:{id,label:n.name,role:n.role,shape:roleShape(n.role),color:roleColor(n.role)},classes:local.has(id)?'maker':'maker external',position:{x:Math.cos(angle)*600,y:Math.sin(angle)*600}});});
+      [...ids].forEach((id,i)=>{const n=nodes.get(id),angle=i*2*Math.PI/ids.size;elements.push({data:{id,label:n.name+(getMark(n)&&Array.from(getMark(n).text).length<=7?'\n'+getMark(n).text:''),role:n.role,shape:roleShape(n.role),color:roleColor(n.role)},classes:local.has(id)?'maker':'maker external',position:{x:Math.cos(angle)*600,y:Math.sin(angle)*600}});});
       local.forEach(id=>elements.push({data:{id:'member:'+id,source:hub,target:id,color:'#a1968c',label:'Regional association'},classes:'membership'}));
       connected.forEach(e=>elements.push({data:{id:e.id,source:e.from,target:e.to,label:edgeLabel(e),color:edgeColor(e)},classes:community(e)?'provisional':''}));
       el('map-caption').textContent=region.name+' · '+local.size+(local.size===1?' maker':' makers')+' · '+connected.length+(connected.length===1?' relationship':' relationships');

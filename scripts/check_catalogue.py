@@ -18,7 +18,19 @@ for id,p in profiles.items():
  assert id in nodes and p['gaps'] and p['checked']
  for item in [p,*p['timeline'],*p['notes'],*p.get('lines',[])]:assert item['sourceIds'] and set(item['sourceIds'])<=sources
  for line in p.get('lines',[]):assert all(line.get(k) for k in ['name','summary','lookFor'])
+marks=json.loads((root/'data/maker-marks.json').read_text())
+assert marks and set(marks)<=nodes
+for id,m in marks.items():
+ assert m['kind'] in {'name','brand','inscription'}
+ assert re.fullmatch(r'[ぁ-ゖァ-ヺー一-龯々﨑・ ]{1,20}',m['text']),id
+ assert urlsplit(m['source']).scheme=='https' and urlsplit(m['source']).hostname,id
+ assert m['kind']!='inscription' or m.get('scope'),id
 for id in nodes:
+ page=(root/'makers'/id/'index.html').read_text()
+ for fragment in ['maker-entry-identity','maker-identity-badge','Why they matter','Lines to explore']: assert fragment in page,(id,fragment)
+ assert ('data-mark-kind="initials"' in page)==(id not in marks),id
+ if id in marks: assert marks[id]['text'] in page and marks[id]['source'] in page,id
  assert (root/'makers'/id/'index.html').exists()
  assert f'/makers/{id}/' in (root/'sitemap.xml').read_text()
 print(f'PASS: {len(catalogue)} unique sourced variants, {len(profiles)} researched profiles, {len(nodes)} linked maker entries, owner measurements separated.')
+print(f'PASS: {len(marks)} sourced maker identities; {len(nodes)-len(marks)} neutral initials; shared profile sections on all {len(nodes)} pages.')

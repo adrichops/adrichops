@@ -5,6 +5,19 @@ from html import escape as e
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
+MARKS=json.loads((ROOT/'data/maker-marks.json').read_text())
+MARK_LABELS={'name':'Published Japanese name','brand':'Published Japanese brand name','inscription':'Documented blade inscription'}
+
+def maker_identity(node):
+    mark=MARKS.get(node['id'])
+    if not mark:
+        initials=''.join(part[0].upper() for part in node['name'].split()[:2])
+        return f'<div class="maker-identity-badge" data-mark-kind="initials" aria-hidden="true">{e(initials)}</div>'
+    scope=mark.get('scope')
+    note=MARK_LABELS[mark['kind']]+(' · '+scope if scope else '')
+    size='long' if len(mark['text'])>6 else 'short'
+    return f'<figure class="maker-identity-figure"><div class="maker-identity-badge" data-mark-kind="{e(mark["kind"])}" data-mark-size="{size}" lang="ja">{e(mark["text"])}</div><figcaption><a href="{e(mark["source"])}" target="_blank" rel="noopener">{e(note)} ↗</a></figcaption></figure>'
+
 def build(b,graph):
     editorial=json.loads((ROOT/'data/maker-profiles.json').read_text())
     catalogue=json.loads((ROOT/'data/knife-catalogue.json').read_text())['entries']
@@ -33,15 +46,15 @@ def build(b,graph):
         if node.get('famousLines'):
             labels = ''.join(f'<li>{e(line)}</li>' for line in node['famousLines'])
             return f'<section id="lines" aria-labelledby="maker-line-title"><h2 id="maker-line-title">Lines to explore</h2><ul class="maker-line-index">{labels}</ul><p>Start with these names when comparing listings. Model-level notes are still being researched.</p>{refs(node.get("sourceIds", []))}</section>'
-        return ''
+        return '<section id="lines" aria-labelledby="maker-line-title"><h2 id="maker-line-title">Lines to explore</h2><p>No named knife lines are documented for this entry yet.</p></section>'
     for id,n in nodes.items():
         p=editorial.get(id); r=regions[id]
         intro=p['intro'] if p else n.get('specialty','')
         role=n.get('role','Maker').lower()
         variant='mint' if 'polish' in role else 'blue' if 'sharpen' in role else 'amber' if 'smith' in role else 'monolith' if 'handle' in role else 'emergency'
-        body=f'''<main id="main-content" class="page maker-entry"><nav class="maker-breadcrumb" aria-label="Breadcrumb"><a href="/">Maker map</a><span aria-hidden="true"> / </span>{e(n['name'])}</nav><header class="maker-entry-head"><p class="catalogue-label">{e(r['name'])} · {e(n.get('location',r.get('location','')))}</p><h1>{e(n['name'])}</h1><div class="maker-entry-meta"><span class="eu-badge" data-variant="{variant}">{e(n.get('role','Maker'))}</span><span class="catalogue-label">{'Sources checked '+e(p['checked']) if p else 'Maker profile'}</span></div><p class="maker-lead">{e(intro)}</p>{refs(p['sourceIds']) if p else ''}<a class="eu-btn button" href="/maker-map/?maker={id}">Find on the map ↗</a></header>'''
-        if p and p.get('relevance'):
-            body += f'<section class="maker-relevance" aria-labelledby="maker-why"><h2 id="maker-why">Why they matter</h2><p>{e(p["relevance"])}</p></section>'
+        body=f'''<main id="main-content" class="page maker-entry"><nav class="maker-breadcrumb" aria-label="Breadcrumb"><a href="/maker-map/">Maker map</a><span aria-hidden="true"> / </span>{e(n['name'])}</nav><header class="maker-entry-head"><div class="maker-entry-identity">{maker_identity(n)}<div><p class="catalogue-label">{e(r['name'])} · {e(n.get('location',r.get('location','')))}</p><h1>{e(n['name'])}</h1><div class="maker-entry-meta"><span class="eu-badge" data-variant="{variant}">{e(n.get('role','Maker'))}</span><span class="catalogue-label">{'Sources checked '+e(p['checked']) if p else 'Maker profile'}</span></div></div></div>{f'<p class="maker-lead">{e(intro)}</p>' if p and p.get('relevance') else ''}<a class="eu-btn button" href="/maker-map/?maker={id}">Find on the map ↗</a></header>'''
+        relevance=(p.get('relevance') if p else None) or intro or 'This entry is documented in the maker directory. Its specific contribution is still being researched.'
+        body += f'<section class="maker-relevance" aria-labelledby="maker-why"><h2 id="maker-why">Why they matter</h2><p>{e(relevance)}</p>{refs(p["sourceIds"] if p else n.get("sourceIds",[]))}</section>'
         body += line_guide(p, n)
         if n.get('aliases'):
             body+=f'<section>{heading("NAMES","名称")}<p>{e(" · ".join(n["aliases"]))}</p>{refs(n.get("sourceIds",[]))}</section>'
