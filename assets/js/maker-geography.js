@@ -8,7 +8,7 @@
     saga:[130.30,33.25], hiroshima:[132.46,34.39], shimane:[132.76,35.47],
     miyazaki:[131.42,31.91], oita:[131.61,33.24], tokushima:[134.56,34.07],
     tottori:[134.24,35.50], fukuoka:[130.40,33.59], nagano:[138.18,36.65],
-    mie:[136.51,34.73], tokyo:[139.69,35.69]
+    mie:[136.51,34.73], tokyo:[139.69,35.69], 'sakuragawa-ibaraki':[140.09,36.33]
   };
   // Geographic coordinates are used only by the country overview.
   const project = ([lon, lat]) => ({x:(lon-137)*Math.cos(37*Math.PI/180)*200, y:(37-lat)*200});
@@ -87,14 +87,14 @@
         pinLayer.replaceChildren();
         groups.forEach(group => {
           const first = group.regions[0], button = document.createElement('button');
-          button.type = 'button'; button.className = 'map-region-pin';
+          button.type = 'button'; button.className = 'map-region-pin eu-btn';
           button.dataset.regions = group.regions.map(r=>r.id).join(',');
           button.style.setProperty('--pin-color',color(first.id));
           const name = document.createElement('strong'); name.textContent = first.name.split(' / ')[0];
           const detail = document.createElement('span');
           detail.textContent = group.regions.length>1
             ? '+'+(group.regions.length-1)+(group.regions.length===2?' region':' regions')
-            : first.location===name.textContent ? first.nodes.length+' makers' : first.location;
+            : first.location===name.textContent ? first.nodes.length+(first.nodes.length===1?' maker':' makers') : first.location;
           button.append(name,detail);
           button.title = group.regions.map(r=>r.name).join(', ');
           button.setAttribute('aria-label', group.regions.length>1 ? 'Zoom to '+button.title : 'Explore '+first.name);
@@ -102,14 +102,14 @@
             if (group.regions.length === 1) selectRegion(first.id);
             else {
               picker.replaceChildren();picker.hidden=false;
-              const heading=document.createElement('strong');heading.textContent='Regions in this area';
+              const heading=document.createElement('strong');heading.className='eva-panel-title';heading.innerHTML='REGIONS <span lang="ja">// 産地</span>';
               const close=document.createElement('button');close.type='button';close.className='map-picker-close';
               close.innerHTML='&times;';close.setAttribute('aria-label','Close region list');close.title='Close region list';
               close.onclick=()=>{picker.hidden=true;canvas.focus({preventScroll:true});};
               picker.append(heading,close);
               const list=document.createElement('div');list.className='map-picker-list';
               group.regions.forEach(region=>{
-                const choice=document.createElement('button');choice.type='button';choice.dataset.chooseRegion=region.id;
+                const choice=document.createElement('button');choice.type='button';choice.className='eu-btn';choice.dataset.chooseRegion=region.id;
                 choice.textContent=region.name;choice.style.setProperty('--pin-color',color(region.id));
                 choice.onclick=()=>{picker.hidden=true;selectRegion(region.id);canvas.focus({preventScroll:true});};
                 list.append(choice);
@@ -142,6 +142,7 @@
     canvas.tabIndex=0;
     return {
       stage,
+      show(visible) {stage.hidden=!visible;},
       bind(instance, region) {
         cy=instance;active=region;signature='';picker.hidden=true;
         stage.dataset.view=region?'network':'geography';

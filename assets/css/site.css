@@ -1970,3 +1970,17 @@ p { margin: 0; }
 .roll-builder-panel { border: 1px solid var(--line); background: var(--paper); border-radius: var(--radius); padding: clamp(18px, 3vw, 28px); box-shadow: var(--soft-shadow); }
 .button.small { padding: 8px 11px; font-size: .74rem; box-shadow: none; }
 .button.ghost { color: var(--muted); background: var(--paper-2); }
+
+/* Keep knife comparisons readable without sideways scrolling on phones. */
+.knife-comparison { margin: 2rem 0; }
+.comparison-card { padding: 1.25rem; margin: 1rem 0; border: 1px solid var(--line, #d8d5cb); border-radius: 12px; }
+.comparison-card h3 { margin-top: 0; }
+.comparison-card dl { margin: 0; }
+.comparison-card dl > div { margin-top: 1rem; }
+.comparison-card dt { font-weight: 700; }
+.comparison-card dd { margin: .3rem 0 0; }
+.link-disclosure { font-size: .85rem; }
+
+.finder-evidence { margin-top: 1rem; }
+.finder-evidence summary { cursor: pointer; padding: .75rem 0; min-height: 44px; }
+.finder-evidence li { margin: .75rem 0; }

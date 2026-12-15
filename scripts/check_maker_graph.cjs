@@ -32,14 +32,14 @@ for (const region of graph.regions) {
       await page.goto(base + '/maker-map/');
       await page.waitForSelector('[data-maker-canvas] canvas');
       assert.ok(await page.locator('.map-role-key').isVisible());
-      assert.match(await page.locator('.map-role-key').innerText(), /Sharpener \/ polisher/);
+      assert.match(await page.locator('.map-role-key').innerText(), /Polisher \/ sharpener/);
       const snapshot = () => page.evaluate(() => {
         const cy = document.querySelector('[data-maker-canvas]')._cyreg.cy;
         return { nodes: cy.nodes().map(n => n.id()), edges: cy.edges().map(e => e.id()) };
       });
       await page.waitForSelector('[data-boundary-ready="true"]');
       const representedRegions = () => page.locator('.map-region-pin').evaluateAll(pins => pins.flatMap(p => p.dataset.regions.split(',')));
-      assert.equal((await snapshot()).nodes.length, 0, 'Country overview uses geographic region markers');
+      assert.equal((await snapshot()).nodes.length, 0, 'Region overview uses accessible geographic pins');
       assert.deepEqual(new Set(await representedRegions()), new Set(graph.regions.map(r=>r.id)));
       for (const region of graph.regions) {
         await page.locator('[data-maker-region]').selectOption(region.id);
@@ -63,7 +63,7 @@ for (const region of graph.regions) {
         const edge = document.querySelector('[data-maker-canvas]')._cyreg.cy.edges('.selected');
         return { color: edge.data('color'), dashed: edge.hasClass('provisional') };
       });
-      assert.deepEqual(training, { color: '#56ce8b', dashed: true });
+      assert.deepEqual(training, { color: '#5ee39b', dashed: true });
       await page.evaluate(() => { document.querySelector('[data-maker-canvas]')._cyreg.cy.getElementById('mitsuaki-takada').emit('tap'); });
       assert.equal(await page.locator('[data-maker-profile] h2').innerText(), 'Mitsuaki Takada');
       assert.deepEqual(await snapshot(), before, 'Selecting a maker must not remove regional nodes or edges');

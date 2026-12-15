@@ -17,3 +17,9 @@
 
 /knife-anatomy/*
   Cache-Control: no-cache
+
+/data/knife-catalogue.json
+  Cache-Control: no-cache
+
+/makers/*
+  Cache-Control: no-cache

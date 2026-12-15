@@ -4,63 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy — Adrichops</title>
-<meta name="description" content="Privacy notes for Adrichops local storage, feedback, newsletter signup, saved notes, theme settings and affiliate links.">
+<meta name="description" content="How Adrichops handles account records, collections, wishlists and optional email preferences.">
 <link rel="canonical" href="https://adrichops.pages.dev/privacy/">
 <meta property="og:title" content="Privacy — Adrichops">
-<meta property="og:description" content="Privacy notes for Adrichops local storage, feedback, newsletter signup, saved notes, theme settings and affiliate links.">
+<meta property="og:description" content="How Adrichops handles account records, collections, wishlists and optional email preferences.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://adrichops.pages.dev/privacy/">
 <meta property="og:image" content="https://adrichops.pages.dev/assets/img/hero-gyuto.svg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/brand/favicon-dark-32.png" type="image/png" sizes="32x32" data-theme-favicon>
-<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<link rel="icon" href="/assets/brand/mark.svg?v=1ab3aa47e4e2" type="image/svg+xml">
+
 <link rel="stylesheet" href="/assets/css/site.css?v=4ef5dcb2253b">
 <link rel="stylesheet" href="/assets/css/refinement.css?v=953fb62d3586">
 
 
 <link rel="preload" href="/assets/fonts/barlow-condensed-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/evangelion.css?v=cfd720d29680">
+<link rel="stylesheet" href="/assets/css/evangelion.css?v=67cec3a5b9e8">
+<link rel="stylesheet" href="/assets/css/reference.css?v=89aa7c0f6662">
+<link rel="stylesheet" href="/assets/css/eva-components.css?v=8ecc994f6246">
+<link rel="stylesheet" href="/assets/css/maker-field.css?v=fe0740fd98dd">
+<link rel="stylesheet" href="/assets/css/reference-ui.css?v=cd6f99a4031e">
 
 </head>
 <body><a class="skip-link" href="#main-content">Skip to content</a><header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="/" aria-label="Adrichops home"><img class="brand-logo" src="/assets/brand/logo-dark.webp" alt="Adrichops" width="960" height="97" data-brand-logo data-logo-dark="/assets/brand/logo-dark.webp" data-logo-light="/assets/brand/logo-light.webp"></a>
-    <nav class="nav-tabs" id="primary-navigation" data-nav-menu aria-label="Primary navigation"><a href="/about/" >About</a><a href="/maker-map/" >Maker map</a><a href="/knife-anatomy/" >Knife anatomy</a><a href="/blog/" >Blog</a><a href="/disclosure/" >Disclosure</a><a href="/tool-finder/" >Tool Finder</a></nav>
+    <a class="brand" href="/" aria-label="Adrichops home"><img class="brand-logo" src="/assets/brand/wordmark-dark.svg?v=f4c4e47f2e88" alt="Adrichops" width="404" height="113" data-brand-logo data-logo-dark="/assets/brand/wordmark-dark.svg?v=f4c4e47f2e88" data-logo-light="/assets/brand/wordmark-light.svg?v=c99096c0f223"></a>
+    <nav class="nav-tabs" id="primary-navigation" data-nav-menu aria-label="Primary navigation"><a href="/" >Maker map</a><a href="/knife-shapes/" >Knife shapes</a><a href="/knife-anatomy/" >Knife anatomy</a><a href="/collection/" >Update your collection</a><a href="/about/" >About</a></nav>
     <div class="header-actions">
       <button class="icon-button menu-button" type="button" data-nav-toggle aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation"><span aria-hidden="true"></span></button>
       <button class="icon-button" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle light or dark theme"></button>
     </div>
   </div>
-</header><main id="main-content" class="page"><section class="collection-hero"><span class="kicker">Privacy</span><h1>Small site, small data footprint.</h1><p>Adrichops uses local browser storage for theme choice, saved notes, Tool Finder state and Kit Builder selections. Feedback and newsletter forms are stored server-side so they can be read later.</p></section><article class="article-body"><h2>Local storage</h2><p>The theme toggle, saved articles, Tool Finder choices and Kit Builder deck may be stored in your browser. That data stays on your device.</p><h2>Feedback</h2><p>If you submit the feedback form, the site stores the satisfaction score, optional comment, page URL and browser user-agent. This is used to understand what content is useful and what needs correction.</p><h2>Newsletter</h2><p>If you sign up for the newsletter, the site stores your email address, signup page and signup time. You can ask to be removed when newsletter sending is added.</p><h2>Affiliate links</h2><p>External retailers may collect their own analytics or referral data after you leave Adrichops.</p><h2>Future analytics</h2><p>If analytics are added later, this page should be updated before launch.</p></article></main><dialog class="search-dialog" data-search-dialog aria-hidden="true" aria-label="Search Adrichops"><div class="search-panel"><header><input data-search-input type="search" aria-label="Search articles" placeholder="Search maker, nakiri, cleaver, cai dao, VG10…"><button class="icon-button" type="button" data-search-close aria-label="Close search">×</button></header><div class="search-results" data-search-results aria-live="polite"></div></div></dialog>
-<section class="site-engagement" aria-label="Feedback and newsletter">
-  <div class="engagement-inner">
-    <form class="engagement-card feedback-form" data-feedback-form action="/api/feedback" method="post">
-      <div><span class="kicker">Feedback</span><h2>Was this useful?</h2></div>
-      <fieldset class="csat-scale" aria-label="How satisfied were you with this content?">
-        <legend>How satisfied were you with this content?</legend>
-        <label><input type="radio" name="score" value="1" required><span>1</span></label>
-        <label><input type="radio" name="score" value="2"><span>2</span></label>
-        <label><input type="radio" name="score" value="3"><span>3</span></label>
-        <label><input type="radio" name="score" value="4"><span>4</span></label>
-        <label><input type="radio" name="score" value="5"><span>5</span></label>
-      </fieldset>
-      <label class="field-label">Your note<textarea name="comment" rows="4" maxlength="1200" placeholder="What should I keep, fix or explain better?"></textarea></label>
-      <input type="hidden" name="page_url" data-current-url>
-      <input type="hidden" name="pathname" data-current-path>
-      <label class="bot-field" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-      <div class="form-row"><button class="button primary" type="submit">Send feedback</button><p class="form-status" data-form-status aria-live="polite"></p></div>
-    </form>
-    <form class="engagement-card newsletter-form" data-newsletter-form action="/api/newsletter" method="post">
-      <div><span class="kicker">Newsletter</span><h2>Get new notes.</h2><p>Occasional reviews, maker updates and practical knife notes.</p></div>
-      <label class="field-label">Email address<input type="email" name="email" autocomplete="email" required placeholder="you@example.com"></label>
-      <input type="hidden" name="page_url" data-current-url>
-      <input type="hidden" name="pathname" data-current-path>
-      <label class="bot-field" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-      <div class="form-row"><button class="button primary" type="submit">Sign up</button><p class="form-status" data-form-status aria-live="polite"></p></div>
-    </form>
-  </div>
-</section>
-<footer class="footer"><div class="footer-inner"><p>© 2026 Adrichops. Personal knife notes, source trails and disclosed affiliate links.</p><nav class="footer-links"><a href="/about/">About</a><a href="/maker-map/">Maker map</a><a href="/knife-anatomy/">Knife anatomy</a><a href="/blog/">Blog</a><a href="/disclosure/">Disclosure</a><a href="/tool-finder/">Tool Finder</a></nav></div></footer>
-<script src="/assets/js/main.js?v=a8f6c1cc040b" defer></script>
-</body></html>
+</header><main id="main-content" class="page prose-page"><p class="catalogue-label">Updated 2026-12-11</p><h1>Privacy <span class="heading-jp" lang="ja">// プライバシー</span></h1><p>Adrichops is operated by Adrian. For access, correction, deletion or other privacy requests, contact <a href="mailto:adrichops@gmail.com">adrichops@gmail.com</a>.</p>
+ <h2 class="eva-panel-title">BROWSING <span lang="ja">// 閲覧</span></h2><p>No account is needed to browse. Your theme preference is saved in your browser. Shape filters may appear in the page address. Searches and filters are not sent to an advertising service.</p>
+ <h2 class="eva-panel-title">ACCOUNT RECORDS <span lang="ja">// アカウント情報</span></h2><p>To provide the account service, we store your username, salted password hash, hashed recovery code, knife records, wishlist and the time and version of the account terms you accept. This information is used to fulfil the account service you request. Accounts and owned collections start private.</p><p>We use a secure sign-in cookie lasting up to 30 days; signing out revokes it. Short-lived hashed request identifiers and attempt counts help protect accounts against abuse. This security processing supports our legitimate interest in operating a safe service; rate-limit records expire after 15 minutes and expired records are cleaned up during authentication.</p>
+ <h2 class="eva-panel-title">EMAIL CHOICES <span lang="ja">// メール設定</span></h2><p>Email is optional. If you provide one, we store the address and your email preference. With your separate consent, Adrichops may send occasional news, knife articles and updates about the collection tool. We record the time and version of that choice and subsequent changes. You can turn email updates off or remove your current email in account settings. This does not affect your ability to use the collection tool.</p><p>Email addresses are never included on public collection pages. Email permission covers Adrichops messages only; it does not authorise sharing or selling your account, collection or wishlist data to knife shops. Adding an email does not enable password recovery by email.</p>
+ <h2 class="eva-panel-title">WHAT YOU SHARE <span lang="ja">// 公開範囲</span></h2><p>If you choose Public, your username and owned knife details appear on a shareable page. Your wishlist, email, preferences, password and recovery code stay private. Switching back to Private makes the public page unavailable. We cannot recall copies visitors previously saved. Collection records are not added to the maker directory or shape library.</p>
+ <h2 class="eva-panel-title">STORAGE &amp; YOUR CHOICES <span lang="ja">// 保存と管理</span></h2><p>Cloudflare hosts the site and database and processes requests to provide the service. Account records and consent history are retained while your account exists. You can edit your details, export your owned knives, wishlist and current preferences, or delete your account in account settings. Deleting an account removes its records, preferences, email-choice history and sessions from the live database.</p><p>You can contact <a href="mailto:adrichops@gmail.com">adrichops@gmail.com</a> to request access, correction or deletion, or to raise a concern. Depending on the circumstances, you may also request portability, restriction or object to processing. You can withdraw email consent at any time; withdrawal does not change processing already carried out with consent. If you are in the UK, you can raise an unresolved data-protection concern with the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner’s Office</a>.</p>
+ <h2 class="eva-panel-title">CORRECTIONS &amp; REFERENCES <span lang="ja">// 訂正と参照</span></h2><p>Maker suggestions store the email address, optional name, correction, sources, page address and time you supply so they can be reviewed. External reference links lead to independently operated sites. Adrichops does not add affiliate or referral tags to them.</p><p>Earlier newsletter and feedback forms were retired; information previously submitted was not deleted as part of the redesign. Contact <a href="mailto:adrichops@gmail.com">adrichops@gmail.com</a> about older submissions. Old finder or saved-article preferences may remain on your device; clearing browser data removes them.</p><p>Read the <a href="/terms/">account terms</a>. Material changes to data use will be explained before introducing them; accepting account terms is not blanket marketing permission.</p></main><dialog class="search-dialog" data-search-dialog aria-hidden="true" aria-label="Search Adrichops"><div class="search-panel"><header><input data-search-input type="search" aria-label="Search makers and shapes" placeholder="A maker, shape or region…"><button class="icon-button" type="button" data-search-close aria-label="Close search">×</button></header><div class="search-results" data-search-results aria-live="polite"></div></div></dialog><footer class="footer"><div class="footer-inner"><p>Adrichops · A free knife reference, by Adrian.</p><nav class="footer-links"><a href="/maker-map/">Makers</a><a href="/knife-shapes/">Shapes</a><a href="/knife-anatomy/">Anatomy</a><a href="/collection/">Update your collection</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Account terms</a></nav></div></footer><script src="/assets/js/main.js?v=90638dd6be89" defer></script><script src="/assets/js/photo-reveal.js?v=bff45acdb1bd" defer></script></body></html>

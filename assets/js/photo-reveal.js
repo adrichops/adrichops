@@ -1,0 +1,1 @@
+document.querySelectorAll('.photo-reveal').forEach(button=>button.addEventListener('click',()=>{const shown=button.closest('.shape-photo').classList.toggle('is-revealed');button.setAttribute('aria-pressed',String(shown));button.textContent=shown?'Restore colour overlay':'Show original colours';}));

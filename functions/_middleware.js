@@ -7,6 +7,23 @@ export async function onRequest(context) {
       headers: {"content-type": "text/plain; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex"},
     });
   }
+  const retiredSections = new Set([
+    "blog", "posts", "post", "guides", "reviews", "recommendations", "tool-finder",
+    "knife-finder", "kit-builder", "kit", "roll", "build-roll", "whats-in-my-roll",
+    "shops", "explore", "disclosure", "maker-spotlight"
+  ]);
+  const section = url.pathname.split("/")[1].replace(/\.html$/, "");
+  const retiredData = new Set(["posts", "products", "finder", "finder-research", "kit-items", "roll-items", "recommended-shops", "post-images"]);
+  const isRetiredData = url.pathname.startsWith("/data/") && retiredData.has(url.pathname.split("/").pop().replace(/\.json$/, ""));
+  const retiredApi = /^\/api\/(newsletter|feedback)\/?$/.test(url.pathname);
+  if (retiredSections.has(section) || isRetiredData || retiredApi) {
+    const headers = { "cache-control": "no-store", "x-robots-tag": "noindex" };
+    if (isRetiredData || retiredApi || context.request.method !== "GET") {
+      return new Response("This section has closed.", { status: 410, headers });
+    }
+    const page = await context.env.ASSETS.fetch(new URL("/retired.html", url));
+    return new Response(page.body, { status: 410, headers: { ...headers, "content-type": "text/html; charset=utf-8" } });
+  }
   const blocked =
     url.pathname === "/scripts/birthday-selfie-migration.sql" ||
     url.pathname === "/scripts/check-birthday.cjs" ||

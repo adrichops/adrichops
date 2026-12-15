@@ -22,12 +22,17 @@
         {
           "id": "ajioka-cutlery-factory",
           "name": "Ajioka Cutlery Factory",
-          "aliases": ["Ajioka Hamono Seisakusho", "味岡刃物製作所"],
+          "aliases": [
+            "Ajioka Hamono Seisakusho",
+            "味岡刃物製作所"
+          ],
           "role": "Workshop",
           "location": "Sakai, Osaka (training connection)",
           "specialty": "Workshop where Yasuaki Taira began learning Japanese-knife sharpening in 1983.",
           "famousLines": [],
-          "sourceIds": ["morihiro-yame-official"],
+          "sourceIds": [
+            "morihiro-yame-official"
+          ],
           "caveat": "Historical training entry; the source does not identify his individual instructor."
         },
         {
@@ -165,8 +170,6 @@
           "name": "Mitsuaki Takada",
           "role": "Sharpener / Polisher",
           "aliases": [
-            "Yohei",
-            "Hitohira Yohei",
             "Takada no Hamono"
           ],
           "specialty": "Thin convex hamaguri-style grinding, Suiboku finish and modern Sakai polish.",
@@ -179,7 +182,8 @@
             "takada-official",
             "mtc-takada",
             "hitohira-brands"
-          ]
+          ],
+          "caveat": "The Yohei attribution in the map is a community-reported connection; it is not treated here as a confirmed alias."
         },
         {
           "id": "konosuke",
@@ -345,14 +349,17 @@
           "id": "sakai-kikumori",
           "name": "Sakai Kikumori",
           "role": "Brand",
-          "specialty": "Established Sakai brand and house line context for named smith/sharpener discussion.",
+          "specialty": "Kawamura Hamono’s Sakai kitchen-knife brand, spanning everyday Western-handled carbon knives and specialist Japanese profiles.",
           "famousLines": [
-            "Kikuzuki",
             "Nihonko",
-            "Sakai Kikumori house lines"
+            "Kikuzuki",
+            "Choyo"
           ],
           "sourceIds": [
-            "sakai-kikumori-official"
+            "sakai-kikumori-official",
+            "kikumori-company-history",
+            "kikumori-nihonko-series",
+            "kikumori-kikuzuki-series"
           ]
         },
         {
@@ -705,15 +712,25 @@
           "from": "kenichi-shiraki",
           "to": "satoshi-nakagawa",
           "kind": "apprenticeship",
-          "label": "apprenticeship lineage",
-          "detail": "Nakagawa is commonly described as training under Shiraki before founding his own Sakai workshop."
+          "label": "Apprenticed under Kenichi Shiraki",
+          "detail": "Nakagawa’s company records 16 years of study under Shiraki without exact start or end dates.",
+          "sourceIds": [
+            "nakagawa-company-profile"
+          ],
+          "sourceType": "official",
+          "confidence": "high"
         },
         {
           "from": "ashi-hamono",
           "to": "mitsuaki-takada",
           "kind": "workshop-background",
-          "label": "Ashi background",
-          "detail": "Takada's profile is tied to years at Ashi Hamono before founding Takada no Hamono."
+          "label": "Worked at Ashi before 2018",
+          "detail": "MTC Kitchen reports that Takada spent nearly 14 years at Ashi Hamono before founding Takada no Hamono in 2018.",
+          "sourceType": "Retailer profile",
+          "sourceIds": [
+            "mtc-takada"
+          ],
+          "confidence": "high"
         },
         {
           "from": "hitohira",
@@ -1032,6 +1049,30 @@
           ],
           "sourceType": "retailer",
           "confidence": "high"
+        },
+        {
+          "from": "yoshikazu-tanaka",
+          "to": "mitsuaki-takada",
+          "kind": "smith-to-sharpener",
+          "label": "Suiboku Blue #1 nakiri",
+          "detail": "MTC Kitchen attributes forging of its Suiboku Blue #1 nakiri to Yoshikazu Tanaka, with Takada’s sharpening and finish. This is a line-specific attribution.",
+          "sourceType": "Retailer product attribution",
+          "sourceIds": [
+            "mtc-takada-blue1"
+          ],
+          "confidence": "high"
+        },
+        {
+          "from": "kenichi-shiraki",
+          "to": "satoshi-nakagawa",
+          "kind": "succession",
+          "label": "Named successor",
+          "detail": "Nakagawa’s company calls him Shiraki’s only disciple and successor and says he went independent in his seventeenth year.",
+          "sourceIds": [
+            "nakagawa-company-profile"
+          ],
+          "sourceType": "official",
+          "confidence": "high"
         }
       ]
     },
@@ -1334,28 +1375,6 @@
           ]
         },
         {
-          "id": "isamitsu-hamono",
-          "name": "Isamitsu Hamono",
-          "role": "Workshop",
-          "specialty": "Small Sanjo workshop node with Hitohira-listed Abe Isamitsu smith context; buyer-facing filters show carbon steel kitchen knives in White #1 and Aogami Super, including gyuto, kiritsuke gyuto, santoku and petty profiles.",
-          "famousLines": [
-            "Isamitsu Aogami Super",
-            "Isamitsu White #1",
-            "Isamitsu White #2",
-            "Isamitsu kasumi"
-          ],
-          "sourceIds": [
-            "kkf-community",
-            "reddit-truechefknives",
-            "hitohira-isamitsu"
-          ],
-          "caveat": "Hitohira confirms the Isamitsu collection and Abe Isamitsu smith filter; keep product-specific claims tied to exact listings.",
-          "aliases": [
-            "Abe Isamitsu Blacksmith",
-            "Isamitsu"
-          ]
-        },
-        {
           "id": "tsuneo-yoshida",
           "name": "Tsuneo Yoshida",
           "role": "Blacksmith",
@@ -1618,19 +1637,6 @@
           "confidence": "high",
           "sourceIds": [
             "mutsumi-hinoura-interview"
-          ]
-        },
-        {
-          "from": "naoki-mazaki",
-          "to": "isamitsu-hamono",
-          "kind": "regional-peer",
-          "label": "modern Sanjo small-shop context",
-          "detail": "Mazaki and Isamitsu are paired as modern Sanjo small-shop context, not as a claimed teacher/student relationship.",
-          "sourceType": "community",
-          "confidence": "low",
-          "sourceIds": [
-            "kkf-community",
-            "reddit-truechefknives"
           ]
         },
         {
@@ -1979,18 +1985,18 @@
           "id": "takamura",
           "name": "Takamura Hamono",
           "role": "Workshop",
-          "specialty": "Thin stainless and powdered-steel laser knives from Fukui/Sabae context, often compared with Tojiro as the next performance step.",
+          "specialty": "Family workshop in Echizen, Fukui, with thin-ground VG10, R2 / SG2 and Chromax knives.",
           "famousLines": [
             "Takamura R2",
             "Takamura Chromax",
             "Takamura VG10"
           ],
           "sourceIds": [
-            "cleancut-makers",
-            "kkf-community",
-            "reddit-truechefknives"
+            "cleancut-takamura-guide"
           ],
-          "caveat": "Official source URL still pending; relationship is included as buyer comparison context."
+          "aliases": [
+            "高村刃物"
+          ]
         },
         {
           "id": "ryusen",
@@ -2038,6 +2044,18 @@
           ],
           "sourceIds": [
             "knifewear-kato-training"
+          ]
+        },
+        {
+          "id": "shimizu-hamono-echizen",
+          "name": "Shimizu Hamono (Echizen)",
+          "role": "Workshop",
+          "specialty": "Tsuyoshi Sakoda trained here for three years under the instructor his workshop biography names as 清水政治.",
+          "sourceIds": [
+            "sakoda-workshop-biographies"
+          ],
+          "aliases": [
+            "清水刃物"
           ]
         }
       ],
@@ -2444,6 +2462,54 @@
           "sourceIds": [
             "knifejapan-sasaoka"
           ]
+        },
+        {
+          "id": "sakoda-hamono",
+          "name": "Sakoda Hamono",
+          "role": "Workshop",
+          "specialty": "Kitchen knife workshop established by Haruyoshi Sakoda in Susaki in 1973.",
+          "sourceIds": [
+            "sakoda-workshop-biographies"
+          ],
+          "aliases": [
+            "迫田刃物"
+          ]
+        },
+        {
+          "id": "haruyoshi-sakoda",
+          "name": "Haruyoshi Sakoda",
+          "role": "Blacksmith",
+          "specialty": "Founder of Sakoda Hamono; previously worked in a technical department at Sumitomo Metals.",
+          "sourceIds": [
+            "sakoda-workshop-biographies"
+          ],
+          "aliases": [
+            "迫田春義"
+          ]
+        },
+        {
+          "id": "tsuyoshi-sakoda",
+          "name": "Tsuyoshi Sakoda",
+          "role": "Blacksmith / Sharpener",
+          "specialty": "Second-generation Susaki maker; his own workshop biography distinguishes formal training from later advice from Yoshikane.",
+          "sourceIds": [
+            "sakoda-workshop-biographies"
+          ],
+          "aliases": [
+            "迫田剛"
+          ]
+        },
+        {
+          "id": "kochi-riki-hamono",
+          "name": "Kochi Riki Hamono",
+          "role": "Workshop",
+          "specialty": "Local workshop where Tsuyoshi Sakoda trained for ten months in 1992.",
+          "sourceIds": [
+            "sakoda-workshop-biographies"
+          ],
+          "aliases": [
+            "高知利器刃物"
+          ]
         }
       ],
       "edges": [
@@ -2625,6 +2691,80 @@
             "knifejapan-sasaoka"
           ],
           "sourceType": "retailer",
+          "confidence": "high"
+        },
+        {
+          "from": "haruyoshi-sakoda",
+          "to": "sakoda-hamono",
+          "kind": "founder",
+          "label": "Founded in Susaki (1973)",
+          "detail": "Sakoda Hamono dates its original Susaki workshop to 1973.",
+          "sourceIds": [
+            "sakoda-workshop-biographies"
+          ],
+          "sourceType": "official",
+          "confidence": "high"
+        },
+        {
+          "from": "shimizu-hamono-echizen",
+          "to": "tsuyoshi-sakoda",
+          "kind": "apprenticeship",
+          "label": "Three years of training in Echizen",
+          "detail": "The workshop biography credits Shimizu Hamono for training in single-bevel sharpening and heat treatment. The Japanese profile and English brochure differ on the start year; it is omitted here.",
+          "sourceIds": [
+            "sakoda-workshop-biographies"
+          ],
+          "sourceType": "official",
+          "confidence": "high"
+        },
+        {
+          "from": "kochi-riki-hamono",
+          "to": "tsuyoshi-sakoda",
+          "kind": "apprenticeship",
+          "label": "Training in Kochi (1992)",
+          "detail": "Sakoda’s biography records ten months of training at Kochi Riki Hamono in 1992.",
+          "sourceIds": [
+            "sakoda-workshop-biographies"
+          ],
+          "sourceType": "official",
+          "confidence": "high"
+        },
+        {
+          "from": "matsumura-edo-cutlery",
+          "to": "tsuyoshi-sakoda",
+          "kind": "teacher",
+          "label": "Double-bevel sharpening from 2000",
+          "detail": "Sakoda’s biography credits 松村政明 for his double-bevel sharpening study. Adachi Ward confirms the maker’s identity and craft.",
+          "sourceIds": [
+            "sakoda-workshop-biographies",
+            "adachi-matsumura"
+          ],
+          "sourceType": "official",
+          "confidence": "high"
+        },
+        {
+          "from": "kazuomi-yamamoto",
+          "to": "tsuyoshi-sakoda",
+          "kind": "advice",
+          "label": "Advice from Yoshikane (from 2017)",
+          "detail": "Sakoda’s biography describes advice from Kazuomi Yamamoto. Yoshikane’s history identifies Yamamoto as fourth-generation head. This is not an apprenticeship or a shared product.",
+          "sourceIds": [
+            "sakoda-workshop-biographies",
+            "yoshikane-official-history"
+          ],
+          "sourceType": "official",
+          "confidence": "high"
+        },
+        {
+          "from": "haruyoshi-sakoda",
+          "to": "tsuyoshi-sakoda",
+          "kind": "teacher",
+          "label": "Forging study under his father (from 2018)",
+          "detail": "Sakoda’s biography dates the start of Tsuyoshi’s forging study under his father to 2018, separate from earlier training.",
+          "sourceIds": [
+            "sakoda-workshop-biographies"
+          ],
+          "sourceType": "official",
           "confidence": "high"
         }
       ]
@@ -2982,7 +3122,7 @@
           "id": "tojiro",
           "name": "Tojiro",
           "role": "Brand",
-          "specialty": "Tsubame/Niigata production knives and the common entry point for Japanese gyuto ownership.",
+          "specialty": "Knife manufacturer in Tsubame, Niigata. Its range includes the Classic / DP line and several distinct Japanese- and Western-handle series.",
           "famousLines": [
             "DP",
             "Basic",
@@ -2990,7 +3130,11 @@
             "Oboro"
           ],
           "sourceIds": [
-            "tojiro-official"
+            "tojiro-history",
+            "tojiro-classic-f808"
+          ],
+          "aliases": [
+            "藤次郎"
           ]
         },
         {
@@ -3013,12 +3157,12 @@
           "from": "tojiro",
           "to": "fujitora",
           "kind": "line-collaboration",
-          "label": "brand family",
-          "detail": "Fujitora is shown as Tojiro-linked brand context for domestic/export naming.",
-          "sourceType": "retailer",
-          "confidence": "medium",
+          "label": "Company history: Fujitora → Tojiro",
+          "detail": "Tojiro’s own history records Fujitora Farm Equipment in 1953 and Fujitora Industry in 1964. This corporate history does not establish that every differently branded knife has identical specifications.",
+          "sourceType": "Manufacturer history",
+          "confidence": "high",
           "sourceIds": [
-            "tojiro-official"
+            "tojiro-history"
           ]
         }
       ]
@@ -3770,7 +3914,11 @@
         {
           "id": "yasuaki-taira",
           "name": "Yasuaki Taira",
-          "aliases": ["Taira Yasuaki", "平 泰明", "平泰明"],
+          "aliases": [
+            "Taira Yasuaki",
+            "平 泰明",
+            "平泰明"
+          ],
           "role": "Blacksmith / Sharpener",
           "location": "Yame, Fukuoka",
           "specialty": "Second-generation head of Morihiro Kaji Kojo, handling forging through sharpening and finishing. Trained in Sakai before learning forging from his father.",
@@ -3780,18 +3928,30 @@
             "Mt Fuji and moon mirror-finished honyaki",
             "Tamahagane honyaki sakimaru yanagiba"
           ],
-          "sourceIds": ["morihiro-yame-official", "kabuki-yasuaki-taira"],
+          "sourceIds": [
+            "morihiro-yame-official",
+            "kabuki-yasuaki-taira"
+          ],
           "caveat": "Kabuki's named examples establish these honyaki offerings, not the construction of every Taira knife. His father's Morihiro identity belongs to the Yame family forge, not the separate Sakai sharpener node."
         },
         {
           "id": "morihiro-kaji-kojo-yame",
           "name": "Morihiro Kaji Kojo (Yame)",
-          "aliases": ["Morihiro Blacksmith Factory", "盛弘鍛治工場", "盛弘鍛冶工場", "盛弘の包丁"],
+          "aliases": [
+            "Morihiro Blacksmith Factory",
+            "盛弘鍛治工場",
+            "盛弘鍛冶工場",
+            "盛弘の包丁"
+          ],
           "role": "Workshop",
           "location": "Yame, Fukuoka",
           "specialty": "Family forge founded in 1961, now led by Yasuaki Taira. Produces knives through an integrated manufacturing process.",
-          "famousLines": ["Morihiro kitchen knives"],
-          "sourceIds": ["morihiro-yame-official"],
+          "famousLines": [
+            "Morihiro kitchen knives"
+          ],
+          "sourceIds": [
+            "morihiro-yame-official"
+          ],
           "caveat": "Separate from the Morihiro sharpening identity in Sakai."
         },
         {
@@ -3801,7 +3961,10 @@
           "location": "Yame, Fukuoka (historical)",
           "specialty": "Founder of the family forge and Yasuaki Taira's father and forging teacher.",
           "famousLines": [],
-          "sourceIds": ["morihiro-yame-official", "kabuki-yasuaki-taira"],
+          "sourceIds": [
+            "morihiro-yame-official",
+            "kabuki-yasuaki-taira"
+          ],
           "caveat": "Personal name not established by these sources; kept separate from Sakai's Morihiro."
         },
         {
@@ -3824,7 +3987,10 @@
           "kind": "apprenticeship",
           "label": "Sharpening training in Sakai",
           "detail": "Taira began sharpening training at Ajioka in 1983.",
-          "sourceIds": ["morihiro-yame-official", "kabuki-yasuaki-taira"]
+          "sourceIds": [
+            "morihiro-yame-official",
+            "kabuki-yasuaki-taira"
+          ]
         },
         {
           "from": "morihiro-yame-founder",
@@ -3832,7 +3998,10 @@
           "kind": "family",
           "label": "Father and forging teacher",
           "detail": "After Sakai, Taira learned traditional forging from his father.",
-          "sourceIds": ["morihiro-yame-official", "kabuki-yasuaki-taira"]
+          "sourceIds": [
+            "morihiro-yame-official",
+            "kabuki-yasuaki-taira"
+          ]
         },
         {
           "from": "yasuaki-taira",
@@ -3840,7 +4009,9 @@
           "kind": "works-at",
           "label": "Second-generation workshop head",
           "detail": "Taira leads the Yame forge as its second generation.",
-          "sourceIds": ["morihiro-yame-official"]
+          "sourceIds": [
+            "morihiro-yame-official"
+          ]
         },
         {
           "from": "morihiro-yame-founder",
@@ -3848,7 +4019,9 @@
           "kind": "workshop-background",
           "label": "Founded workshop in 1961",
           "detail": "The first generation established the family forge in Yame.",
-          "sourceIds": ["morihiro-yame-official"]
+          "sourceIds": [
+            "morihiro-yame-official"
+          ]
         }
       ]
     },
@@ -4023,6 +4196,16 @@
             "hitohira-brands"
           ],
           "caveat": "Hitohira confirms the brand listing; region and maker-story details need stronger source attachment."
+        },
+        {
+          "id": "matsumura-edo-cutlery",
+          "name": "松村政明 (Matsumura)",
+          "role": "Cutlery maker",
+          "specialty": "Adachi Ward lists Matsumura in Edo cutlery. Sakoda’s biography identifies him as his double-bevel sharpening teacher from 2000.",
+          "sourceIds": [
+            "sakoda-workshop-biographies",
+            "adachi-matsumura"
+          ]
         }
       ],
       "edges": [
@@ -4063,6 +4246,111 @@
           "sourceIds": [
             "hitohira-brands"
           ]
+        }
+      ]
+    },
+    {
+      "id": "sakuragawa-ibaraki",
+      "name": "Sakuragawa / Ibaraki",
+      "location": "Ibaraki",
+      "summary": "Isamitsu Hamono’s workshop in Sakuragawa, established in 2022.",
+      "notes": [
+        "Map pin represents Sakuragawa, not a workshop address.",
+        "Historical training and currently listed roles are separate."
+      ],
+      "sourceIds": [
+        "sakuragawa-city-profile",
+        "isamitsu-official-team",
+        "knifewear-isamitsu-interview-2023"
+      ],
+      "nodes": [
+        {
+          "id": "isamitsu-hamono",
+          "name": "Isamitsu Hamono",
+          "role": "Workshop",
+          "specialty": "Kitchen knife workshop established in Sakuragawa in 2022 by Yuki Abe (Abe Isamitsu).",
+          "famousLines": [
+            "Isamitsu Aogami Super",
+            "Isamitsu White #1",
+            "Isamitsu White #2",
+            "Isamitsu kasumi"
+          ],
+          "sourceIds": [
+            "isamitsu-official-team",
+            "knifewear-isamitsu-interview-2023",
+            "hitohira-isamitsu"
+          ],
+          "caveat": "The maker confirms the workshop location. Staff roles and product credits should be dated separately.",
+          "aliases": [
+            "Abe Isamitsu Blacksmith",
+            "Isamitsu"
+          ],
+          "location": "Sakuragawa, Ibaraki"
+        },
+        {
+          "id": "yuki-abe-isamitsu",
+          "name": "Yuki Abe (Abe Isamitsu)",
+          "role": "Blacksmith",
+          "specialty": "Paris-born kitchen knife blacksmith and Isamitsu founder. His company records 15 years of training before he opened the workshop.",
+          "sourceIds": [
+            "isamitsu-official-team",
+            "knifewear-isamitsu-interview-2023"
+          ],
+          "aliases": [
+            "安倍勇光",
+            "Abe Isamitsu"
+          ]
+        },
+        {
+          "id": "naoko-abe",
+          "name": "Naoko Abe",
+          "role": "Production assistant",
+          "specialty": "The workshop lists her in operations and production assistance. She described herself as an apprentice in 2023.",
+          "sourceIds": [
+            "isamitsu-official-team",
+            "knifewear-isamitsu-interview-2023"
+          ],
+          "aliases": [
+            "安倍奈穂子"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "from": "yuki-abe-isamitsu",
+          "to": "isamitsu-hamono",
+          "kind": "founder",
+          "label": "Opened in Sakuragawa (2022)",
+          "detail": "The company biography records Abe’s opening of the workshop in Sakuragawa, Ibaraki, in 2022.",
+          "sourceIds": [
+            "isamitsu-official-team"
+          ],
+          "sourceType": "official",
+          "confidence": "high"
+        },
+        {
+          "from": "isamitsu-hamono",
+          "to": "naoko-abe",
+          "kind": "apprenticeship",
+          "label": "Workshop apprentice (2023)",
+          "detail": "Naoko described herself as an Isamitsu apprentice in a direct interview in 2023. It does not name a sole teacher.",
+          "sourceIds": [
+            "knifewear-isamitsu-interview-2023"
+          ],
+          "sourceType": "first-person interview",
+          "confidence": "high"
+        },
+        {
+          "from": "naoko-abe",
+          "to": "isamitsu-hamono",
+          "kind": "works-at",
+          "label": "Operations and production assistance",
+          "detail": "The official Isamitsu team page lists her in operations and production assistance.",
+          "sourceIds": [
+            "isamitsu-official-team"
+          ],
+          "sourceType": "official",
+          "confidence": "high"
         }
       ]
     }
@@ -4606,6 +4894,122 @@
       "label": "Kabuki Knives: Yasuaki Taira biography and attributed knives",
       "url": "https://www.kabukiknives.com/the-choice-of-us/craftsmen/yasuaki-taira/",
       "accessed": "2026-09-11"
+    },
+    {
+      "id": "cleancut-takamura-guide",
+      "label": "Cleancut · Takamura workshop and lines",
+      "url": "https://cleancut.eu/pages/takamura-guide"
+    },
+    {
+      "id": "tojiro-history",
+      "label": "Tojiro · official company history (Japanese)",
+      "url": "https://tojiro.net/history/"
+    },
+    {
+      "id": "tojiro-classic-f808",
+      "label": "Tojiro.de · Classic / DP F-808",
+      "url": "https://www.tojiro.de/dp-3-lagen-hq/tojiro-dp-3-lagen-hq-kochmesser-210mm"
+    },
+    {
+      "id": "mtc-takada-blue1",
+      "label": "MTC Kitchen · Takada Suiboku Blue #1 nakiri",
+      "url": "https://mtckitchen.com/collections/takada-no-hamono/products/takada-blue-steel-1-suiboku-nakiri-180mm-7-1-with-rosewood-handle"
+    },
+    {
+      "id": "sakoda-workshop-biographies",
+      "label": "Sakoda Hamono: workshop biographies",
+      "url": "https://sakodahamono.com/",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "yoshikane-official-history",
+      "label": "Yoshikane Hamono: official company history",
+      "url": "https://yoshikanehamono.com/company",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "adachi-matsumura",
+      "label": "Adachi Ward: Edo cutlery, Matsumura",
+      "url": "https://www.city.adachi.tokyo.jp/s-shinko/traditionalcrafts-tokyoutihamono.html",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "isamitsu-official-team",
+      "label": "Isamitsu Hamono: company and team",
+      "url": "https://isamitsu.com/pages/%E5%AE%89%E5%80%8D%E5%8B%87%E5%85%89%E6%89%93%E3%81%A1%E5%88%83%E7%89%A9%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6-about-us",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "knifewear-isamitsu-interview-2023",
+      "label": "Knifewear: interviews with Yuki Abe, Naoko Abe and Gaku Kanatsu (2023)",
+      "url": "https://knifewear.com/blogs/articles/blacksmith-profile-isamitsu-hamono-interview",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "sakuragawa-city-profile",
+      "label": "Sakuragawa City: municipal profile",
+      "url": "https://www.city.sakuragawa.lg.jp/shisei/profile/page000140.html",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "nakagawa-company-profile",
+      "label": "Nakagawa Uchihamono: company profile",
+      "url": "https://nakagawa-knives.com/company-profile/",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "sakai-film-office-takada-2018",
+      "label": "Sakai Film Office: visit to Takada no Hamono (2018)",
+      "url": "https://sakai-film.jp/info/3980/",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "kikumori-company-history",
+      "label": "Kawamura Hamono: company history",
+      "url": "https://choyo.kikumori.co.jp/en/profile/",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "kikumori-nihonko-series",
+      "label": "Sakai Kikumori: Nihonko catalogue",
+      "url": "https://www.kikumori.co.jp/english/product/you/nihon.html",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "kikumori-kikuzuki-series",
+      "label": "Sakai Kikumori: Kikuzuki series overview",
+      "url": "https://choyo.kikumori.co.jp/en/product/",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "kikumori-choyo-gyuto",
+      "label": "Sakai Kikumori: Choyo gyuto",
+      "url": "https://choyo.kikumori.co.jp/en/product/p.php?c=1&id=4",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "kikumori-choyo-yanagi",
+      "label": "Sakai Kikumori: Choyo yanagi",
+      "url": "https://choyo.kikumori.co.jp/en/product/p.php?c=1&id=1",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "hitohira-takada-series",
+      "label": "Hitohira: Takada no Hamono catalogue",
+      "url": "https://hitohira-japan.com/collections/takada-no-hamono",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "hitohira-takada-nakiri",
+      "label": "Hitohira: documented Takada nakiri",
+      "url": "https://hitohira-japan.com/collections/takada-no-hamono/category-nakiri-vegetable",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "nakagawa-official-work-list",
+      "label": "Nakagawa Uchihamono: work list",
+      "url": "https://nakagawa-knives.com/work-list/",
+      "accessed": "2026-12-15"
     }
   ],
   "pendingSourceIds": [

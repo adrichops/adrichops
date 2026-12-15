@@ -1,0 +1,125 @@
+/* Published EVA-UI badge, button and card styles. Soham Waychal — https://www.ff.bio/ui/evangelion */
+/* 04 · Badge */
+.eu-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border: 1.5px solid var(--eu-accent);
+  background: var(--eu-surface);
+  color: var(--eu-accent);
+  font: 700 12px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.eu-badge[data-variant="blue"] { border-color: var(--eu-blue); color: #7cc0ff; background: rgba(58, 114, 216, 0.16); }
+.eu-badge[data-variant="mint"] { border-color: var(--eu-mint); color: var(--eu-mint); }
+.eu-badge[data-variant="emergency"] { border-color: var(--eu-alert); color: var(--eu-alert); box-shadow: var(--eu-alert-glow); }
+.eu-badge[data-variant="red-plate"] { border-color: var(--eu-alert); background: var(--eu-alert); color: var(--eu-alert-lift); }
+.eu-badge[data-variant="monolith"] { border-color: #e6e4de; background: #050505; color: #e6e4de; }
+
+/* 05 · Button */
+.eu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 2px solid var(--eu-accent);
+  background: var(--eu-surface);
+  color: var(--eu-accent);
+  font: 700 13px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 100ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.eu-btn[data-variant="primary"] { background: var(--eu-accent); color: var(--eu-accent-ink); box-shadow: var(--eu-glow); }
+.eu-btn[data-variant="nominal"] { border-color: var(--eu-mint); color: var(--eu-mint); }
+.eu-btn[data-variant="emergency"] { border-color: var(--eu-alert); background: var(--eu-alert); color: var(--eu-alert-lift); box-shadow: var(--eu-alert-glow); }
+.eu-btn[data-variant="monolith"] { border-color: #f4f1ea; background: #050505; color: #f4f1ea; font-family: var(--eva-serif), Georgia, serif; }
+.eu-btn:disabled { opacity: 0.36; cursor: not-allowed; }
+.eu-btn:not(:disabled):active { transform: scale(0.97); }
+
+/* 06 · Card (Episode Card + SOUND ONLY Monolith + Triad Chamber) */
+.eu-card-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.eu-episode-card {
+  padding: 20px 18px;
+  background: #050505;
+  border: 2px solid #f4f1ea;
+  color: #f4f1ea;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 196px;
+}
+.eu-ep-kicker {
+  font: 700 16px/1 var(--eva-serif), Georgia, serif;
+  transform: scaleX(0.84);
+  transform-origin: left center;
+}
+.eu-ep-jp {
+  display: flex;
+  flex-direction: column;
+  font: 800 40px/0.95 var(--eva-mincho), serif;
+  transform: scaleX(0.76);
+  transform-origin: left center;
+  margin: 10px 0;
+}
+.eu-ep-sub {
+  font: 700 11px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.1em;
+  color: rgba(244, 241, 234, 0.7);
+  border-top: 1px solid rgba(244, 241, 234, 0.35);
+  padding-top: 8px;
+}
+.eu-monolith-card {
+  padding: 20px 18px;
+  background: #060608;
+  border: 2px solid rgba(230, 228, 222, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 196px;
+}
+.eu-mono-top { font: 400 11px/1 var(--eva-mono), monospace; color: rgba(230, 228, 222, 0.6); letter-spacing: 0.12em; }
+.eu-mono-num {
+  font: 400 84px/0.85 var(--eva-display), sans-serif;
+  color: transparent;
+  -webkit-text-stroke: 2px #f4f1ea;
+  letter-spacing: 0.04em;
+}
+.eu-mono-label {
+  width: 100%;
+  text-align: center;
+  padding-top: 8px;
+  border-top: 1.5px solid #e31c18;
+  font: 700 17px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.18em;
+  color: #f4f1ea;
+}
+.eu-chamber-card {
+  padding: 18px;
+  border: 2.5px solid #f08724;
+  background: #5ee993;
+  color: #060a08;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 196px;
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 84% 100%, 16% 100%, 0 80%);
+  cursor: pointer;
+}
+.eu-chamber-card[data-vote="rejected"] { background: #b8160c; color: #2c0402; }
+.eu-chamber-card[data-vote="deliberating"] { background: #7bb8f5; color: #081426; }
+.eu-chamber-code { font: 400 11px/1 var(--eva-mono), monospace; opacity: 0.78; }
+.eu-chamber-name { font: 700 32px/1 var(--eva-telop), sans-serif; letter-spacing: 0.04em; text-align: center; }
+.eu-chamber-verdict { font: 700 13px/1 var(--eva-mono), monospace; text-align: center; }
+
