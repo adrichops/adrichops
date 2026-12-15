@@ -1,5 +1,6 @@
 """Check editorial evidence, exact variant references and generated profile coverage."""
 import json,re
+from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
 root=Path(__file__).resolve().parents[1]
@@ -27,10 +28,20 @@ for id,m in marks.items():
  assert m['kind']!='inscription' or m.get('scope'),id
 for id in nodes:
  page=(root/'makers'/id/'index.html').read_text()
- for fragment in ['maker-entry-identity','maker-identity-badge','Why they matter','Lines to explore']: assert fragment in page,(id,fragment)
- assert ('data-mark-kind="initials"' in page)==(id not in marks),id
+ for fragment in ['maker-entry-identity','Why they matter','Lines to explore']: assert fragment in page,(id,fragment)
+ art=marks.get(id,{}).get('artwork')
+ assert ('data-mark-kind="artwork"' in page)==bool(art),id
+ if art:
+  assert re.fullmatch(id+r'\.(svg|png|jpg|webp)',art['file']) and art['alt'] and art['credit'],id
+  assert urlsplit(art['source']).scheme=='https' and escape(art['source']) in page,id
+  asset=root/'assets/img/maker-marks'/art['file']
+  assert asset.is_file() and asset.stat().st_size<140000,id
+  if asset.suffix=='.svg':
+   from xml.etree import ElementTree as ET
+   svg=ET.parse(asset); assert all(x.tag.rsplit('}',1)[-1] in {'svg','g','path','style'} for x in svg.iter()),id
+   assert not re.search(r'(?i)(?:on[a-z]+\s*=|xlink:href\s*=|url\s*\(|<script|<foreignObject)',asset.read_text()),id
  if id in marks: assert marks[id]['text'] in page and marks[id]['source'] in page,id
  assert (root/'makers'/id/'index.html').exists()
  assert f'/makers/{id}/' in (root/'sitemap.xml').read_text()
 print(f'PASS: {len(catalogue)} unique sourced variants, {len(profiles)} researched profiles, {len(nodes)} linked maker entries, owner measurements separated.')
-print(f'PASS: {len(marks)} sourced maker identities; {len(nodes)-len(marks)} neutral initials; shared profile sections on all {len(nodes)} pages.')
+print(f'PASS: {len(marks)} source-linked Japanese spellings; {sum(bool(x.get("artwork")) for x in marks.values())} genuine marks; no simulated logos; shared profile sections on all {len(nodes)} pages.')

@@ -21,6 +21,12 @@
     "text": "細川篤"
   },
   "baba-hamono": {
+    "artwork": {
+      "alt": "Baba Hamono’s wordmark",
+      "credit": "Official Baba Hamono logo",
+      "file": "baba-hamono.svg",
+      "source": "https://www.baba-hamono.com/wp-content/themes/babahamono/img/base/logo/yoko_b.svg"
+    },
     "kind": "name",
     "source": "https://www.sakaihamono.or.jp/kigyou/baba.html",
     "text": "馬場刃物製作所"
@@ -101,6 +107,12 @@
     "text": "水野淳"
   },
   "kagekiyo": {
+    "artwork": {
+      "alt": "Kagekiyo’s calligraphic logo and seal",
+      "credit": "Official Kagekiyo logo by Baba Hamono",
+      "file": "kagekiyo.png",
+      "source": "https://www.baba-hamono.com/wp-content/themes/babahamono/img/product/kagekiyo/logo.png"
+    },
     "kind": "brand",
     "source": "https://www.baba-hamono.com/",
     "text": "景清"
@@ -181,6 +193,12 @@
     "text": "ミソノ刃物"
   },
   "mitsuaki-takada": {
+    "artwork": {
+      "alt": "Takada no Hamono’s circular blade emblem",
+      "credit": "Takada no Hamono original merchandise · image by Miura Knives, emblem crop",
+      "file": "mitsuaki-takada.jpg",
+      "source": "https://miuraknives.com/cdn/shop/files/gao-tiannohamono-orijinarutshatsu-neibi_4.jpg?v=1747981934&width=900"
+    },
     "kind": "brand",
     "source": "https://takadanohamono.com/",
     "text": "高田ノハモノ"
@@ -246,6 +264,12 @@
     "text": "龍泉刃物"
   },
   "sakai-kikumori": {
+    "artwork": {
+      "alt": "Sakai Kikumori’s red seal",
+      "credit": "Official Kawamura Hamono seal",
+      "file": "sakai-kikumori.svg",
+      "source": "https://choyo.kikumori.co.jp/com/img/kikumori.svg"
+    },
     "kind": "brand",
     "source": "https://choyo.kikumori.co.jp/ja/profile/",
     "text": "堺菊守"
@@ -262,6 +286,12 @@
     "text": "迫田刃物"
   },
   "satoshi-nakagawa": {
+    "artwork": {
+      "alt": "Nakagawa Uchihamono’s knife emblem and wordmark",
+      "credit": "Official Nakagawa Uchihamono logo",
+      "file": "satoshi-nakagawa.png",
+      "source": "https://nakagawa-knives.com/wp-content/uploads/2023/10/PQZhn3E5fmDmDLE1697689997_1697694660-1.png"
+    },
     "kind": "name",
     "source": "https://nakagawa-knives.com/company-profile/",
     "text": "中川悟志"
@@ -308,6 +338,12 @@
     "text": "柄の太平"
   },
   "takamura": {
+    "artwork": {
+      "alt": "Takamura Hamono’s workshop logo",
+      "credit": "Official Takamura Hamono logo",
+      "file": "takamura.jpg",
+      "source": "https://takamurahamono.jp/images/top/logo_o.jpg"
+    },
     "kind": "brand",
     "source": "https://takamurahamono.jp/",
     "text": "高村作"
@@ -343,6 +379,12 @@
     "text": "鉄人刃物"
   },
   "tojiro": {
+    "artwork": {
+      "alt": "TOJIRO wordmark",
+      "credit": "Official Tojiro logo",
+      "file": "tojiro.svg",
+      "source": "https://tojiro.net/2021/wp-content/themes/tojiro2026/img/common/logo.svg"
+    },
     "kind": "brand",
     "source": "https://tojiroknives.com/ja/",
     "text": "藤次郎"

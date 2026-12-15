@@ -1,17 +1,18 @@
-/* Typography, never a recreated seal. Verified wording and neutral initials share a frame. */
+/* Original artwork only. Japanese names are text, not logo substitutes. */
 .maker-entry-identity,.maker-panel-identity,.maker-directory-identity{display:flex;align-items:center;gap:clamp(13px,2.5vw,26px);min-width:0}
 .maker-entry-identity,.maker-panel-identity{align-items:flex-start}
-.maker-entry-identity>div:not(.maker-identity-badge),.maker-panel-identity>div:not(.maker-identity-badge){min-width:0}
-.maker-identity-figure{flex:none;margin:0;width:var(--mark-width,116px)}
-.maker-identity-badge,.directory-row .maker-identity-badge{box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:none;inline-size:var(--mark-width,116px);min-block-size:var(--mark-height,92px);padding:7px;background:var(--paper-2);border:1px solid var(--line-strong);border-radius:10px;color:var(--ink);font:650 var(--mark-type,1.22rem)/1.2 system-ui,sans-serif;text-align:center;overflow-wrap:anywhere}
-.maker-identity-badge[lang=ja],.directory-row .maker-identity-badge[lang=ja]{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif JP",serif;font-weight:700;line-break:strict}
-.maker-identity-badge[data-mark-size=long],.directory-row .maker-identity-badge[data-mark-size=long]{font-size:var(--mark-long,.98rem)}
-.maker-identity-badge[data-mark-kind=initials],.directory-row .maker-identity-badge[data-mark-kind=initials]{color:var(--muted);letter-spacing:.08em}
-.maker-identity-figure figcaption{margin-top:6px;color:var(--muted);font: .72rem/1.35 system-ui,sans-serif;overflow-wrap:anywhere}
+.maker-entry-identity>div,.maker-panel-identity>div{min-width:0}
+.maker-identity-figure{flex:none;margin:0;width:var(--mark-width,128px)}
+.maker-identity-badge,.directory-row .maker-identity-badge{box-sizing:border-box;display:grid;place-items:center;flex:none;inline-size:var(--mark-width,128px);block-size:var(--mark-height,104px);padding:var(--mark-padding,10px);background:#fff9ed;border:1px solid var(--line-strong);border-radius:10px}
+.maker-identity-badge img{display:block;width:100%;height:100%;min-height:0;min-width:0;object-fit:contain}
+.maker-identity-badge img[src$="mitsuaki-takada.jpg"]{border-radius:50%;width:min(100%,var(--mark-height,104px));aspect-ratio:1;height:auto;max-height:100%}
+.maker-japanese,.maker-entry p.maker-japanese{margin:0 0 8px;font:650 .96rem/1.35 system-ui,sans-serif;color:var(--muted)}
+.maker-japanese a{color:inherit!important;text-decoration:underline;text-underline-offset:3px}
+.maker-identity-figure figcaption{margin-top:5px;color:var(--muted);font:.70rem/1.35 system-ui,sans-serif;overflow-wrap:anywhere}
 .maker-identity-figure a{text-decoration:underline;text-underline-offset:2px}
-.maker-panel-identity{--mark-width:86px;--mark-height:68px;--mark-type:1rem;--mark-long:.82rem;gap:12px;margin-top:15px}
+.maker-panel-identity{--mark-width:92px;--mark-height:70px;--mark-padding:7px;gap:12px;margin-top:15px}
 .maker-panel-identity h2{margin:.35rem 0}
 .maker-panel-identity .profile-role{margin:0}
-.maker-directory-identity{--mark-width:64px;--mark-height:44px;--mark-type:.83rem;--mark-long:.73rem;gap:10px}
+.maker-directory-identity{--mark-width:68px;--mark-height:44px;--mark-padding:4px;gap:10px}
 .maker-directory-identity strong{line-height:1.2;overflow-wrap:anywhere}
-@media(max-width:760px){.maker-directory-identity{grid-column:1/-1}.maker-entry-identity{--mark-width:89px;--mark-height:72px;--mark-type:1rem;--mark-long:.86rem}.maker-entry-identity h1{font-size:clamp(1.85rem,7.8vw,3rem)}}
+@media(max-width:760px){.maker-directory-identity{grid-column:1/-1}.maker-entry-identity{--mark-width:90px;--mark-height:80px;--mark-padding:8px}.maker-entry-identity h1{font-size:clamp(1.85rem,7.8vw,3rem)}}
