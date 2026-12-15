@@ -18,3 +18,5 @@
 }
 
 .maker-identity-figure[data-artwork-tone=reverse] .maker-identity-badge{background:#24211f;border-color:#625344}
+
+.maker-identity-figure[data-artwork-tone=ink] img{mix-blend-mode:multiply}

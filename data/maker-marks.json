@@ -5,6 +5,13 @@
     "text": "味岡刃物製作所"
   },
   "anryu-hamono": {
+    "artwork": {
+      "alt": "Anryu Hamono’s handwritten workshop mark",
+      "credit": "Anryu workshop logo in Takefu Knife Village’s member profile",
+      "file": "anryu-hamono.jpg",
+      "source": "https://www.takefu-knifevillage.jp/anryu",
+      "tone": "ink"
+    },
     "kind": "name",
     "source": "https://www.takefu-knifevillage.jp/anryu",
     "text": "安立打刃物"
@@ -44,11 +51,25 @@
     "text": "玄海正国"
   },
   "gihei-hamono": {
+    "artwork": {
+      "alt": "Gihei Hamono’s white calligraphic mark",
+      "credit": "Gihei Hamono official logo",
+      "file": "gihei-hamono.png",
+      "source": "https://www.giheihamono.jp/",
+      "tone": "reverse"
+    },
     "kind": "brand",
     "source": "https://www.giheihamono.jp/",
     "text": "義平"
   },
   "glestain": {
+    "artwork": {
+      "alt": "Glestain’s bilingual black-and-white brand artwork",
+      "credit": "Glestain official company logo",
+      "file": "glestain.jpg",
+      "source": "https://glestain.jp/top/company/",
+      "tone": "wordmark"
+    },
     "kind": "brand",
     "source": "https://glestain.jp/top/company/",
     "text": "グレステン"
@@ -81,6 +102,13 @@
     "text": "服部刃物"
   },
   "hinoura-hamono": {
+    "artwork": {
+      "alt": "Hinoura Hamono’s curved workshop emblem",
+      "credit": "Hinoura Hamono official logo",
+      "file": "hinoura-hamono.png",
+      "source": "https://hinoura.com/",
+      "tone": "wordmark"
+    },
     "kind": "brand",
     "source": "https://hinoura.com/koubou/",
     "text": "司作"
@@ -103,6 +131,13 @@
     "text": "ひとひら"
   },
   "hitohira-tokyo": {
+    "artwork": {
+      "alt": "Hitohira Tokyo’s knife emblem and Japanese wordmark",
+      "credit": "Hitohira’s official Japanese-language brand site",
+      "file": "hitohira-tokyo.png",
+      "source": "https://hitohira-japan.com/ja",
+      "tone": "wordmark"
+    },
     "kind": "brand",
     "source": "https://hitohira-japan.com/ja",
     "text": "ひとひら"
@@ -113,6 +148,13 @@
     "text": "本多刃物"
   },
   "isamitsu-hamono": {
+    "artwork": {
+      "alt": "Isamitsu’s black seal and brushed wordmark",
+      "credit": "Isamitsu official workshop logo",
+      "file": "isamitsu-hamono.png",
+      "source": "https://isamitsu.com/",
+      "tone": "wordmark"
+    },
     "kind": "name",
     "source": "https://isamitsu.com/pages/%E5%AE%89%E5%80%8D%E5%8B%87%E5%85%89%E6%89%93%E3%81%A1%E5%88%83%E7%89%A9%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6-about-us",
     "text": "安倍勇光打ち刃物"
@@ -179,6 +221,13 @@
     "text": "富樫憲哉"
   },
   "kitaoka-hamono": {
+    "artwork": {
+      "alt": "Kitaoka Hamono’s red sun and blade crest",
+      "credit": "Kitaoka workshop logo in Takefu Knife Village’s member profile",
+      "file": "kitaoka-hamono.png",
+      "source": "https://www.takefu-knifevillage.jp/kitaoka",
+      "tone": "wordmark"
+    },
     "kind": "name",
     "source": "https://www.takefu-knifevillage.jp/kitaoka",
     "text": "北岡刃物製作所"
@@ -194,7 +243,7 @@
       "credit": "Konosuke maker mark in Sakai City’s Kaneshige Hamono profile, page 1",
       "file": "konosuke.png",
       "source": "https://www.city.sakai.lg.jp/shisei/jinken/danjokyodosankaku/katsuyaku/hatacommu-a.files/kaneshige_date_4.pdf#page=1",
-      "tone": "wordmark"
+      "tone": "ink"
     },
     "kind": "brand",
     "source": "https://konosuke-sakai.com/",
@@ -206,16 +255,37 @@
     "text": "久蔵"
   },
   "mac": {
+    "artwork": {
+      "alt": "MAC’s black, red and blue wordmark",
+      "credit": "MAC’s official Japanese brand site",
+      "file": "mac.png",
+      "source": "https://mactheknife.co.jp/",
+      "tone": "wordmark"
+    },
     "kind": "brand",
     "source": "https://mactheknife.co.jp/",
     "text": "マック"
   },
   "masahiro": {
+    "artwork": {
+      "alt": "Masahiro’s official maker wordmark",
+      "credit": "Masahiro official brand site",
+      "file": "masahiro.png",
+      "source": "https://masahiro-hamono.com/",
+      "tone": "wordmark"
+    },
     "kind": "brand",
     "source": "https://masahiro-hamono.com/company",
     "text": "マサヒロ"
   },
   "misono": {
+    "artwork": {
+      "alt": "Misono’s red and blue brand artwork",
+      "credit": "Misono mark in the Seki cutlery federation catalogue",
+      "file": "misono.png",
+      "source": "https://seki-japan.com/catalog/819/",
+      "tone": "wordmark"
+    },
     "kind": "name",
     "source": "https://misono-hamono.com/",
     "text": "ミソノ刃物"
@@ -277,6 +347,13 @@
     "text": "安倍奈穂子"
   },
   "nigara-hamono": {
+    "artwork": {
+      "alt": "Nigara Hamono’s three red medallion crest",
+      "credit": "Nigara Hamono official crest",
+      "file": "nigara-hamono.png",
+      "source": "https://nigarahocho.com/",
+      "tone": "wordmark"
+    },
     "kind": "name",
     "source": "https://nigarahocho.com/",
     "text": "二唐刃物鍛造所"
@@ -287,6 +364,13 @@
     "text": "岡田打刃物製作所"
   },
   "ryusen": {
+    "artwork": {
+      "alt": "Ryusen Hamono’s dragon emblem and wordmark",
+      "credit": "Ryusen Hamono’s official logo and its history",
+      "file": "ryusen.png",
+      "source": "https://ryusen-hamono.com/en/news/detail.php?id=127",
+      "tone": "wordmark"
+    },
     "kind": "name",
     "source": "https://ryusen-hamono.com/company/",
     "text": "龍泉刃物"
@@ -316,6 +400,13 @@
     "text": "堺孝行"
   },
   "sakoda-hamono": {
+    "artwork": {
+      "alt": "Sakoda Hamono’s white calligraphic maker mark",
+      "credit": "Sakoda official workshop brochure, artwork crop",
+      "file": "sakoda-hamono.jpg",
+      "source": "https://sakodahamono.com/",
+      "tone": "reverse"
+    },
     "kind": "name",
     "source": "https://sakodahamono.com/",
     "text": "迫田刃物"
@@ -352,7 +443,26 @@
     "source": "https://takedahamono.com/",
     "text": "武田松水"
   },
+  "suisin": {
+    "artwork": {
+      "alt": "Suisin’s original crest and Japanese calligraphy",
+      "credit": "Suisin official brand artwork",
+      "file": "suisin.png",
+      "source": "https://suisin.co.jp/",
+      "tone": "wordmark"
+    },
+    "kind": "brand",
+    "source": "https://suisin.co.jp/",
+    "text": "酔心"
+  },
   "tadafusa": {
+    "artwork": {
+      "alt": "Tadafusa’s illustrated workshop mark",
+      "credit": "Tadafusa official workshop logo",
+      "file": "tadafusa.png",
+      "source": "https://www.tadafusa.com/",
+      "tone": "wordmark"
+    },
     "kind": "brand",
     "source": "https://www.tadafusa.com/",
     "text": "タダフサ"
@@ -396,11 +506,25 @@
     "text": "細川敬"
   },
   "takeda-hamono": {
+    "artwork": {
+      "alt": "Takeda Hamono’s ornamental gold and red wordmark",
+      "credit": "Takeda Hamono official logo",
+      "file": "takeda-hamono.png",
+      "source": "https://takedahamono.com/english/",
+      "tone": "reverse"
+    },
     "kind": "name",
     "source": "https://takedahamono.com/",
     "text": "武田刃物工場"
   },
   "takefu-knife-village": {
+    "artwork": {
+      "alt": "Takefu Knife Village’s circular cutlery guild emblem",
+      "credit": "Takefu Knife Village official emblem",
+      "file": "takefu-knife-village.jpg",
+      "source": "https://www.takefu-knifevillage.jp/",
+      "tone": "ink"
+    },
     "kind": "name",
     "source": "https://www.takefu-knifevillage.jp/",
     "text": "タケフナイフビレッジ"
@@ -411,11 +535,25 @@
     "text": "佐治武士"
   },
   "teruyasu-fujiwara": {
+    "artwork": {
+      "alt": "Teruyasu Fujiwara’s white calligraphy and gold seal",
+      "credit": "Teruyasu Fujiwara official workshop mark",
+      "file": "teruyasu-fujiwara.png",
+      "source": "https://www.teruyasu.net/",
+      "tone": "reverse"
+    },
     "kind": "name",
     "source": "https://www.teruyasu.jp/",
     "text": "藤原照康"
   },
   "tetsujin": {
+    "artwork": {
+      "alt": "Tetsujin’s brushed iron-person mark",
+      "credit": "Tetsujin original artwork via distributor Hitohira",
+      "file": "tetsujin.png",
+      "source": "https://hitohira-japan.com/collections/tetsujin",
+      "tone": "wordmark"
+    },
     "kind": "brand",
     "source": "https://hitohira-japan.com/ja/collections/tetsujin",
     "text": "鉄人刃物"
@@ -447,6 +585,13 @@
     "text": "涌井聡宏"
   },
   "tsubaya": {
+    "artwork": {
+      "alt": "Tsubaya’s red guard emblem and white brush wordmark",
+      "credit": "Tsubaya official brand logo",
+      "file": "tsubaya.png",
+      "source": "https://tsubaya.jp/",
+      "tone": "reverse"
+    },
     "kind": "brand",
     "source": "https://tsubaya.jp/pages/about-us",
     "text": "つば屋"
@@ -467,6 +612,13 @@
     "text": "吉澤剛"
   },
   "yamamoto-hamono": {
+    "artwork": {
+      "alt": "Yamamoto Hamono’s calligraphic workshop wordmark",
+      "credit": "Yamamoto workshop logo in Takefu Knife Village’s member profile",
+      "file": "yamamoto-hamono.png",
+      "source": "https://www.takefu-knifevillage.jp/yamamoto",
+      "tone": "ink"
+    },
     "kind": "name",
     "source": "https://www.takefu-knifevillage.jp/yamamoto",
     "text": "山本打刃物"
@@ -482,7 +634,7 @@
       "credit": "Yamawaki’s Yoshihiro brand artwork via Element Knife",
       "file": "yoshihiro-yamawaki.jpg",
       "source": "https://elementknife.com/pages/about-our-brands",
-      "tone": "wordmark"
+      "tone": "ink"
     },
     "kind": "brand",
     "source": "https://www.city.sakai.lg.jp/sangyo/dentosangyo/sakaikitchen/index.html",
@@ -505,11 +657,25 @@
     "text": "田中義一"
   },
   "yoshimi-kato": {
+    "artwork": {
+      "alt": "Kato Cutlery Works’ black geometric workshop crest",
+      "credit": "Kato Cutlery Works logo, not a personal seal, via Takefu Knife Village",
+      "file": "yoshimi-kato.png",
+      "source": "https://www.takefu-knifevillage.jp/kato",
+      "tone": "wordmark"
+    },
     "kind": "name",
     "source": "https://www.takefu-knifevillage.jp/kato",
     "text": "加藤義実"
   },
   "yu-kurosaki": {
+    "artwork": {
+      "alt": "Kurosaki Hamono’s calligraphic wordmark and seal",
+      "credit": "Yu Kurosaki’s official workshop logo",
+      "file": "yu-kurosaki.png",
+      "source": "https://www.kurosakiknives.jp/",
+      "tone": "wordmark"
+    },
     "kind": "name",
     "source": "https://www.hamononosato.com/craftsman/",
     "text": "黒﨑優"

@@ -32,7 +32,7 @@ for id in nodes:
  art=marks.get(id,{}).get('artwork')
  assert ('data-mark-kind="artwork"' in page)==bool(art),id
  if art:
-  assert art.get('tone','wordmark') in {'wordmark','reverse'},id
+  assert art.get('tone','wordmark') in {'wordmark','reverse','ink'},id
   assert re.fullmatch(id+r'\.(svg|png|jpg|webp)',art['file']) and art['alt'] and art['credit'],id
   assert urlsplit(art['source']).scheme=='https' and escape(art['source']) in page,id
   asset=root/'assets/img/maker-marks'/art['file']
