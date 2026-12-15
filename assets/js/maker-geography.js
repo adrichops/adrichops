@@ -8,7 +8,7 @@
     saga:[130.30,33.25], hiroshima:[132.46,34.39], shimane:[132.76,35.47],
     miyazaki:[131.42,31.91], oita:[131.61,33.24], tokushima:[134.56,34.07],
     tottori:[134.24,35.50], fukuoka:[130.40,33.59], nagano:[138.18,36.65],
-    mie:[136.51,34.73], tokyo:[139.69,35.69]
+    mie:[136.51,34.73], tokyo:[139.69,35.69], 'sakuragawa-ibaraki':[140.09,36.33]
   };
   // Geographic coordinates are used only by the country overview.
   const project = ([lon, lat]) => ({x:(lon-137)*Math.cos(37*Math.PI/180)*200, y:(37-lat)*200});

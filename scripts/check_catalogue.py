@@ -16,7 +16,8 @@ for k in catalogue:
  assert k['id'] in (root/'makers'/k['maker_id']/'index.html').read_text()
 for id,p in profiles.items():
  assert id in nodes and p['gaps'] and p['checked']
- for item in [p,*p['timeline'],*p['notes']]:assert item['sourceIds'] and set(item['sourceIds'])<=sources
+ for item in [p,*p['timeline'],*p['notes'],*p.get('lines',[])]:assert item['sourceIds'] and set(item['sourceIds'])<=sources
+ for line in p.get('lines',[]):assert all(line.get(k) for k in ['name','summary','lookFor'])
 for id in nodes:
  assert (root/'makers'/id/'index.html').exists()
  assert f'/makers/{id}/' in (root/'sitemap.xml').read_text()

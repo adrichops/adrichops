@@ -72,10 +72,12 @@
     "checked": "2026-12-14"
   },
   "mitsuaki-takada": {
-    "intro": "Takada’s role is easiest to understand by separating the person who forges the blade from the person who grinds and finishes it. His own workshop followed years at Ashi Hamono; specific smith credits still need to be checked line by line.",
+    "intro": "A Sakai sharpener and polisher who worked at Ashi before opening Takada no Hamono in 2018.",
     "sourceIds": [
       "mtc-takada",
-      "mtc-takada-blue1"
+      "mtc-takada-blue1",
+      "sakai-film-office-takada-2018",
+      "hitohira-takada-series"
     ],
     "timeline": [
       {
@@ -103,10 +105,28 @@
       }
     ],
     "gaps": [
-      "Yohei appears in community attribution; a direct confirmation is still needed before treating it as a verified alias.",
-      "Handle fittings and the smith behind other steel variants need their own sources."
+      "The Ashi workshop history is documented; it does not identify a named Ashi teacher."
     ],
-    "checked": "2026-12-14"
+    "checked": "2026-12-15",
+    "relevance": "Takada is the name to follow for the grinding and finishing. If two knives share that name, still compare their steels, grinds and any separately credited smith.",
+    "lines": [
+      {
+        "name": "Suiboku",
+        "summary": "The finish name appears on both Blue #1 carbon and Silver #3 stainless knives in Hitohira’s catalogue.",
+        "lookFor": "Compare the same shape in both steels if you want a sensible starting point. The finish name alone won’t tell you the steel.",
+        "sourceIds": [
+          "hitohira-takada-series"
+        ]
+      },
+      {
+        "name": "Reika",
+        "summary": "Hitohira documents a White #2 HH Reika nakiri, separately from its Blue #1 Suiboku listing.",
+        "lookFor": "Look at the exact listing’s grind and finish together rather than assuming every Reika has the same geometry.",
+        "sourceIds": [
+          "hitohira-takada-nakiri"
+        ]
+      }
+    ]
   },
   "ashi-hamono": {
     "intro": "Ashi appears in this reference both as a Sakai workshop and as part of another maker’s working history. The documented link to Takada is a period of work at Ashi; it does not identify a particular teacher.",
@@ -136,5 +156,78 @@
       "Individual maker credits and the workshop’s own timeline need stronger direct sourcing."
     ],
     "checked": "2026-12-14"
+  },
+  "sakai-kikumori": {
+    "intro": "The Sakai knife house behind Nihonko, Kikuzuki and Choyo. Kawamura Hamono dates the business to 1926.",
+    "relevance": "Kikumori is a useful way into Sakai knives: one brand covers a plain carbon work knife, a range built around different finishes, and specialist single-bevel profiles. The stamp tells you the brand, not necessarily who forged or sharpened that knife.",
+    "checked": "2026-12-15",
+    "sourceIds": [
+      "kikumori-company-history",
+      "kikumori-kikuzuki-series"
+    ],
+    "lines": [
+      {
+        "name": "Nihonko",
+        "summary": "An everyday Western-handled knife in Japanese carbon steel.",
+        "lookFor": "Start with the 210 mm gyuto if you want a straightforward all-rounder. Expect to wipe it dry after prep. The catalogue does not name a specific carbon steel grade.",
+        "sourceIds": [
+          "kikumori-nihonko-series"
+        ]
+      },
+      {
+        "name": "Kikuzuki",
+        "summary": "One family, three finishes: White #2 Kasumi or Kuro, and Blue #1 Uzu.",
+        "lookFor": "Compare Kasumi’s satin-looking finish with Kuro’s dark finish, or look at Uzu for Damascus. Read the subline and shape together: the models are not identical across all three.",
+        "sourceIds": [
+          "kikumori-kikuzuki-series"
+        ]
+      },
+      {
+        "name": "Choyo",
+        "summary": "A mirror-polished range. The gyuto’s wider heel and rounded-off spine reflect feedback from chefs.",
+        "lookFor": "Start with the double-bevel gyuto for general prep; the single-bevel yanagi is a sashimi slicer. White #2 and Blue #1 are carbon steels; look for Silver #3 if you want a stainless core.",
+        "sourceIds": [
+          "kikumori-choyo-gyuto",
+          "kikumori-choyo-yanagi"
+        ]
+      }
+    ],
+    "gaps": [
+      "Manufacturer pages for these examples identify the brand and model, not individual smith or sharpener. Treat an exact batch credit as specific to that batch."
+    ],
+    "timeline": [],
+    "notes": []
+  },
+  "satoshi-nakagawa": {
+    "intro": "A Sakai blacksmith and Kenichi Shiraki’s successor. Nakagawa’s company records 16 years of study under Shiraki.",
+    "relevance": "His own work list is a good starting point for comparing different steels and constructions. A signature tells you who forged the blade when credited; it does not identify the sharpener or guarantee the finished geometry.",
+    "checked": "2026-12-15",
+    "sourceIds": [
+      "nakagawa-company-profile",
+      "nakagawa-official-work-list"
+    ],
+    "lines": [
+      {
+        "name": "Silver #3 (Ginsan)",
+        "summary": "The workshop shows a Silver #3 yanagiba, a specialist sashimi slicer.",
+        "lookFor": "Useful if you’re looking specifically at a stainless-core single-bevel knife. Don’t read a yanagiba example as a general-purpose gyuto recommendation.",
+        "sourceIds": [
+          "nakagawa-official-work-list"
+        ]
+      },
+      {
+        "name": "Blue #1 Damascus",
+        "summary": "The workshop lists a 240 mm Blue #1 Damascus gyuto.",
+        "lookFor": "A documented carbon-steel chef’s knife. When comparing another Nakagawa-forged gyuto, check who finished it and compare geometry rather than relying on the smith credit alone.",
+        "sourceIds": [
+          "nakagawa-official-work-list"
+        ]
+      }
+    ],
+    "gaps": [
+      "Use individual model sources for cross-brand forging and sharpening credits."
+    ],
+    "timeline": [],
+    "notes": []
   }
 }
