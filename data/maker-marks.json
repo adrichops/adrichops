@@ -10,6 +10,13 @@
     "text": "安立打刃物"
   },
   "ashi-hamono": {
+    "artwork": {
+      "alt": "Ashi Hamono’s white calligraphic house mark",
+      "credit": "Ashi Hamono official house logo",
+      "file": "ashi-hamono.png",
+      "source": "https://ashihamono.com/img/TOP/ashihamono_logo_w.svg",
+      "tone": "reverse"
+    },
     "kind": "inscription",
     "scope": "Ginga series",
     "source": "https://www.ashihamono.com/Catalog.pdf#page=4",
@@ -47,6 +54,13 @@
     "text": "グレステン"
   },
   "hado": {
+    "artwork": {
+      "alt": "HADO’s geometric wordmark",
+      "credit": "HADO wordmark via Knives and Stones, matched to Fukui’s official artwork",
+      "file": "hado.png",
+      "source": "https://www.knivesandstones.com.au/pages/maker/hado",
+      "tone": "wordmark"
+    },
     "kind": "brand",
     "source": "https://sakai-fukui.co.jp/news/694/",
     "text": "刃道"
@@ -77,6 +91,13 @@
     "text": "加藤弘"
   },
   "hitohira": {
+    "artwork": {
+      "alt": "Hitohira’s knife emblem and handwritten wordmark",
+      "credit": "Hitohira official brand artwork",
+      "file": "hitohira.png",
+      "source": "https://hitohira-japan.com/",
+      "tone": "wordmark"
+    },
     "kind": "brand",
     "source": "https://hitohira-japan.com/ja/collections/brands",
     "text": "ひとひら"
@@ -168,6 +189,13 @@
     "text": "高知利器刃物"
   },
   "konosuke": {
+    "artwork": {
+      "alt": "Konosuke’s black calligraphic maker’s mark",
+      "credit": "Konosuke maker mark in Sakai City’s Kaneshige Hamono profile, page 1",
+      "file": "konosuke.png",
+      "source": "https://www.city.sakai.lg.jp/shisei/jinken/danjokyodosankaku/katsuyaku/hatacommu-a.files/kaneshige_date_4.pdf#page=1",
+      "tone": "wordmark"
+    },
     "kind": "brand",
     "source": "https://konosuke-sakai.com/",
     "text": "幸之祐"
@@ -275,6 +303,13 @@
     "text": "堺菊守"
   },
   "sakai-takayuki": {
+    "artwork": {
+      "alt": "Sakai Takayuki’s white calligraphic wordmark and red seal",
+      "credit": "Sakai Takayuki brand artwork via Knives and Stones",
+      "file": "sakai-takayuki.png",
+      "source": "https://www.knivesandstones.co.nz/pages/maker/sakai-takayuki",
+      "tone": "reverse"
+    },
     "kind": "inscription",
     "scope": "Inox series",
     "source": "https://aoki-hamono.co.jp/item/%E3%82%A4%E3%83%8E%E3%83%83%E3%82%AF%E3%82%B9/",
@@ -328,6 +363,13 @@
     "text": "丸山忠孝"
   },
   "tadokoro-hamono": {
+    "artwork": {
+      "alt": "Tadokoro Hamono’s circular brush seal",
+      "credit": "Tadokoro Hamono official workshop seal",
+      "file": "tadokoro-hamono.png",
+      "source": "https://www.tadokorohamono-marushin888.com/overview",
+      "tone": "wordmark"
+    },
     "kind": "name",
     "source": "https://www.tadokorohamono-marushin888.com/overview",
     "text": "田所刃物"
@@ -435,6 +477,13 @@
     "text": "平泰明"
   },
   "yoshihiro-yamawaki": {
+    "artwork": {
+      "alt": "Goh Umanosuke Yoshihiro’s GOH and 郷 logo",
+      "credit": "Yamawaki’s Yoshihiro brand artwork via Element Knife",
+      "file": "yoshihiro-yamawaki.jpg",
+      "source": "https://elementknife.com/pages/about-our-brands",
+      "tone": "wordmark"
+    },
     "kind": "brand",
     "source": "https://www.city.sakai.lg.jp/sangyo/dentosangyo/sakaikitchen/index.html",
     "text": "郷右馬允義弘"

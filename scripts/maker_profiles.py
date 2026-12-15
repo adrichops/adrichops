@@ -15,8 +15,8 @@ def maker_identity(node):
     artwork=mark.get('artwork')
     if not artwork:
         return ''
-    tone='emblem' if node['id']=='mitsuaki-takada' else 'seal' if node['id']=='sakai-kikumori' else 'wordmark'
-    return f'<figure class="maker-identity-figure" data-artwork-tone="{tone}"><div class="maker-identity-badge" data-mark-kind="artwork"><img src="/assets/img/maker-marks/{e(artwork["file"])}" alt="{e(artwork["alt"])}" decoding="async"></div><figcaption><a href="{e(artwork["source"])}" target="_blank" rel="noopener" aria-label="{e(artwork["credit"])}" title="{e(artwork["credit"])}">Mark source <span aria-hidden="true">↗</span></a></figcaption></figure>'
+    tone='emblem' if node['id']=='mitsuaki-takada' else 'seal' if node['id']=='sakai-kikumori' else artwork.get('tone','wordmark')
+    return f'<figure class="maker-identity-figure" data-artwork-tone="{e(tone)}"><div class="maker-identity-badge" data-mark-kind="artwork"><img src="/assets/img/maker-marks/{e(artwork["file"])}" alt="{e(artwork["alt"])}" decoding="async"></div><figcaption><a href="{e(artwork["source"])}" target="_blank" rel="noopener" aria-label="{e(artwork["credit"])}" title="{e(artwork["credit"])}">Mark source <span aria-hidden="true">↗</span></a></figcaption></figure>'
 
 def maker_japanese(node):
     mark=MARKS.get(node['id'])

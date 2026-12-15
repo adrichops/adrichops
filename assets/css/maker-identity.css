@@ -16,3 +16,5 @@
   .maker-entry-identity-copy h1{font-size:clamp(1.85rem,7.8vw,3rem)}
   .maker-entry .maker-identity-figure{margin-top:7px}
 }
+
+.maker-identity-figure[data-artwork-tone=reverse] .maker-identity-badge{background:#24211f;border-color:#625344}
