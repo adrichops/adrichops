@@ -2057,6 +2057,35 @@
           "aliases": [
             "清水刃物"
           ]
+        },
+        {
+          "id": "masaji-shimizu",
+          "name": "Masaji Shimizu",
+          "aliases": [
+            "清水正治"
+          ],
+          "role": "Blacksmith",
+          "location": "Echizen, Fukui",
+          "specialty": "Shimizu Hamono craftsman documented teaching culinary cutlery in Echizen, including single-bevel work.",
+          "sourceIds": [
+            "athome-tamura-shimizu-interview",
+            "hikarie-tanaka-2015",
+            "ryusen-kitamura-certification"
+          ],
+          "caveat": "Sakoda’s biography spells its instructor 清水政治; no person-level link is asserted here."
+        },
+        {
+          "id": "takumi-kitamura",
+          "name": "Takumi Kitamura",
+          "aliases": [
+            "北村拓己"
+          ],
+          "role": "Blacksmith",
+          "location": "Echizen, Fukui",
+          "specialty": "Ryusen production lead in forging, pressing and heat treatment; Ryusen announced his traditional craft certification in 2025.",
+          "sourceIds": [
+            "ryusen-kitamura-certification"
+          ]
         }
       ],
       "edges": [
@@ -2264,6 +2293,56 @@
             "knifewear-kato-training"
           ],
           "sourceType": "retailer",
+          "confidence": "high"
+        },
+        {
+          "from": "masaji-shimizu",
+          "to": "toru-tamura",
+          "kind": "apprenticeship",
+          "label": "Echizen apprenticeship",
+          "detail": "Tamura and Shimizu describe the apprenticeship in their 2015 interviews. Tokushu links the same training path to the Tetsujin smith.",
+          "sourceIds": [
+            "athome-tamura-shimizu-interview",
+            "tokushu-tamura-profile"
+          ],
+          "sourceType": "official",
+          "confidence": "high"
+        },
+        {
+          "from": "masaji-shimizu",
+          "to": "shigeki-tanaka",
+          "kind": "apprenticeship",
+          "label": "Echizen apprenticeship",
+          "detail": "The 2015 exhibition biography records training under Shimizu before Tanaka returned to Miki. Exact start year omitted.",
+          "sourceIds": [
+            "hikarie-tanaka-2015",
+            "kita-harima-tanaka-profile"
+          ],
+          "sourceType": "official",
+          "confidence": "high"
+        },
+        {
+          "from": "masaji-shimizu",
+          "to": "takumi-kitamura",
+          "kind": "apprenticeship",
+          "label": "Echizen apprenticeship",
+          "detail": "Ryusen records a formal apprenticeship under Shimizu and distinguishes training at two other workshops.",
+          "sourceIds": [
+            "ryusen-kitamura-certification"
+          ],
+          "sourceType": "official",
+          "confidence": "high"
+        },
+        {
+          "from": "takumi-kitamura",
+          "to": "ryusen",
+          "kind": "works-at",
+          "label": "Ryusen production lead",
+          "detail": "Ryusen identifies Kitamura as its production lead, not as the sole maker of the brand’s product lines.",
+          "sourceIds": [
+            "ryusen-kitamura-certification"
+          ],
+          "sourceType": "official",
           "confidence": "high"
         }
       ]
@@ -5010,6 +5089,31 @@
       "label": "Nakagawa Uchihamono: work list",
       "url": "https://nakagawa-knives.com/work-list/",
       "accessed": "2026-12-15"
+    },
+    {
+      "id": "athome-tamura-shimizu-interview",
+      "label": "AtHome documentary: interviews with Toru Tamura and Masaji Shimizu, 2015",
+      "url": "https://www.athome-tobira.jp/story/070-tamura-toru.html"
+    },
+    {
+      "id": "hikarie-tanaka-2015",
+      "label": "Traditional Craft Industries Association exhibition: Shigeki Tanaka biography, 2015",
+      "url": "https://www.hikarie8.com/court/event/2015/11/post-159.shtml"
+    },
+    {
+      "id": "ryusen-kitamura-certification",
+      "label": "Ryusen Hamono: Takumi Kitamura’s certification and training, 2025",
+      "url": "https://ryusen-hamono.com/news/detail.php?id=120"
+    },
+    {
+      "id": "kita-harima-tanaka-profile",
+      "label": "North Harima Field Pavilion: interview with Shigeki Tanaka",
+      "url": "https://www.kita-harima.jp/takumi/14"
+    },
+    {
+      "id": "tokushu-tamura-profile",
+      "label": "Tokushu Knife: Toru Tamura’s Tetsujin and Echizen biography",
+      "url": "https://tokushuknife.com/blogs/news/blacksmith-profiles-who-is-toru-tamura"
     }
   ],
   "pendingSourceIds": [
